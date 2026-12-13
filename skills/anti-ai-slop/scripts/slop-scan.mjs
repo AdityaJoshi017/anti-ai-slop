@@ -64,6 +64,25 @@ const rules = [
   R("B", "eng", "w-screen", /\bw-screen\b|width:\s*100vw/gi, "100vw can cause horizontal scroll with scrollbars"),
   R("A", "a11y", "outline-none", /\boutline-none\b(?![^"'`\n]*focus-visible)|outline:\s*(none|0)\s*;?(?![^}]*:focus-visible)/gi, "Focus outline removed — ensure a visible :focus-visible replacement"),
   R("A", "a11y", "img-no-alt", /<img(?![^>]*\balt=)[^>]*>/gi, "<img> without alt"),
+  // Raw browser / OS controls (see catalog §21b)
+  R("B", "native", "browser-dialog", /\b(window\.)?(alert|confirm|prompt)\(\s*["'`]/g, "alert()/confirm()/prompt() — browser modal with the site URL; use a themed <dialog>"),
+  R("B", "native", "title-tooltip", /<(button|a|span|div|svg|i)\b[^>]*\stitle=["'][^"']+["']/gi, "title= tooltip — OS tooltip; use a visible label or a custom tooltip"),
+];
+
+// Project-wide checks: raw controls present, but nothing in the project styles them.
+const projectChecks = [
+  { id: "raw-select", uses: /<select\b/i, styled: /appearance:\s*(none|base-select)|\bappearance-none\b|::picker\(select\)|role=["']listbox["']|@radix-ui\/react-select|react-aria|@headlessui/i, styledCS: /<(Listbox|Select|Combobox|Dropdown)\b/,
+    note: "Raw <select> found and no select styling or listbox component anywhere — OS-blue dropdown list (catalog §21b)" },
+  { id: "raw-file-input", uses: /type=["']file["']/i, styled: /::file-selector-button|::-webkit-file-upload-button|dropzone|onDrop|ondrop|dragover|<label[^>]*for=["'][^"']*file/i,
+    note: "Raw file input found and no styled trigger / drop zone — grey 'Choose File' button (catalog §21b)" },
+  { id: "raw-checkbox-radio", uses: /type=["'](checkbox|radio)["']/i, styled: /accent-color|appearance:\s*none|\bappearance-none\b|\baccent-[a-z]+-\d{3}\b|role=["']switch["']|@radix-ui\/react-(checkbox|radio|switch)/i,
+    note: "Checkboxes/radios with no accent-color or custom styling — OS-blue controls" },
+  { id: "unstyled-scrollbars", uses: /overflow(-y|-x)?:\s*(auto|scroll)|\boverflow-(y-)?(auto|scroll)\b/i, styled: /scrollbar-color|scrollbar-width|::-webkit-scrollbar|scrollbar-gutter/i,
+    note: "Scrolling panels but no scrollbar styling — thick OS scrollbars inside the UI" },
+  { id: "no-focus-visible", uses: /<(button|a|input|select|textarea)\b/i, styled: /:focus-visible|focus-visible:/i,
+    note: "Interactive elements but no :focus-visible style anywhere — default or missing focus ring", tier: "A" },
+  { id: "no-selection-style", uses: /<(p|h1|h2|article)\b/i, styled: /::selection|selection:/i,
+    note: "No ::selection style — default blue text highlight (minor craft)" },
 ];
 
 function walk(p, out) {
@@ -95,6 +114,13 @@ for (const f of files) {
   });
 }
 
+const corpus = files.map((f) => { try { return readFileSync(f, "utf8"); } catch { return ""; } }).join("\n");
+for (const c of projectChecks) {
+  if (c.uses.test(corpus) && !c.styled.test(corpus) && !(c.styledCS && c.styledCS.test(corpus))) {
+    results.push({ tier: c.tier ?? "B", cat: "native", id: c.id, note: c.note, re: null, hits: [{ file: "(project-wide)", line: 0, match: "no styling found" }] });
+  }
+}
+
 const found = results.filter((r) => r.hits.length);
 if (asJson) {
   console.log(JSON.stringify({ filesScanned: files.length, findings: found.map(({ re, ...r }) => r) }, null, 2));
@@ -107,7 +133,7 @@ if (asJson) {
     console.log(tier === "A" ? "== TIER A — must fix ==" : "== TIER B — remove or justify ==");
     for (const r of group) {
       console.log(`\n[${r.cat}] ${r.id} — ${r.note} (${r.hits.length})`);
-      for (const h of r.hits.slice(0, maxPerRule)) console.log(`  ${h.file}:${h.line}  ${h.match}`);
+      for (const h of r.hits.slice(0, maxPerRule)) console.log(h.line ? `  ${h.file}:${h.line}  ${h.match}` : `  ${h.file}`);
       if (r.hits.length > maxPerRule) console.log(`  … ${r.hits.length - maxPerRule} more`);
     }
     console.log("");

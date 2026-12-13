@@ -5,8 +5,8 @@
     {
       "name": "anti-ai-slop",
       "source": "./",
-      "description": "Removes AI-slop / vibe-coded patterns from any website and rebuilds it on a deliberate design system with premium, purposeful motion.",
-      "version": "1.0.0"
+      "description": "Two skills: anti-ai-slop removes AI-slop / vibe-coded patterns and raw OS controls from any website; elevate-ui makes it visually stunning with art direction, texture, UX and high-end motion, verified by screenshots.",
+      "version": "1.1.0"
     }
   ]
 }

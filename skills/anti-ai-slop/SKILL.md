@@ -1,6 +1,6 @@
 ---
 name: anti-ai-slop
-description: Turns any website into a premium, distinctive, hand-crafted experience by removing "AI slop" / vibe-coded patterns (purple gradients, card soup, eyebrow labels, emoji icons, fake stats, fade-up-everything) and rebuilding it on a deliberate design system with purposeful, high-end motion. Use when the user asks to make a site look premium, expensive, less generic, less AI-generated, more polished, "worth $500+", to de-slop / redesign / polish / audit a website or landing page, or when building a new marketing site, portfolio, store or app UI that must not look AI-made. Works on any stack (HTML/CSS, Tailwind, React, Next.js, Vue, Svelte, Astro, WordPress themes, etc.) and any industry.
+description: Removes "AI slop" / vibe-coded patterns from any website (purple gradients, card soup, eyebrow labels, emoji icons, fake stats, fade-up-everything, raw Windows/browser-default dropdowns and file inputs) — either slop-only (DE-SLOP mode, keeps the existing design) or by rebuilding it on a deliberate design system with purposeful, high-end motion. Use when the user asks to make a site look premium, expensive, less generic, less AI-generated, more polished, "worth $500+", to de-slop / redesign / polish / audit a website or landing page, or when building a new marketing site, portfolio, store or app UI that must not look AI-made. Works on any stack (HTML/CSS, Tailwind, React, Next.js, Vue, Svelte, Astro, WordPress themes, etc.) and any industry.
 ---
 
 # Anti-AI-Slop — remove the slop, build the craft
@@ -54,12 +54,15 @@ State the mode in your first message:
 | Mode | What you do |
 |---|---|
 | **AUDIT** | Inspect and report only. Modify no files. |
+| **DE-SLOP** | *Remove the slop only.* Fix every Tier A issue, remove or replace Tier B fingerprints (catalog, including raw OS controls §21b) using the Before → After table, keep the existing layout, structure, brand and direction. No new art direction, no new expressive motion. Skip Step 4 except for the minimum decision needed when a default must be replaced (e.g. which font replaces an unchosen Inter). This is the default when the user says "remove AI slop", "de-slop", "make it look less AI-generated". |
 | **POLISH** | Keep the visual direction and structure; fix craft, consistency, states, motion. |
 | **DISTILL** | Remove noise: redundant containers, effects, duplicated content. Keep substance. |
 | **REDESIGN / ELEVATE** | New visual system and compositions; keep content, functionality, routes and wiring. This is the default for "make it premium". |
 | **NEW BUILD** | Design from scratch under every rule here. Do not inherit generic defaults just because there is no existing design. |
 
 If the user asked for implementation, do not stop at an audit unless blocked. If they asked for an audit, touch no files.
+
+**Companion skill.** This skill's job is to make a site *honest, intentional and free of slop*. If the user wants it *visually stunning* (art direction, rich visuals, texture, 3D/shaders, signature motion, UX flows) and the `elevate-ui` skill is installed, run DE-SLOP or POLISH here first, then follow `elevate-ui`. If `elevate-ui` is not installed, REDESIGN mode here still covers direction and motion.
 
 ## Step 1 — Preservation contract
 
@@ -89,7 +92,7 @@ Run the scanner for a fast first pass on source signals:
 node <skill-dir>/scripts/slop-scan.mjs <project-src-dir>
 ```
 
-Then inspect visually against **`references/slop-catalog.md`** (colors, gradients/lighting, typography, labels, containers, layout, hero, radius/shadow, glass/decor, badges, buttons, icons, imagery, copy, fake credibility, motion, navigation, footer, forms, dashboards, engineering).
+Then inspect visually against **`references/slop-catalog.md`** (raw browser/OS controls — open every dropdown, pick a file, check a box, trigger autofill; colors, gradients/lighting, typography, labels, containers, layout, hero, radius/shadow, glass/decor, badges, buttons, icons, imagery, copy, fake credibility, motion, navigation, footer, forms, dashboards, engineering).
 
 For each finding record: **location → pattern → why it's wrong *here* → tier → severity (Critical/High/Medium/Low) → fix**. Use the **Before → After** table (catalog §22) as the default correction for each pattern, adapted to the chosen direction. Separate systemic problems (tokens, shared components) from one-offs. Keep the inventory concise.
 
@@ -179,6 +182,7 @@ Use `references/report-template.md`: mode, understanding, audit table, chosen di
 | `references/slop-catalog.md` | Auditing — the full fingerprint list with tiers and detection signals |
 | `references/design-direction.md` | Choosing tone, palette, type, layout and composition for this business |
 | `references/design-system.md` | Writing tokens: color, type scale, spacing, radius, elevation, z-index |
+| `references/controls.md` | Replacing raw browser/OS controls (select, file input, checkbox, switch, scrollbars, dialogs) with themed, accessible ones |
 | `references/motion.md` | Building the animation layer — the premium motion playbook |
 | `references/copy.md` | Rewriting copy, handling credibility and missing data |
 | `references/craft-checklist.md` | Final pass — micro-details, states, responsive, a11y, perf, diagnostic tests |

@@ -1,0 +1,76 @@
+# Motion system — smooth, physical, intentional
+
+Cheap motion: everything moves, the same way, too far, too slow, forever.
+Expensive motion: a **system** — one personality, one signature curve, three durations, functional motion everywhere, expressive motion only at the Moments, and nothing that gets in the user's way.
+
+## 1. Three layers, three kinds
+- **Kinds**: *functional* (feedback, state, spatial continuity), *expressive* (brand, story, the Moments), *noise* (remove).
+- **Layers inside a Moment**: *primary* (the hero element), *secondary* (supporting elements that follow with offset), *ambient* (very slow, subtle — optional). A Moment with only a primary layer feels flat; one with heavy ambient feels busy.
+
+## 2. Pick a personality (write it in DESIGN.md)
+| Personality | Durations (fast / base / slow) | Signature easing | Overshoot | Fits |
+|---|---|---|---|---|
+| Premium / refined | 350 / 500 / 800ms | `cubic-bezier(0.16, 1, 0.3, 1)` or `(0.4, 0, 0.2, 1)` | 0% | luxury, editorial, architecture |
+| Precise / product | 120 / 200 / 320ms | `cubic-bezier(0.2, 0, 0, 1)` | 0% | SaaS, tools, fintech, dashboards |
+| Playful | 150 / 250 / 400ms | ease-out-back `(0.34, 1.56, 0.64, 1)` | 10–20% | consumer, kids, games |
+| Energetic | 100 / 200 / 350ms | expo-out `(0.16, 1, 0.3, 1)` | 15–30% (springs) | sport, launches, events |
+| Calm / institutional | 150 / 200 / 250ms | `(0.2, 0, 0, 1)` | 0% | health, gov, education |
+
+Rule of brand consistency: the signature curve covers ~80% of animations; 3 durations; one entrance pattern site-wide.
+
+## 3. Timing math
+- **By component**: tooltip 80–200ms · press/hover feedback 100–160ms · dropdown/popover 150–250ms · card/expand 200–350ms · modal/drawer 250–400ms · page/view transition 300–500ms · hero choreography ≤ 1.6s total · ambient loops 2–20s.
+- **Latency limits**: hover response < 100ms, press < 150ms, drag start < 50ms. Feedback starts immediately even if the work takes longer.
+- **Distance scales duration**: ~50px → ×0.8 · 100px → ×1 · 200px → ×1.3 · 400px → ×1.6 · full-screen → ×1.8–2.
+- **Exits are faster**: 65–75% of the entrance duration.
+- **Stagger**: micro 20–40ms, standard 50–100ms, dramatic 100–200ms; total stagger < 500ms.
+- **1/3 rules**: nothing travels more than ~1/3 of the viewport in one motion without an intermediate step; when 3+ elements animate, don't move more than ~1/3 of them at the same moment.
+- **Overshoot budget**: errors 0% · feedback 2–5% · success 5–10% · celebration 15–25% · premium 0%.
+- **Small distances**: entrances translate 8–24px, scale from 0.95–0.98 (never from 0), rotate ≤ 4°.
+
+## 4. Easing directions
+Enter → ease-out (decelerate in). Exit → ease-in (accelerate away, short). Move on screen → ease-in-out. Loops → sine. Progress → linear. **Never ease-in for UI entrances.** Springs (stiffness ~250–350, damping ~18–24, or Motion `{ duration: .5, bounce: .2 }`, bounce 0.1–0.3) for drag, toggles, layout moves; critically damped for precise products.
+
+## 5. Interaction rules (the "feel")
+- **Frequency rule**: actions done many times a day (keyboard shortcuts, command palette, list navigation, typing) get no animation or near-instant. Rare, first-time and celebratory moments may delight. Never animate keyboard-triggered navigation.
+- **Interruptible**: prefer CSS transitions (they reverse mid-way) over keyframes for interactive states; JS animations must be cancellable. Test by interrupting halfway.
+- **Origin-aware**: popovers/menus scale from their trigger (`transform-origin` at the trigger side; Radix exposes `--radix-popover-content-transform-origin`). Modals stay centered.
+- **Enter states with `@starting-style`** so elements animate in when inserted/displayed:
+  ```css
+  .toast { transition: opacity .2s, translate .2s, display .2s allow-discrete; }
+  @starting-style { .toast { opacity: 0; translate: 0 8px; } }
+  ```
+- **Tooltips**: first one has a delay (~400ms); subsequent ones in the same group open instantly with no animation.
+- **Press**: `:active { scale: .97 }` (0.95–0.98), 100–160ms.
+- **Crossfades**: a brief `filter: blur(2–4px)` mid-transition hides double images; keep blur small (Safari cost).
+- **Hover on linked cards**: image scale 1.02–1.05 inside an `overflow: clip` frame, title underline draws in, optional 2px lift. No glow, no tilt by default.
+- **Tabs/segmented**: indicator slides between items (FLIP / shared layout). Clip-path trick for perfect color change: duplicate the tab row in the active color and animate its `clip-path: inset()` to the active tab.
+- **Hold-to-confirm** (destructive): progress fills linearly over ~1.5–2s; releases snap back in ~200ms.
+- **Numbers**: count up only real numbers, once, ≤ 1s, `tabular-nums`.
+
+## 6. Scroll & page motion
+- **Reveals**: content visible without JS; enhance with a class added by IntersectionObserver (once, then unobserve). 2–4 meaningful reveals per page, not every block.
+- **Scroll-driven CSS** (`animation-timeline: view()/scroll()`) inside `@supports` and `prefers-reduced-motion: no-preference` — great for media reveals, progress bars, subtle parallax of one layer.
+- **Pinned stories** with GSAP ScrollTrigger (`pin`, `scrub: 0.3–0.8`) — only where the content is a sequence; stacked fallback on mobile/reduced motion.
+- **Smooth scroll**: native by default. Lenis only on storytelling sites; keep anchor links, keyboard scrolling, `position: sticky` and find-in-page working; disable under reduced motion.
+- **Page transitions**: View Transitions API — same-document (`document.startViewTransition`) and cross-document (`@view-transition { navigation: auto; }`); shared elements get matching `view-transition-name`. Keep them 250–450ms; never block navigation.
+
+## 7. Tools (use what the project has; lightest that works)
+| Need | Tool |
+|---|---|
+| States, hovers, enters | CSS transitions, `@starting-style`, keyframes |
+| Scroll-linked | CSS scroll-driven animations → IntersectionObserver fallback |
+| Timelines, SplitText, ScrollTrigger, pinning | GSAP (free incl. plugins; own no-charge license — not MIT) |
+| React layout/gesture/springs | Motion (motion.dev, MIT) |
+| Lightweight JS tweening | anime.js v4 (MIT) |
+| Keyframe authoring for complex 3D/DOM sequences | Theatre.js (core Apache-2.0, studio AGPL — dev-only) |
+| Smooth scroll | Lenis (MIT) |
+| Interactive vector animation | Rive (MIT runtimes) |
+| Illustrative loops | Lottie / dotLottie (check asset licenses) |
+| 3D | Three.js / React Three Fiber (MIT) |
+
+## 8. Reduced motion & performance (non-negotiable)
+- Every animation has a `prefers-reduced-motion: reduce` path: replace movement with short opacity fades, render final states, disable parallax/pin/smooth-scroll/cursor effects, stop loops. In JS check `matchMedia('(prefers-reduced-motion: reduce)')` (GSAP `gsap.matchMedia()`, Motion `useReducedMotion()`).
+- Animate `transform`, `opacity`, `clip-path`, `filter` (sparingly), `mask`. Not `width/height/top/left/margin` unless functionally necessary (use `grid-template-rows: 0fr → 1fr` or `interpolate-size: allow-keywords` for height).
+- Never `transition: all`. `will-change` only while animating. Pause off-screen and hidden-tab animations. No layout shift from motion.
+- Test at 1× and with 4× CPU throttling; scroll fast; interrupt every animation halfway; tab through with keyboard.

@@ -127,6 +127,33 @@ Oversized KPI cards with fake deltas; decorative charts; random metric colors; m
 ## 21. Engineering slop
 Hardcoded colors/fonts in components; arbitrary values (`mt-[37px]`) everywhere; duplicate components; competing icon libraries; heavy animation libs for trivial fades; `!important` wars; fragile absolute positioning; fixed heights on text containers; z-index 9999; `overflow-x: hidden` masking a real overflow bug; `100vw` causing scrollbar overflow; dead CSS/assets; inconsistent breakpoints; competing design systems.
 
+## 21b. Raw browser & OS controls ("Windows/Chrome default look")
+
+The fastest tell of an unfinished site: controls that look like the operating system drew them. A carefully styled page with a grey Windows "Choose File" button or a bright-blue OS dropdown list looks like a prototype.
+
+| Raw control | Tell | Fix (keep it accessible) |
+|---|---|---|
+| `<select>` dropdown | OS-blue highlighted list, system font, square popup that ignores the theme | Style the closed state fully (`appearance: none`, own chevron, tokens). For the open list use customizable select (`appearance: base-select` + `::picker(select)`) where supported, else a proper listbox component (React Aria, Radix, Headless UI, Ark, Melt, or a hand-built ARIA listbox with arrow keys, type-ahead, Esc, Home/End). On touch devices the native picker sheet is good UX — keep it there, style only the closed state. |
+| `<input type="file">` | Grey "Choose File / No file chosen" button | Visually hide the input (not `display:none`; keep it focusable), use a styled `<label>` button and a drop zone with drag-over state, accepted types and size limit, file chip with name, size, preview thumbnail for images, remove button, upload progress, and clear error text. |
+| Checkbox / radio / switch | OS-blue squares and dots | At minimum `accent-color: var(--color-accent)`; better, `appearance: none` with custom drawing and visible focus/checked/indeterminate/disabled states. Switches get `role="switch"`. |
+| `<input type="date/time/color/range/number">` | OS pickers, spinner arrows, default sliders | Style the field; custom range track/thumb; hide number spinners when not useful; use a themed date picker when dates are central to the product. |
+| Scrollbars | Thick grey Windows scrollbars inside panels and dropdowns | `scrollbar-width: thin; scrollbar-color: <thumb> <track>`, `scrollbar-gutter: stable` to prevent layout jump. Never hide scrollbars where content scrolls. |
+| `alert()` / `confirm()` / `prompt()` | Browser modal with the site URL in it | Themed `<dialog>` with focus management, Esc, clear actions. |
+| `title=""` tooltips | Delayed yellow/grey OS tooltip | Custom tooltip (anchor positioning or a library) — or better, a visible label. |
+| Default focus ring | Mismatched blue/black outline | Designed `:focus-visible` ring using `--color-focus`, offset, ≥ 3:1 contrast. Never just remove it. |
+| Autofill | Pale yellow/blue field background | Style `:autofill` / `:-webkit-autofill` to match the theme. |
+| Text selection, caret | Default blue highlight | `::selection` and `caret-color` from the palette. |
+| Search input | Default clear "×" and magnifier mismatch | Own clear button and icon, or `-webkit-search-cancel-button` styled/hidden. |
+| Default links | Browser-blue, purple visited | Link color and underline style from tokens; visited only if meaningful. |
+| Disabled controls | Washed-out OS grey | Designed disabled state that still passes non-text contrast where needed. |
+
+Ready-to-use recipes: `controls.md`.
+
+Rules:
+- Never trade accessibility for looks. A custom control must match native keyboard, screen-reader and form behavior (labels, `name`, form submission, validation, `required`).
+- Prefer progressive enhancement: native element underneath, styling on top. Use the project's existing component library before writing a new one.
+- Every page must be checked with the dropdowns open, a file selected, a checkbox checked and a field autofilled.
+
 ---
 
 ## 22. Before → After — how to fix what you detect
@@ -160,3 +187,6 @@ Detection is half the job. These are default corrections; adapt each to the chos
 | Hover lift + shadow on every card | Image zoom inside frame + title underline on *clickable* cards only |
 | Pulsing "LIVE" dot | Remove unless bound to a real live state |
 | `transition: all` | Explicit properties: `transition: opacity 200ms, transform 200ms` |
+| Grey OS "Choose File" button | Styled label button + drop zone + file chip with preview and remove |
+| OS-blue `<select>` popup list | Themed closed state + customizable select / accessible listbox; native sheet kept on touch |
+| `alert()` / `confirm()` | Themed `<dialog>` |

@@ -1,117 +1,118 @@
 # anti-ai-slop
 
-An agent skill that turns any website into a premium, distinctive, hand-crafted experience: it strips out "AI slop" and vibe-coded patterns, then rebuilds the site on a deliberate design system with purposeful, high-end motion. It won't break anything that already works, and it won't invent a single fake fact.
+Two agent skills that make websites look like a studio designed them, not a model:
 
-Works with Claude Code and any agent that supports `SKILL.md`-style skills. Works on any stack (plain HTML/CSS, Tailwind, React, Next.js, Vue, Svelte, Astro, WordPress themes…) and any industry.
+| Skill | Command | Use it when you want to… |
+|---|---|---|
+| **anti-ai-slop** | `/anti-ai-slop` | **Remove the slop only**: strip AI-default patterns, fake content and raw Windows/browser controls while keeping the existing design. It can also run a full redesign. |
+| **elevate-ui** | `/elevate-ui` | **Make it visually stunning**: art direction, typography, color, texture, imagery, UX, signature moments and high-end motion, all verified with screenshots. |
 
-## What it fixes
+Use either skill on its own, or both together: run anti-ai-slop first, then elevate-ui.
 
-- **Visual slop**: purple→blue gradients, neon-on-dark glow, the "tasteful" cream + terracotta reflex, black-and-gold fake luxury, gradient text, glassmorphism over nothing, blur blobs, emoji icons, icons in tinted squares.
-- **Typography slop**: unchosen Inter/Poppins, the "escape" fonts that are now fingerprints too (Space Grotesk, Geist, Instrument Serif…), one italic serif word in a sans headline, tracked ALL-CAPS eyebrows above every heading, fake `USER_METRICS_01` mono labels.
-- **Structural slop**: card soup and card-in-card, identical 3-column feature grids, gratuitous bento grids, the universal badge → hero → logos → cards → testimonials → pricing → FAQ template, monotonous section rhythm.
-- **Content slop**: "Unlock / Elevate / Supercharge / Seamless" copy, "Why Choose Us" headings, and every fabricated metric, testimonial, logo wall or rating.
-- **Motion slop**: fade-up-on-everything, hover-lift on every card, pulsing badges, infinite floaters. These get replaced by a choreographed hero entrance, a few scroll moments that carry meaning, crisp micro-interactions and view transitions, all with reduced-motion fallbacks.
-- **Engineering slop**: hardcoded colors, `transition: all`, `!important` wars, z-index 9999, overflow hacks, missing focus states.
+They work with Claude Code (CLI, VS Code, JetBrains, desktop), the Claude apps, Google Antigravity, Codex, OpenCode, Cursor, and any agent that reads `SKILL.md`. They work on any stack and any industry.
 
-## How it works
+---
 
-It is a **decision system, not a style guide**. Banning clichés alone just makes models pick the next cliché, so the skill runs a full process:
+## anti-ai-slop — remove the slop
 
-1. **Mode**: audit / polish / distill / redesign / new build.
-2. **Preservation contract**: routes, forms, auth, payments, analytics, legal and factual content stay intact.
-3. **Discovery**: read the project and render it at 6+ widths.
-4. **Slop audit**: a source scan plus a visual review against a 21-section catalog, with tiers and severities.
-5. **Art direction**: a specific tone, an anti-convergence step and one signature element.
-6. **Design system**: tokens first (color roles, fluid type scale, spacing rhythm, radius, elevation, motion).
-7. **Build**: foundations → shared components → one representative screen, validated → the rest → motion → copy → craft.
-8. **Quality gates**: WCAG 2.2 AA, responsive behaviour, Core Web Vitals and functional regression.
-9. **Fresh-eyes critique**: ends in one verdict (SHIP / FIX / REBUILD SECTION / RECAPTURE / UNVERIFIED).
+**What it fixes**
+- **Visual slop**: purple→blue gradients, neon-on-dark glow, the "tasteful" cream + terracotta reflex, black-and-gold fake luxury, gradient text, glass over nothing, blur blobs, emoji icons, icons in tinted squares.
+- **Raw OS/browser controls**: the grey "Choose File" button, OS-blue dropdown lists, default checkboxes, thick Windows scrollbars, `alert()` boxes, `title` tooltips, unstyled buttons. Each is replaced with a themed, accessible control built on the native element (recipes are tested in a browser).
+- **Typography slop**: unchosen Inter/Poppins, the "escape" fonts (Space Grotesk, Geist, Instrument Serif…), one italic serif word in a sans headline, tracked ALL-CAPS eyebrows, fake `USER_METRICS_01` labels.
+- **Structural slop**: card soup, identical 3-column feature grids, gratuitous bento, the universal SaaS template, monotonous section rhythm.
+- **Content slop**: "Unlock / Elevate / Supercharge / Seamless", and every fabricated metric, testimonial or logo wall.
+- **Motion and engineering slop**: fade-up-everything, pulsing badges, `transition: all`, `!important`, z-index 9999, missing focus states.
 
-Rules come in three tiers:
-- **A, non-negotiable**: no fake facts, no broken features, no accessibility regressions.
-- **B, suspicious defaults**: remove each one, or justify keeping it in writing.
-- **C, craft**: always improve.
+**Modes:** `AUDIT` · `DE-SLOP` (slop only, keeps your design) · `POLISH` · `DISTILL` · `REDESIGN` · `NEW BUILD`
+
+```
+/anti-ai-slop remove the AI slop only — keep my design
+/anti-ai-slop audit only
+/anti-ai-slop redesign the homepage — be bold
+```
+
+**Slop scanner:** `node skills/anti-ai-slop/scripts/slop-scan.mjs ./src [--json]`. It has 38 line rules plus project-wide checks (for example, "raw `<select>` found and nothing styles it"). It exits with code 1 on Tier A signals.
+
+## elevate-ui — make it stunning
+
+**How it works**
+1. **Surface mode** for each page (Persuade, Operate, Read, Showcase, Transact) and **business kind**. These decide how loud the visuals and motion may be. A bakery doesn't get shaders; a dashboard doesn't get scroll theatre.
+2. **A 5-line Direction**: Product, Character, World (the physical material the brand belongs to), Moments, Signature. It's saved as a **`DESIGN.md`** contract at your project root.
+3. **The visual system**: distinctive type (with license checks), OKLCH palettes checked for contrast, texture and depth, art-directed imagery, and themed browser surfaces.
+4. **Layouts** composed from the content, not from a template.
+5. **One or two signature Moments**, from tested recipes: split-line headline reveal, masked media reveal, pinned scroll story, 3D/Rive object, shader field (tech brands only), tactile micro-moments.
+6. **A motion system**: a personality, timing maths (distance scaling, exit ratios, stagger and overshoot budgets), interruptible and trigger-aware interactions, view transitions, and reduced-motion variants.
+7. **A UX pass**: task paths, forms, every state designed, worst-case data.
+8. **A visual QA loop**: screenshots at 5 widths, scored against a 14-point rubric, at least 2 rounds, then a fresh-eyes review.
+
+```
+/elevate-ui make this site visually stunning — audience: <who>, vibe: <tone>
+/elevate-ui upgrade the dashboard UX and micro-interactions
+/elevate-ui add a signature hero moment to the homepage
+```
+
+**Helper scripts** (Node 18 or later, no dependencies):
+- `node skills/elevate-ui/scripts/palette.mjs "#B4441F" [--neutral "#6B5E4E"] [--dark] [--json]` builds OKLCH ramps, semantic roles, a WCAG contrast table and CSS variables.
+- `node skills/elevate-ui/scripts/deal.mjs --mode persuade --kind craft` deals direction combinations this project hasn't used before, so your sites don't all converge.
+
+---
 
 ## Install
 
-### Claude Code — as a plugin (recommended)
-Inside Claude Code (CLI, VS Code, JetBrains or the desktop app):
+### Claude Code: as a plugin (both skills)
 ```
 /plugin marketplace add AdityaJoshi017/anti-ai-slop
 /plugin install anti-ai-slop@anti-ai-slop
 ```
-Run it with `/anti-ai-slop:anti-ai-slop`, or just ask Claude to "make this site look premium".
+Commands: `/anti-ai-slop:anti-ai-slop` and `/anti-ai-slop:elevate-ui`. You can also just describe what you want. Update later with `/plugin marketplace update`.
 
-### Claude Code — as a plain skill (short `/anti-ai-slop` command)
+### Claude Code: as plain skills (short commands, pick one or both)
 ```bash
 git clone https://github.com/AdityaJoshi017/anti-ai-slop.git
-cp -r anti-ai-slop/skills/anti-ai-slop ~/.claude/skills/
+cp -r anti-ai-slop/skills/anti-ai-slop ~/.claude/skills/     # slop removal
+cp -r anti-ai-slop/skills/elevate-ui ~/.claude/skills/       # visual upgrade
 ```
-For one project only, copy it to `.claude/skills/anti-ai-slop/` in that repo. Restart Claude Code, then type `/anti-ai-slop`.
+Restart Claude Code, then use `/anti-ai-slop` or `/elevate-ui`. For a single project, copy the skills into `.claude/skills/` in that repo instead.
 
 ### Claude apps (claude.ai, desktop, mobile)
-1. Download `anti-ai-slop.zip` from the [Releases](https://github.com/AdityaJoshi017/anti-ai-slop/releases) page.
-2. Go to **Settings → Capabilities → Skills → Upload skill** and choose the zip.
-3. Turn it on, then ask Claude to "remove the AI slop from this site".
+Download `anti-ai-slop.zip` and/or `elevate-ui.zip` from [Releases](https://github.com/AdityaJoshi017/anti-ai-slop/releases). Then go to **Settings → Capabilities → Skills → Upload skill**.
 
 ### Google Antigravity
-Global, for all projects:
 ```bash
 git clone https://github.com/AdityaJoshi017/anti-ai-slop.git
-cp -r anti-ai-slop/skills/anti-ai-slop ~/.gemini/config/skills/
+cp -r anti-ai-slop/skills/* ~/.gemini/config/skills/
 ```
-For one project, copy it to `<project>/.agents/skills/anti-ai-slop/`. Older Antigravity versions use `~/.gemini/antigravity/skills/` and `.agent/skills/`. Check **Customizations** in Antigravity to confirm the skill is loaded.
+For a single project, use `<project>/.agents/skills/` instead. Older versions use `~/.gemini/antigravity/skills/` and `.agent/skills/`. Check **Customizations** to confirm the skills loaded.
 
-### Codex / OpenCode / other agents that support skills
+### Codex / OpenCode / other skill-aware agents
 ```bash
 npx skills add AdityaJoshi017/anti-ai-slop
 ```
 
 ### Cursor
-Copy `skills/anti-ai-slop/` into your project (for example `.cursor/skills/anti-ai-slop/`). Then add a rule in `.cursor/rules/anti-ai-slop.mdc`: "When asked to de-slop, polish or redesign UI, follow `.cursor/skills/anti-ai-slop/SKILL.md` and its references."
+Copy `skills/*` into `.cursor/skills/`. Then add a rule in `.cursor/rules/design.mdc`: "To remove AI slop follow `.cursor/skills/anti-ai-slop/SKILL.md`; to make UI visually stunning follow `.cursor/skills/elevate-ui/SKILL.md`."
 
 ### Any other agent
-Point it at `skills/anti-ai-slop/SKILL.md`, and keep the `references/` and `scripts/` folders next to it.
+Point it at the `SKILL.md` you want, and keep its `references/` and `scripts/` folders next to it.
 
-## Use
-
-```
-/anti-ai-slop make this site look premium
-/anti-ai-slop audit only — don't change files
-/anti-ai-slop polish the pricing page
-/anti-ai-slop redesign the homepage for a specialty coffee roaster
-```
-Or just ask: "make this website look less AI-generated", "make it look like a $500 website".
-
-## Slop scanner
-
-```bash
-node skills/anti-ai-slop/scripts/slop-scan.mjs ./src          # human-readable report
-node skills/anti-ai-slop/scripts/slop-scan.mjs ./src --json   # machine-readable
-```
-It has no dependencies and needs Node 18 or later. It exits with code 1 when Tier A signals are found. Hits are prompts for review, not verdicts: the scanner reads source code, not design.
+---
 
 ## Structure
+```
+.claude-plugin/          plugin.json, marketplace.json
+skills/
+├── anti-ai-slop/
+│   ├── SKILL.md
+│   ├── references/      slop-catalog, controls, design-direction, design-system, motion, copy, craft-checklist, report-template
+│   └── scripts/         slop-scan.mjs
+└── elevate-ui/
+    ├── SKILL.md
+    ├── references/      direction, design-system, design-md-template, visual-richness, motion-system, ux-craft, components, controls, visual-qa, resources
+    └── scripts/         palette.mjs, deal.mjs
+```
 
-```
-anti-ai-slop/
-├── .claude-plugin/
-│   ├── plugin.json              # Claude Code plugin manifest
-│   └── marketplace.json         # lets people /plugin marketplace add this repo
-└── skills/anti-ai-slop/
-    ├── SKILL.md                 # the workflow
-    ├── references/
-    │   ├── slop-catalog.md      # every fingerprint, tiers, detection signals, before → after fixes
-    │   ├── design-direction.md  # tone, anti-convergence, palette, type, layout, categories
-    │   ├── design-system.md     # token skeleton and rules
-    │   ├── motion.md            # premium motion playbook
-    │   ├── copy.md              # copy rules and credibility
-    │   ├── craft-checklist.md   # micro-details, responsive, a11y, perf, tests
-    │   └── report-template.md   # final report format
-    └── scripts/
-        └── slop-scan.mjs        # source scanner
-```
+## Credits
+These skills were informed by public design writing and by other open skills, which are worth reading in their own right: Impeccable (pbakaus), Taste Skill (Leonxlnx), unslop (heydamir), Emil Kowalski's skills, the LottieFiles motion-design skill, Hallmark (Nutlope), Google's design.md spec, and VoltAgent's awesome-design-md. No text was copied from them; ideas are credited here.
 
 ## License
-
 MIT
