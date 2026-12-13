@@ -4,7 +4,7 @@ Every item is a **diagnostic signal**. Tier A items are never acceptable. Everyt
 
 Detection signals (hex values, Tailwind classes) are *examples that commonly appear*, not banned strings. Never global-find-and-replace them; judge each occurrence by its role.
 
-The patterns evolve: when a "fix" becomes popular with models it becomes the next fingerprint (cream + terracotta, Instrument Serif italics, Geist everywhere). Watch for the *new* default, not only the old one.
+The patterns evolve: when a "fix" becomes popular with models it becomes the next fingerprint (cream + terracotta, Instrument Serif italics, Geist everywhere, neo-brutalism). Watch for the *new* default, not only the old one.
 
 ---
 
@@ -24,6 +24,7 @@ Fix through content, typography, imagery, composition and color relationships â€
 | Tailwind default accent as the "brand" with no reason | `indigo-500/600`, `blue-500/600`, `violet-500`, `#3B82F6 #2563EB` |
 | Neon-on-dark | `#000`, `#030712`, `#09090B` (`zinc-950`), `slate-900` + glowing cyan/purple, halos, spotlights |
 | The "tasteful" counter-reflex | `#FAF9F6` / beige cream + `#1A1A1A` + muted terracotta / sage |
+| The "bold" counter-reflex: neo-brutalism | `border: 3px solid #000`, `box-shadow: 4px 4px 0 #000`, one loud yellow/lime/pink, mono headings, tilted stickers |
 | Artificial luxury | `#000 / #171717` + gold `#D4AF37`, gold gradients |
 | Pastel rainbow | `#FDF2F8 #F3E8FF #DBEAFE #D1FAE5 #FEF3C7`; random pastel badge/icon colors with no meaning |
 | Too many accents competing | 3+ saturated hues used decoratively |
@@ -167,6 +168,7 @@ Detection is half the job. These are default corrections; adapt each to the chos
 | One italic/colored serif word in a sans headline | Whole headline in one voice; if contrast is wanted, make it structural (a full second line in the display face) |
 | Neon glow on dark | Lifted surface layers (+4â€“8% lightness), hairline borders, one desaturated accent |
 | Cream + terracotta "tasteful" reflex | Palette derived from the product's real material, photography or logo |
+| Neo-brutalism chosen to look "not AI" | Keep raw/print energy only if the product earns it (zine, print shop, dev tool); then take it from the real craft (riso misregistration, stamp, ticket) not the trend kit |
 | Eyebrow pill above every H2 | Delete it; if context is needed, a sentence-case label in the body face, one step smaller |
 | `USER_METRICS_01` mono labels | Plain-language label; mono only for real code, IDs or data |
 | Three identical icon cards | One lead feature large + a compact list of the rest; or a comparison table |

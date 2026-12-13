@@ -15,9 +15,10 @@ Removing slop makes a site honest. This skill makes it **memorable**: a clear po
 - **Accessibility and performance are part of "stunning".** WCAG 2.2 AA, keyboard, focus, reduced motion, LCP ≤ 2.5s / INP ≤ 200ms / CLS ≤ 0.1 targets. A gorgeous site that janks or excludes people is not premium.
 - **No raw OS/browser controls.** Every select, file input, checkbox, switch, scrollbar, dialog and button is themed (`references/controls.md`).
 - **Verify visually.** If you can't render and screenshot, say so and mark results UNVERIFIED.
-- **Slop first.** If the `anti-ai-slop` skill is installed and the site has AI-default patterns, run its DE-SLOP pass first (or apply its catalog). Never add new clichés while elevating — the escape defaults (cream + terracotta, italic serif word, Geist everywhere, black + gold, glass, bento) are slop too.
+- **Slop first.** If the `anti-ai-slop` skill is installed and the site has AI-default patterns, run its DE-SLOP pass first (or apply its catalog). Never add new clichés while elevating — the escape defaults (cream + terracotta, italic serif word, Geist everywhere, black + gold, glass, bento, neo-brutalism) are slop too.
 
 ## Before anything — check the request
+- **Ran anti-ai-slop just before?** Don't redo its work: reuse its Direction/contract, slop fixes, controls and scan results. Skip re-reading `controls.md`, the slop catalog and its direction file; start at Step 3 and only add what it doesn't cover (visual richness, Moments, motion system, UX depth).
 - **Unfilled placeholders** (`<who>`, `<tone>`, `<vibe>`, `[brand]`, "Audience:" left empty): stop and ask in one short message, offering a suggested answer inferred from the project for each. The Direction depends on them. If nobody can answer (non-interactive run), infer and list `ASSUMED: …` at the top of the report.
 - **Size the job.** For a small scope (one page, a few components, a short stylesheet): write the 5-line Direction, do Steps 3, 6 and 9 only, screenshot at 390 and 1440, and give a short report. Load reference files only when a step needs them.
 - **Signed-in pages**: get in before screenshotting (see `references/visual-qa.md` → Signed-in pages). Never use real passwords or production accounts.
@@ -86,7 +87,7 @@ Everything else stays calm so the moments land. **Liquid glass only if the user 
 
 ## Step 6 — Motion system
 
-Follow `references/motion-system.md`. Define once, use everywhere:
+Follow `references/motion-system.md`. **CSS first:** reach for transitions, `@starting-style`, scroll-driven animations (`animation-timeline: view()`) and View Transitions before any library; add GSAP/Motion/Rive/Three only when CSS can't do the Moment, and keep it off the critical path. Define once, use everywhere:
 - a **personality** (playful / premium / precise / energetic / calm) → durations, one signature easing, overshoot budget;
 - 3 durations + 1 signature curve used for ~80% of motion;
 - functional motion for every interaction (press, hover, open/close, tabs, toasts, validation) — interruptible, origin-aware, never from `scale(0)`, nothing on high-frequency or keyboard-triggered actions;
@@ -100,10 +101,17 @@ Follow `references/ux-craft.md`: primary task path in as few steps as possible, 
 
 Use the project's component library first; theme it. When adding components, follow `references/components.md` for vetted sources (shadcn ecosystem, React Aria, Radix, animated component libraries) and license checks. Replace every raw OS control with `references/controls.md` recipes.
 
-## Step 9 — Visual QA loop (mandatory, at least 2 rounds)
+## Step 9 — Visual QA loop (mandatory; size it to the job)
+
+| Job | Widths | Rounds |
+|---|---|---|
+| Small (one page, a few components, a dashboard tweak) | 390 + 1440 | 1, plus a re-check of what you fixed |
+| Medium (a few pages, one app area) | 390, 768, 1440 | 2 |
+| Large (full site, redesign, new build) | 390, 768, 1024, 1440, 1920 | 2+ |
+
 
 Follow `references/visual-qa.md`:
-1. Screenshot every changed page/section at 390, 768, 1024, 1440, 1920 (browser pane, Playwright MCP, or the project's e2e tool).
+1. Screenshot every changed page/section at the widths in the table (browser pane, Playwright MCP, or the project's e2e tool).
 2. Critique each screenshot against the Direction with the rubric (hierarchy, type, color, rhythm, imagery, moments, polish, AI-default check). Be harsh: "would this get featured on a curated gallery?"
 3. Record motion: scroll through, open/close things, interrupt animations halfway; check 60fps and CLS.
 4. Fix, re-shoot, re-score. Stop only when every rubric line passes or remaining issues are listed.

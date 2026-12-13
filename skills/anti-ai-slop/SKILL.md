@@ -20,6 +20,7 @@ Models converge on the most common patterns in their training data. That is why 
 | "Avoid purple" | Everything becomes blue |
 | "Avoid Inter" | Everything becomes Space Grotesk / Geist / Satoshi |
 | "Make it premium" | Black and gold, or cream + serif + terracotta |
+| "Make it bold / not generic" | Neo-brutalism: thick black borders, hard offset shadows, one loud colour, raw mono type |
 | "Make it minimal" | Empty pages with missing information |
 | "Make it modern" | The same SaaS landing page |
 | "Make it unique" | Random asymmetry and gimmick animation |
@@ -179,7 +180,7 @@ Run what the project has: build, typecheck, lint, unit/e2e tests. Check console 
 ## Step 8 — Fresh-eyes critique
 
 Review the result as a skeptical senior designer who has never seen it (use a fresh subagent if available):
-- Did I swap one cliché for another (purple→blue, Inter→Geist/Space Grotesk, dark-neon→cream-terracotta, everything→black-and-gold, cards→bento)?
+- Did I swap one cliché for another (purple→blue, Inter→Geist/Space Grotesk, dark-neon→cream-terracotta, everything→black-and-gold, cards→bento, anything→neo-brutalism)? Name the style you ended up with in two words; if it is a trend with a name, it needs a product reason or it goes.
 - Logo-swap test again: could a competitor wear this?
 - Re-run `slop-scan.mjs`. Anything left must have a written Tier-B justification.
 - Is the motion *felt* but not *noticed*? Does anything animate that shouldn't?

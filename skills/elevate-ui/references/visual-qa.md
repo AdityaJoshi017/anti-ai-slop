@@ -4,7 +4,7 @@ Reading code is not seeing design. Every elevation pass ends with a render-criti
 
 ## 1. Capture
 - Tools, in order of preference: the browser pane / a browser automation tool available to the agent (e.g. Playwright MCP, Chrome DevTools MCP), the project's e2e runner (Playwright/Cypress) with a screenshot script, or a headless browser script.
-- Widths: **390, 768, 1024, 1440, 1920** (plus any width where layout wobbles). Full-page and above-the-fold.
+- Widths: by job size (SKILL.md Step 9): small 390 + 1440; medium 390, 768, 1440; large **390, 768, 1024, 1440, 1920**. Always add any width where layout wobbles. Full-page and above-the-fold.
 - States: default, hover/focus on key controls, menus/dropdowns open, a file selected, form errors, empty, loading, error, dark mode (if any), reduced motion on.
 - Motion: record or step through the hero entrance, each scroll Moment and page transitions; scroll fast and slow; interrupt animations halfway.
 - Name files `<page>-<width>-<state>-r<round>.png` so rounds can be compared.
@@ -29,7 +29,7 @@ Reading code is not seeing design. Every elevation pass ends with a render-criti
 | 9 | Motion feel | Fast feedback, smooth (no jank), interruptible, reduced-motion works, no CLS |
 | 10 | UX | Primary task is obvious and short; states designed; worst-case data holds |
 | 11 | Mobile | Recomposed, thumb-friendly, nothing hidden that matters |
-| 12 | AI-default check | No purple glow, glass, bento, eyebrows, italic-serif word, cream+terracotta reflex, emoji icons, fake stats |
+| 12 | AI-default check | No purple glow, glass, bento, eyebrows, italic-serif word, cream+terracotta reflex, neo-brutalist kit (thick borders + hard offset shadows), emoji icons, fake stats |
 | 13 | Logo swap | A competitor could not wear this site |
 | 14 | Gallery test | Would a curator of high-end web design feature this? Be honest. |
 

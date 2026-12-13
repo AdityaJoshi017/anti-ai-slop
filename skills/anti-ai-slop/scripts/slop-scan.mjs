@@ -129,6 +129,10 @@ for (const c of projectChecks) {
   }
 }
 
+// A global :focus-visible ring (e.g. `*:focus-visible {…}` or `:where(a,button):focus-visible`) covers outline-none resets.
+const globalFocus = /(^|[},;\s])(\*|html|body|:root|:where\([^)]*\)|:is\([^)]*\))?\s*:focus-visible\s*[,{]/m.test(corpus) || /\*:focus-visible:|\[\&_\*\]:focus-visible/.test(corpus);
+for (const r of results) if (r.id === "outline-none" && r.hits.length && globalFocus) { r.tier = "B"; r.note = "Outline removed, but a global :focus-visible ring exists — just confirm these elements still show it"; }
+
 const suppressed = [];
 for (const r of results) if (!strict && r.hits.length && r.hits.length < r.min) { suppressed.push(`${r.id} (${r.hits.length})`); r.hits = []; }
 const found = results.filter((r) => r.hits.length);

@@ -2,6 +2,8 @@
 
 Refine the project's existing mechanism (CSS variables, Tailwind theme, CSS-in-JS theme, SCSS vars). Don't add a competing system. Don't tokenize genuine one-off artistic values.
 
+**Tailwind v4 gotchas:** theme lives in CSS (`@theme { --color-…; --font-… }`), not `tailwind.config.js`. Custom classes you write must go in `@layer components` (or be declared with `@utility name { … }`) or utilities won't be able to override them, and unlayered CSS beats every utility, which is why a plain `.rail-sm {}` rule seems to "ignore" `md:` classes. Put resets and global focus/selection styles in `@layer base`. Check with devtools which layer won before fighting specificity.
+
 ## 1. Token skeleton (adapt names to the project)
 
 ```css
