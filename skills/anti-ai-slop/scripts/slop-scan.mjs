@@ -87,6 +87,8 @@ const projectChecks = [
     note: "Scrolling panels but no scrollbar styling — thick OS scrollbars inside the UI" },
   { id: "no-focus-visible", uses: /<(button|a|input|select|textarea)\b/i, styled: /:focus-visible|focus-visible:/i,
     note: "Interactive elements but no :focus-visible style anywhere — default or missing focus ring", tier: "A" },
+  { id: "default-icon-set", uses: /from\s+["'](lucide-react|lucide-vue-next|lucide-svelte|@heroicons\/react[^"']*)["']|data-lucide=/i, styled: /strokeWidth|stroke-width|absoluteStrokeWidth|LucideProvider|--icon-(stroke|size)/i,
+    note: "Lucide/Heroicons used with default stroke everywhere — the stock AI-app icon look; set stroke to match the type (catalog §13)" },
   { id: "no-selection-style", uses: /<(p|h1|h2|article)\b/i, styled: /::selection|selection:/i,
     note: "No ::selection style — default blue text highlight (minor craft)" },
 ];

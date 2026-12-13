@@ -12,6 +12,8 @@
 
 The **World** line is the engine. It gives you palette (materials' real colors), texture (paper, metal, cloth, stone), shapes (radius from the objects), type (signage, print, engraving, receipts) and motion (how those materials move: paper flips, metal snaps, liquid pours).
 
+**Before writing it:** look at 2–3 real products in the same category (Mobbin / spottedinprod for apps, Land-book by industry for sites, or named competitors). Note the conventions to keep and the look they all share. After writing it, name the look in two words; if that's a trend name rather than something from the product's World, rewrite it.
+
 ## 2. Surface modes (set per page)
 - **Persuade** — high visual volume, expressive motion, one idea per screen, big type and imagery.
 - **Operate** — precision. Density, alignment, calm palette, functional motion only, no landing-page aesthetics.
@@ -52,7 +54,7 @@ One site can mix modes: a jewellery shop's homepage is Showcase/Persuade, its ch
 - Real photography beats everything. Consistent grade, crop ratios and lighting across the site; focal points kept on mobile crops.
 - Product shots: macro detail, context-in-use, scale reference.
 - Art-direct treatments from the World: duotone in brand colors, paper/frame borders, torn edges for craft, film grain for heritage, clean cut-outs for tech hardware.
-- Icons: one set (Lucide, Iconoir, Phosphor, Tabler), one stroke weight, one size per context, aligned to text. Brand icons in real color. No emoji as UI.
+- Icons: one set chosen on purpose (Lucide, Iconoir, Phosphor, Tabler), stroke matched to the type weight (not the 2px default), sized to the text beside it, aligned to text. Untouched 24px/2px Lucide everywhere is the stock AI-app look. Custom-draw only the 1–2 signature icons. Brand icons in real color. No emoji as UI.
 - Illustration only if it has a consistent style and a reason; animated icons (Lottie/Rive) only at moments.
 
 ## 7. Layout
@@ -65,4 +67,4 @@ One site can mix modes: a jewellery shop's homepage is Showcase/Persuade, its ch
 - Radius from the World and the kind: sharp for fintech/dev/editorial, soft for consumer, round for playful apps.
 
 ## 8. References and inspiration
-Use galleries to learn principles (pacing, crops, type pairings, interactions), never to copy: godly.website, land-book.com (by industry), darkmodedesign.com, footer.design, cosmos.so (moodboards). A brand DESIGN.md (e.g. from VoltAgent/awesome-design-md) can anchor a style when the user asks for "like X" — adapt it to this product's World.
+Use galleries to learn principles (pacing, crops, type pairings, interactions), never to copy: godly.website, land-book.com (by industry), darkmodedesign.com, footer.design, cosmos.so (moodboards); for real shipped products: mobbin.com, spottedinprod.com. A brand DESIGN.md (e.g. from VoltAgent/awesome-design-md) can anchor a style when the user asks for "like X" — adapt it to this product's World.

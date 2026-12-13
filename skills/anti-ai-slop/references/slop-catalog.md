@@ -103,6 +103,7 @@ Gradient/glow/shimmer buttons; everything pill-shaped; multiple competing primar
 
 ## 13. Icons
 24px Lucide/Heroicons outline icon in a 48×48 tinted rounded square above every feature; rockets/lightning/shields/globes/sparkles as metaphors; **emoji as icons** (🚀⚡✨🔒💡 — remove); mixed libraries and stroke widths; misaligned icons; icon-only buttons without accessible names (Tier A).
+**Default-Lucide everywhere:** Lucide (or Heroicons) straight out of the box, 24px, 2px stroke, the same `Sparkles`/`Zap`/`Shield`/`Rocket` picks every AI app uses. The set is fine; the untouched defaults are the tell. Fix: choose the family on purpose (Lucide, Phosphor, Iconoir, Tabler, or the brand's own), match stroke to the type weight (often 1.5px; thinner for light display type, heavier for bold UI), size icons to the text they sit next to (usually 16–20px in UI), and draw custom icons only for the 1–2 signature spots.
 
 ## 14. Imagery
 Generic AI illustrations, uncanny AI people, unrelated office stock, glossy 3D objects, repeated images, bad crops, distorted aspect ratios, heavy color overlays, inconsistent photo direction. Prefer real product screenshots, real photography, meaningful diagrams. Licensed stock is acceptable when relevant and honest. When real assets are missing, **flag the asset need** rather than filling with generic art.
@@ -174,6 +175,7 @@ Detection is half the job. These are default corrections; adapt each to the chos
 | Three identical icon cards | One lead feature large + a compact list of the rest; or a comparison table |
 | Icon in tinted rounded square | Icon inline with the label at text size — or no icon |
 | Emoji as icons | One consistent icon set, or typography alone |
+| Default 24px / 2px-stroke Lucide on everything | Stroke matched to type weight, size matched to text, custom icons for the signature spots |
 | Card inside card | Flatten: outer group by spacing + heading, inner items as rows separated by hairlines |
 | `border-l-4` stripe on content | Remove; reserve stripes for real callouts/alerts |
 | Bento grid of filler | Grid sized by content importance, or a simple editorial sequence |

@@ -1,6 +1,6 @@
 {
   "name": "anti-ai-slop",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Two skills: anti-ai-slop removes AI-slop / vibe-coded patterns and raw OS controls from any website; elevate-ui makes it visually stunning with art direction, texture, UX and high-end motion, verified by screenshots.",
   "author": { "name": "AdityaJoshi017" },
   "homepage": "https://github.com/AdityaJoshi017/anti-ai-slop",

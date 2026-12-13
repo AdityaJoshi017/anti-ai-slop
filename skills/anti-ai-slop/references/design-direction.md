@@ -25,6 +25,7 @@ Marketing and brand sites should commit decisively. Institutional and productivi
 
 For redesigns and new builds:
 
+0. **Look at 2–3 real products in the same category first** (Mobbin and spottedinprod for apps, Land-book by industry for sites, or the direct competitors the user names). Write down (a) the conventions users of this category expect, which you keep, and (b) the look they all share, which is the category's cliché. Your direction should feel at home next to real products in this category, not next to this month's design trend.
 1. List 4–5 plausible directions ordered from most expected to least expected.
 2. Mark the **AI-default** one (what a model would produce with no direction — usually "dark SaaS with indigo glow" or "cream editorial with italic serif").
 3. Pick the direction with the strongest link to brand, audience, content, user goals and available assets. Familiar is allowed if it truly fits best — say why. Unusual is not a virtue by itself.
@@ -35,6 +36,8 @@ For redesigns and new builds:
    - a brand-specific color relationship,
    - one hero interaction or scroll moment,
    - a material texture tied to the product (paper, metal, fabric).
+
+**Drift check, before you build:** name the chosen look in two words. If those words are a trend (neo-brutalism, glassmorphism, bento, Y2K, "cream editorial") rather than something from the product or its category, go back to step 0.
 
 Skip heavy exploration for small polish tasks.
 
