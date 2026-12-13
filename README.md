@@ -34,21 +34,44 @@ Rules come in three tiers:
 
 ## Install
 
-**Claude Code (personal):**
-```bash
-git clone https://github.com/AdityaJoshi017/anti-ai-slop.git ~/.claude/skills/anti-ai-slop
+### Claude Code — as a plugin (recommended)
+Inside Claude Code (CLI, VS Code, JetBrains or the desktop app):
 ```
-**Claude Code (one project):** copy the folder to `.claude/skills/anti-ai-slop/` in that repo.
+/plugin marketplace add AdityaJoshi017/anti-ai-slop
+/plugin install anti-ai-slop@anti-ai-slop
+```
+Run it with `/anti-ai-slop:anti-ai-slop`, or just ask Claude to "make this site look premium".
 
-Restart Claude Code (CLI, VS Code / JetBrains extension, or desktop app), then type `/anti-ai-slop`.
+### Claude Code — as a plain skill (short `/anti-ai-slop` command)
+```bash
+git clone https://github.com/AdityaJoshi017/anti-ai-slop.git
+cp -r anti-ai-slop/skills/anti-ai-slop ~/.claude/skills/
+```
+For one project only, copy it to `.claude/skills/anti-ai-slop/` in that repo. Restart Claude Code, then type `/anti-ai-slop`.
 
-**Codex / OpenCode / other agents that support skills:**
+### Claude apps (claude.ai, desktop, mobile)
+1. Download `anti-ai-slop.zip` from the [Releases](https://github.com/AdityaJoshi017/anti-ai-slop/releases) page.
+2. Go to **Settings → Capabilities → Skills → Upload skill** and choose the zip.
+3. Turn it on, then ask Claude to "remove the AI slop from this site".
+
+### Google Antigravity
+Global, for all projects:
+```bash
+git clone https://github.com/AdityaJoshi017/anti-ai-slop.git
+cp -r anti-ai-slop/skills/anti-ai-slop ~/.gemini/config/skills/
+```
+For one project, copy it to `<project>/.agents/skills/anti-ai-slop/`. Older Antigravity versions use `~/.gemini/antigravity/skills/` and `.agent/skills/`. Check **Customizations** in Antigravity to confirm the skill is loaded.
+
+### Codex / OpenCode / other agents that support skills
 ```bash
 npx skills add AdityaJoshi017/anti-ai-slop
 ```
-**Cursor:** clone the repo into your project (for example `.cursor/skills/anti-ai-slop/`), then add a rule in `.cursor/rules/anti-ai-slop.mdc` that says: "When asked to de-slop, polish or redesign UI, follow `.cursor/skills/anti-ai-slop/SKILL.md` and its references."
 
-**Any other agent:** point it at `SKILL.md`, or paste it into the agent's system or project instructions. Keep the `references/` and `scripts/` folders next to it.
+### Cursor
+Copy `skills/anti-ai-slop/` into your project (for example `.cursor/skills/anti-ai-slop/`). Then add a rule in `.cursor/rules/anti-ai-slop.mdc`: "When asked to de-slop, polish or redesign UI, follow `.cursor/skills/anti-ai-slop/SKILL.md` and its references."
+
+### Any other agent
+Point it at `skills/anti-ai-slop/SKILL.md`, and keep the `references/` and `scripts/` folders next to it.
 
 ## Use
 
@@ -63,8 +86,8 @@ Or just ask: "make this website look less AI-generated", "make it look like a $5
 ## Slop scanner
 
 ```bash
-node scripts/slop-scan.mjs ./src          # human-readable report
-node scripts/slop-scan.mjs ./src --json   # machine-readable
+node skills/anti-ai-slop/scripts/slop-scan.mjs ./src          # human-readable report
+node skills/anti-ai-slop/scripts/slop-scan.mjs ./src --json   # machine-readable
 ```
 It has no dependencies and needs Node 18 or later. It exits with code 1 when Tier A signals are found. Hits are prompts for review, not verdicts: the scanner reads source code, not design.
 
@@ -72,17 +95,21 @@ It has no dependencies and needs Node 18 or later. It exits with code 1 when Tie
 
 ```
 anti-ai-slop/
-├── SKILL.md                     # the workflow
-├── references/
-│   ├── slop-catalog.md          # every fingerprint, tiers, detection signals
-│   ├── design-direction.md      # tone, anti-convergence, palette, type, layout, categories
-│   ├── design-system.md         # token skeleton and rules
-│   ├── motion.md                # premium motion playbook
-│   ├── copy.md                  # copy rules and credibility
-│   ├── craft-checklist.md       # micro-details, responsive, a11y, perf, tests
-│   └── report-template.md       # final report format
-└── scripts/
-    └── slop-scan.mjs            # source scanner
+├── .claude-plugin/
+│   ├── plugin.json              # Claude Code plugin manifest
+│   └── marketplace.json         # lets people /plugin marketplace add this repo
+└── skills/anti-ai-slop/
+    ├── SKILL.md                 # the workflow
+    ├── references/
+    │   ├── slop-catalog.md      # every fingerprint, tiers, detection signals, before → after fixes
+    │   ├── design-direction.md  # tone, anti-convergence, palette, type, layout, categories
+    │   ├── design-system.md     # token skeleton and rules
+    │   ├── motion.md            # premium motion playbook
+    │   ├── copy.md              # copy rules and credibility
+    │   ├── craft-checklist.md   # micro-details, responsive, a11y, perf, tests
+    │   └── report-template.md   # final report format
+    └── scripts/
+        └── slop-scan.mjs        # source scanner
 ```
 
 ## License

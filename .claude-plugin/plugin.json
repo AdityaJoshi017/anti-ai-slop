@@ -1,0 +1,10 @@
+{
+  "name": "anti-ai-slop",
+  "version": "1.0.0",
+  "description": "Removes AI-slop / vibe-coded patterns from any website and rebuilds it on a deliberate design system with premium, purposeful motion.",
+  "author": { "name": "AdityaJoshi017" },
+  "homepage": "https://github.com/AdityaJoshi017/anti-ai-slop",
+  "repository": "https://github.com/AdityaJoshi017/anti-ai-slop",
+  "license": "MIT",
+  "keywords": ["design", "frontend", "ui", "ai-slop", "redesign", "animation", "accessibility"]
+}

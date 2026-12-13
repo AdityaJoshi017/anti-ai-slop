@@ -1,0 +1,12 @@
+{
+  "name": "anti-ai-slop",
+  "owner": { "name": "AdityaJoshi017" },
+  "plugins": [
+    {
+      "name": "anti-ai-slop",
+      "source": "./",
+      "description": "Removes AI-slop / vibe-coded patterns from any website and rebuilds it on a deliberate design system with premium, purposeful motion.",
+      "version": "1.0.0"
+    }
+  ]
+}
