@@ -1,0 +1,119 @@
+#!/usr/bin/env node
+// slop-scan — fast source scan for "AI slop" design signals.
+// Usage: node slop-scan.mjs <dir-or-file> [--json] [--max=20]
+// No dependencies. Node >= 18.
+// Hits are SIGNALS to review, not automatic errors. Tier A hits need fixing;
+// Tier B hits need removal or a written justification.
+
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, extname, relative } from "node:path";
+
+const args = process.argv.slice(2);
+const target = args.find((a) => !a.startsWith("--")) ?? ".";
+const asJson = args.includes("--json");
+const maxPerRule = Number((args.find((a) => a.startsWith("--max=")) ?? "--max=15").split("=")[1]);
+
+const EXT = new Set([".html", ".htm", ".css", ".scss", ".sass", ".less", ".js", ".jsx", ".ts", ".tsx",
+  ".vue", ".svelte", ".astro", ".mdx", ".md", ".php", ".liquid", ".hbs", ".njk", ".erb", ".twig"]);
+const SKIP_DIRS = new Set(["node_modules", ".git", "dist", "build", ".next", ".nuxt", ".svelte-kit",
+  ".astro", "out", "coverage", "vendor", ".vercel", ".output", ".turbo", ".cache"]);
+
+const R = (tier, cat, id, re, note) => ({ tier, cat, id, re, note });
+const rules = [
+  // Color & gradients
+  R("B", "color", "purple-blue-gradient", /from-(purple|violet|indigo|fuchsia|pink|cyan)-\d{3}[^"'`]*?to-(blue|indigo|purple|violet|cyan|sky|fuchsia|pink)-\d{3}|#667eea|#764ba2/gi, "Purple/indigo→blue gradient — the #1 AI fingerprint"),
+  R("B", "color", "tailwind-default-accent", /\b(bg|text|border|ring|from|to|via)-(indigo|violet)-(400|500|600)\b|#6366f1|#8b5cf6/gi, "Tailwind indigo/violet as brand accent — chosen or default?"),
+  R("B", "color", "gradient-text", /bg-clip-text|background-clip:\s*text|-webkit-background-clip:\s*text/gi, "Gradient text"),
+  R("B", "color", "neon-dark", /#09090b|#030712|\bzinc-950\b|\bslate-950\b/gi, "Near-black SaaS dark base — check for neon/glow combo"),
+  R("B", "color", "cream-reflex", /#faf9f6|#f5f5dc|#fdfbf7/gi, "Warm-cream 'tasteful' reflex palette"),
+  R("B", "color", "gold-luxury", /#d4af37|#ffd700|#c9a227/gi, "Gold 'luxury' color"),
+  R("B", "color", "colored-glow", /shadow-(purple|violet|indigo|cyan|fuchsia|pink|blue)-\d{3}(\/\d+)?|drop-shadow-\[0_0_|box-shadow:[^;]*0 0 \d{2,}px[^;]*(rgba?\((1[0-9]{2}|2[0-9]{2}),\s*\d+,\s*2[0-9]{2})/gi, "Colored glow shadow"),
+  R("B", "decor", "blur-blob", /blur-3xl|blur-\[1[0-9]{2}px\]|filter:\s*blur\((6|7|8|9|\d{3})\d*px\)/gi, "Large blur blob / aurora background"),
+  // Glass & surfaces
+  R("B", "decor", "glassmorphism", /backdrop-blur(-(sm|md|lg|xl|2xl|3xl))?\b|backdrop-filter:\s*blur/gi, "Backdrop blur / glass surface — is there content behind it?"),
+  R("B", "decor", "translucent-white", /\bbg-white\/(5|10)\b|\bborder-white\/(5|10)\b/gi, "Translucent white surfaces/borders (card soup on dark)"),
+  R("B", "decor", "grid-dot-bg", /bg-\[radial-gradient|bg-grid|background-image:[^;]*(linear-gradient\(to right,[^;]*1px|radial-gradient\([^;]*1px)/gi, "Decorative grid / dot-matrix background"),
+  // Shape
+  R("B", "shape", "rounded-2xl-plus", /\brounded-(2xl|3xl)\b/gi, "rounded-2xl/3xl — consistent with tone, or reflex?"),
+  R("B", "shape", "heavy-shadow", /\bshadow-(xl|2xl)\b/gi, "Heavy shadow on content"),
+  R("B", "shape", "side-stripe", /\bborder-l-4\b|border-left:\s*[3-6]px solid/gi, "Colored side-stripe on content card"),
+  // Typography
+  R("B", "type", "default-font", /font-family:[^;]*\b(Inter|Poppins|Roboto|Montserrat|Open Sans|Lato|Plus Jakarta Sans)\b|family=(Inter|Poppins|Roboto|Montserrat|Plus\+Jakarta)|next\/font\/google['"][^\n]*\b(Inter|Poppins|Roboto|Montserrat)\b|\b(Inter|Poppins|Roboto|Montserrat)\(\{/g, "Default font — deliberate choice?"),
+  R("B", "type", "escape-font", /\b(Space[ +]Grotesk|Geist|Satoshi|Bricolage[ +]Grotesque|Instrument[ +]Serif|Playfair[ +]Display|Fraunces|Cormorant)\b/g, "'Escape' font that is now its own fingerprint — deliberate?"),
+  R("B", "type", "eyebrow", /\buppercase\b[^"'`\n]{0,80}\btracking-(wider|widest|\[0\.[2-9])|tracking-(wider|widest)[^"'`\n]{0,80}\buppercase\b/gi, "Tracked ALL-CAPS eyebrow label"),
+  R("B", "type", "tracking-tighter", /\btracking-tighter\b/gi, "Crushed tracking — check per size"),
+  R("B", "type", "fake-mono-label", /\b[A-Z]{3,}_[A-Z0-9_]{2,}\b/g, "Fake technical label like USER_METRICS_01 (check context — may be real code)"),
+  R("B", "type", "tiny-text", /\btext-\[(9|10|11)px\]|font-size:\s*(9|10|11)px/gi, "Very small text — readability"),
+  // Motion
+  R("A", "motion", "transition-all", /\btransition-all\b|transition:\s*all\b/gi, "transition: all — list properties instead"),
+  R("B", "motion", "pulse-bounce", /\banimate-(pulse|bounce|ping)\b/gi, "Pulsing/bouncing/pinging decoration — is it a real live state?"),
+  R("B", "motion", "hover-lift", /hover:-translate-y-\d|hover:scale-1(05|10)/gi, "Hover lift/scale on cards"),
+  R("B", "motion", "infinite-anim", /animation:[^;]*\binfinite\b|repeat:\s*Infinity/gi, "Infinite animation — meaningful?"),
+  // Icons & emoji
+  R("B", "icon", "emoji", /[\u{1F680}\u{26A1}\u{2728}\u{1F512}\u{1F4A1}\u{1F525}\u{1F4C8}\u{1F3AF}\u{1F31F}\u{2B50}\u{1F48E}\u{1F6E1}\u{1F389}\u{1F4AA}\u{1F9E0}\u{1F916}]/gu, "Emoji used as icon/decoration"),
+  R("B", "icon", "icon-in-tinted-square", /(w|h|size)-1[0-4]\b[^"'`\n]{0,120}\brounded-(lg|xl|2xl)\b[^"'`\n]{0,120}\bbg-[a-z]+-(50|100|500\/10|500\/20)\b/gi, "Icon inside tinted rounded square"),
+  // Copy
+  R("B", "copy", "buzzwords", /\b(unlock (your|the)|elevate your|supercharge|seamless(ly)?|revolutioni[sz]e|empower(ing)?|next[- ]gen(eration)?|cutting[- ]edge|game[- ]?chang(er|ing)|all[- ]in[- ]one|built for the future|experience the difference|delve|where innovation meets)\b/gi, "Generic marketing buzzword"),
+  R("B", "copy", "template-headings", />\s*(Why Choose Us|How It Works|Everything you need|Trusted by (thousands|millions))/gi, "Template section heading"),
+  R("A", "copy", "suspicious-metrics", /(\b\d{1,3},?000\+|\b99\.9+%|\b\d+x faster\b|\btrusted by (thousands|millions)\b|\b\d\.\d\/5 (stars|rating)\b)/gi, "Round credibility metric — verify it is real or remove"),
+  R("A", "copy", "lorem", /lorem ipsum|John Doe|Jane Doe|Sarah (J|K)\.|Acme (Inc|Corp)/gi, "Placeholder / fake person or company"),
+  // Engineering
+  R("B", "eng", "important", /!important/g, "!important override"),
+  R("B", "eng", "z-9999", /z-index:\s*9{3,}|\bz-\[9{3,}\]/gi, "z-index 9999 — use a scale"),
+  R("B", "eng", "overflow-hidden-root", /(html|body)[^{]*\{[^}]*overflow-x:\s*hidden|<(html|body)[^>]*overflow-x:\s*hidden/gi, "overflow-x: hidden on root — masks a real overflow bug? prefer clip + fix cause"),
+  R("B", "eng", "w-screen", /\bw-screen\b|width:\s*100vw/gi, "100vw can cause horizontal scroll with scrollbars"),
+  R("A", "a11y", "outline-none", /\boutline-none\b(?![^"'`\n]*focus-visible)|outline:\s*(none|0)\s*;?(?![^}]*:focus-visible)/gi, "Focus outline removed — ensure a visible :focus-visible replacement"),
+  R("A", "a11y", "img-no-alt", /<img(?![^>]*\balt=)[^>]*>/gi, "<img> without alt"),
+];
+
+function walk(p, out) {
+  let st; try { st = statSync(p); } catch { return; }
+  if (st.isDirectory()) {
+    for (const name of readdirSync(p)) {
+      if (SKIP_DIRS.has(name) || name.startsWith(".")) continue;
+      walk(join(p, name), out);
+    }
+  } else if (EXT.has(extname(p).toLowerCase()) && st.size < 1_500_000 && !/\.min\./.test(p)) {
+    out.push(p);
+  }
+}
+
+const files = [];
+walk(target, files);
+if (!files.length) { console.error(`No scannable files under ${target}`); process.exit(2); }
+
+const results = rules.map((r) => ({ ...r, hits: [] }));
+for (const f of files) {
+  const lines = readFileSync(f, "utf8").split(/\r?\n/);
+  lines.forEach((line, i) => {
+    if (line.length > 2000) return; // skip minified/blob lines
+    for (const r of results) {
+      r.re.lastIndex = 0;
+      const m = r.re.exec(line);
+      if (m) r.hits.push({ file: relative(process.cwd(), f), line: i + 1, match: m[0].slice(0, 80) });
+    }
+  });
+}
+
+const found = results.filter((r) => r.hits.length);
+if (asJson) {
+  console.log(JSON.stringify({ filesScanned: files.length, findings: found.map(({ re, ...r }) => r) }, null, 2));
+} else {
+  console.log(`slop-scan: ${files.length} files scanned\n`);
+  if (!found.length) console.log("No signals found. Still review visually — this scanner sees source, not design.");
+  for (const tier of ["A", "B"]) {
+    const group = found.filter((r) => r.tier === tier);
+    if (!group.length) continue;
+    console.log(tier === "A" ? "== TIER A — must fix ==" : "== TIER B — remove or justify ==");
+    for (const r of group) {
+      console.log(`\n[${r.cat}] ${r.id} — ${r.note} (${r.hits.length})`);
+      for (const h of r.hits.slice(0, maxPerRule)) console.log(`  ${h.file}:${h.line}  ${h.match}`);
+      if (r.hits.length > maxPerRule) console.log(`  … ${r.hits.length - maxPerRule} more`);
+    }
+    console.log("");
+  }
+  const a = found.filter((r) => r.tier === "A").reduce((n, r) => n + r.hits.length, 0);
+  const b = found.filter((r) => r.tier === "B").reduce((n, r) => n + r.hits.length, 0);
+  console.log(`Summary: ${a} Tier A signal(s), ${b} Tier B signal(s). Signals are prompts for review, not verdicts.`);
+}
+process.exit(found.some((r) => r.tier === "A") ? 1 : 0);
