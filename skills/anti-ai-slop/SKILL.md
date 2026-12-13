@@ -47,6 +47,22 @@ Fabricated testimonials and purple gradients are **not** the same severity. Keep
 
 ---
 
+## Before anything — check the request (30 seconds)
+
+1. **Unfilled placeholders.** If the request contains template slots the user didn't fill — `<who>`, `<tone>`, `<audience>`, `<vibe>`, `[brand]`, `{product}`, "Audience: …" with nothing after it — **stop and ask for them in one short message** (one question per missing slot, with a suggested answer inferred from the project so they can just say "yes"). Don't silently invent the audience or tone. If the user can't be reached (non-interactive run), infer from the project and list the assumptions at the top of the report as `ASSUMED: …`.
+2. **Surface type.** Decide what you're working on and say it:
+   - **Site** (marketing, landing, portfolio, store front, blog) → full skill.
+   - **App** (signed-in dashboard, admin, tool, inbox, settings, tables) → follow **`references/app-track.md`** instead of the marketing guidance. Skip everything about heroes, landing-page sections, testimonials, pricing tables and scroll moments.
+   - **Mixed** → site rules for public pages, app track for signed-in pages.
+3. **Size the job.** If it's small — one stylesheet under ~300 lines, one page or a handful of components — use the **Quick path** below. Otherwise run the full workflow. Either way, load reference files only when a step needs them; don't read all of them up front.
+
+### Quick path (small jobs)
+1. Mode (usually DE-SLOP or POLISH) + preservation contract (Step 1) + a 3-line direction: audience, primary action, the AI-default look you're avoiding.
+2. Run `slop-scan.mjs`; read only the catalog sections it points to, plus §21b (raw controls) and §22 (Before → After).
+3. Fix Tier A, then Tier B, then the craft items you can see.
+4. Screenshot the changed pages at **390 and 1440** (add 768 if layout changes between). Sign in first if needed (Step 2).
+5. Build/tests, then a short report: changes, kept-with-reason, verification, verdict. Skip the full report template.
+
 ## Step 0 — Pick the mode and say it
 
 State the mode in your first message:
@@ -75,7 +91,14 @@ Before you start a redesign, inventory every link, route, form field, event hand
 ## Step 2 — Discovery (before designing anything)
 
 1. **Read the project**: README, `DESIGN.md`/brand docs, theme/Tailwind config, CSS variables, global styles, font loading, component library, layouts, routes, assets, icon libraries, existing animation code, tests.
-2. **Render it.** Run the dev server or open the URL. Screenshot key pages at **375, 768, 1024, 1280, 1440, 1920** (plus 320 and in-betweens where layouts wobble). Look at hover/focus/loading/empty/error states, mobile menu, forms, modals. Code alone is not enough to judge visual quality. If you cannot render, say so and mark visual results UNVERIFIED.
+2. **Render it.** Run the dev server or open the URL. Screenshot key pages at **390, 768, 1024, 1440, 1920** for full jobs (390 + 1440 for the quick path), plus in-betweens where layouts wobble. Look at hover/focus/loading/empty/error states, mobile menu, forms, modals. Code alone is not enough to judge visual quality.
+   - **Pages behind a login** — get in before screenshotting, in this order:
+     1. Look for a **dev/test login** the project already provides: seed or fixture users, `.env.example` / README test credentials, a dev auth bypass, a magic-link or OTP that logs to the console in dev, an e2e auth setup (e.g. Playwright `storageState`).
+     2. Use it **only on a local or clearly-marked test/staging environment**. Never use real user passwords, never create accounts on production, never commit credentials.
+     3. If nothing exists, **ask the user to sign in once in the browser** the agent controls (or to provide a test account), then continue in that session.
+     4. Make the busy states real: use seed data, or ask the user, so tables, inboxes and lists show realistic volume (empty, 1 item, many items, long text). An empty dashboard proves nothing.
+     5. If none of that is possible, screenshot what you can, and mark the signed-in pages **UNVERIFIED** in the report — don't claim them.
+   - If you cannot render at all, say so and mark visual results UNVERIFIED.
 3. **Write down** (briefly):
    - What the business is, the industry, the audience.
    - The visitor's job on each key page, and the **one primary action**.
@@ -91,6 +114,7 @@ Run the scanner for a fast first pass on source signals:
 ```bash
 node <skill-dir>/scripts/slop-scan.mjs <project-src-dir>
 ```
+Test, fixture and story files are skipped by default (`--include-tests` to scan them). Mild signals that appear only a few times are hidden (`--strict` shows everything). Treat hits as leads: confirm each one visually or in context before fixing, and ignore hits that are clearly real code or real data.
 
 Then inspect visually against **`references/slop-catalog.md`** (raw browser/OS controls — open every dropdown, pick a file, check a box, trigger autofill; colors, gradients/lighting, typography, labels, containers, layout, hero, radius/shadow, glass/decor, badges, buttons, icons, imagery, copy, fake credibility, motion, navigation, footer, forms, dashboards, engineering).
 
@@ -182,6 +206,7 @@ Use `references/report-template.md`: mode, understanding, audit table, chosen di
 | `references/slop-catalog.md` | Auditing — the full fingerprint list with tiers and detection signals |
 | `references/design-direction.md` | Choosing tone, palette, type, layout and composition for this business |
 | `references/design-system.md` | Writing tokens: color, type scale, spacing, radius, elevation, z-index |
+| `references/app-track.md` | Signed-in apps and dashboards — what applies, what to skip, app-specific slop |
 | `references/controls.md` | Replacing raw browser/OS controls (select, file input, checkbox, switch, scrollbars, dialogs) with themed, accessible ones |
 | `references/motion.md` | Building the animation layer — the premium motion playbook |
 | `references/copy.md` | Rewriting copy, handling credibility and missing data |

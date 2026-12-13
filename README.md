@@ -31,7 +31,7 @@ They work with Claude Code (CLI, VS Code, JetBrains, desktop), the Claude apps, 
 /anti-ai-slop redesign the homepage — be bold
 ```
 
-**Slop scanner:** `node skills/anti-ai-slop/scripts/slop-scan.mjs ./src [--json]`. It has 38 line rules plus project-wide checks (for example, "raw `<select>` found and nothing styles it"). It exits with code 1 on Tier A signals.
+**Slop scanner:** `node skills/anti-ai-slop/scripts/slop-scan.mjs ./src [--json]`. It has 39 line rules plus project-wide checks (for example, "raw `<select>` found and nothing styles it"). It exits with code 1 on Tier A signals.
 
 ## elevate-ui — make it stunning
 

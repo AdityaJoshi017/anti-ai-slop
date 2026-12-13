@@ -11,6 +11,9 @@ import { join, extname, relative } from "node:path";
 const args = process.argv.slice(2);
 const target = args.find((a) => !a.startsWith("--")) ?? ".";
 const asJson = args.includes("--json");
+const includeTests = args.includes("--include-tests");
+const strict = args.includes("--strict"); // show low-volume signals that are normally suppressed
+const TEST_PATH = /(^|[\\/])(__tests__|__mocks__|tests?|e2e|spec|specs|fixtures|cypress|playwright|stories|storybook)([\\/]|$)|\.(test|spec|stories|story|e2e|cy)\.[a-z]+$/i;
 const maxPerRule = Number((args.find((a) => a.startsWith("--max=")) ?? "--max=15").split("=")[1]);
 
 const EXT = new Set([".html", ".htm", ".css", ".scss", ".sass", ".less", ".js", ".jsx", ".ts", ".tsx",
@@ -18,7 +21,8 @@ const EXT = new Set([".html", ".htm", ".css", ".scss", ".sass", ".less", ".js", 
 const SKIP_DIRS = new Set(["node_modules", ".git", "dist", "build", ".next", ".nuxt", ".svelte-kit",
   ".astro", "out", "coverage", "vendor", ".vercel", ".output", ".turbo", ".cache"]);
 
-const R = (tier, cat, id, re, note) => ({ tier, cat, id, re, note });
+// min: only report when a rule fires at least this many times (common-but-mild signals); --strict shows all
+const R = (tier, cat, id, re, note, min = 1) => ({ tier, cat, id, re, note, min });
 const rules = [
   // Color & gradients
   R("B", "color", "purple-blue-gradient", /from-(purple|violet|indigo|fuchsia|pink|cyan)-\d{3}[^"'`]*?to-(blue|indigo|purple|violet|cyan|sky|fuchsia|pink)-\d{3}|#667eea|#764ba2/gi, "Purple/indigo→blue gradient — the #1 AI fingerprint"),
@@ -34,15 +38,17 @@ const rules = [
   R("B", "decor", "translucent-white", /\bbg-white\/(5|10)\b|\bborder-white\/(5|10)\b/gi, "Translucent white surfaces/borders (card soup on dark)"),
   R("B", "decor", "grid-dot-bg", /bg-\[radial-gradient|bg-grid|background-image:[^;]*(linear-gradient\(to right,[^;]*1px|radial-gradient\([^;]*1px)/gi, "Decorative grid / dot-matrix background"),
   // Shape
-  R("B", "shape", "rounded-2xl-plus", /\brounded-(2xl|3xl)\b/gi, "rounded-2xl/3xl — consistent with tone, or reflex?"),
-  R("B", "shape", "heavy-shadow", /\bshadow-(xl|2xl)\b/gi, "Heavy shadow on content"),
+  R("B", "shape", "rounded-2xl-plus", /\brounded-(2xl|3xl)\b/gi, "rounded-2xl/3xl used widely — consistent with tone, or reflex?", 6),
+  R("B", "shape", "heavy-shadow", /\bshadow-(xl|2xl)\b/gi, "Heavy shadows used widely on content", 4),
   R("B", "shape", "side-stripe", /\bborder-l-4\b|border-left:\s*[3-6]px solid/gi, "Colored side-stripe on content card"),
   // Typography
   R("B", "type", "default-font", /font-family:[^;]*\b(Inter|Poppins|Roboto|Montserrat|Open Sans|Lato|Plus Jakarta Sans)\b|family=(Inter|Poppins|Roboto|Montserrat|Plus\+Jakarta)|next\/font\/google['"][^\n]*\b(Inter|Poppins|Roboto|Montserrat)\b|\b(Inter|Poppins|Roboto|Montserrat)\(\{/g, "Default font — deliberate choice?"),
   R("B", "type", "escape-font", /\b(Space[ +]Grotesk|Geist|Satoshi|Bricolage[ +]Grotesque|Instrument[ +]Serif|Playfair[ +]Display|Fraunces|Cormorant)\b/g, "'Escape' font that is now its own fingerprint — deliberate?"),
   R("B", "type", "eyebrow", /\buppercase\b[^"'`\n]{0,80}\btracking-(wider|widest|\[0\.[2-9])|tracking-(wider|widest)[^"'`\n]{0,80}\buppercase\b/gi, "Tracked ALL-CAPS eyebrow label"),
-  R("B", "type", "tracking-tighter", /\btracking-tighter\b/gi, "Crushed tracking — check per size"),
-  R("B", "type", "fake-mono-label", /\b[A-Z]{3,}_[A-Z0-9_]{2,}\b/g, "Fake technical label like USER_METRICS_01 (check context — may be real code)"),
+  R("B", "type", "tracking-tighter", /\btracking-tighter\b/gi, "Crushed tracking used widely — check per size", 4),
+  // only in visible markup text (between > and <), so code constants like LEGAL_PAGES are ignored
+  R("B", "type", "fake-mono-label", />[^<>{}=;()]*?\b[A-Z]{2,}_[A-Z]{2,}(_[A-Z0-9]+)*\b[^<>{}=;()]*</g, "Fake technical label like USER_METRICS_01 shown to users"),
+  R("B", "type", "system-font-only", /font-family:\s*(system-ui|-apple-system|BlinkMacSystemFont|"?Segoe UI"?|Arial|Helvetica|sans-serif)\s*[,;]/gi, "Default system font as the main face — unchosen typography"),
   R("B", "type", "tiny-text", /\btext-\[(9|10|11)px\]|font-size:\s*(9|10|11)px/gi, "Very small text — readability"),
   // Motion
   R("A", "motion", "transition-all", /\btransition-all\b|transition:\s*all\b/gi, "transition: all — list properties instead"),
@@ -58,7 +64,7 @@ const rules = [
   R("A", "copy", "suspicious-metrics", /(\b\d{1,3},?000\+|\b99\.9+%|\b\d+x faster\b|\btrusted by (thousands|millions)\b|\b\d\.\d\/5 (stars|rating)\b)/gi, "Round credibility metric — verify it is real or remove"),
   R("A", "copy", "lorem", /lorem ipsum|John Doe|Jane Doe|Sarah (J|K)\.|Acme (Inc|Corp)/gi, "Placeholder / fake person or company"),
   // Engineering
-  R("B", "eng", "important", /!important/g, "!important override"),
+  R("B", "eng", "important", /!important/g, "!important used widely — style conflicts?", 5),
   R("B", "eng", "z-9999", /z-index:\s*9{3,}|\bz-\[9{3,}\]/gi, "z-index 9999 — use a scale"),
   R("B", "eng", "overflow-hidden-root", /(html|body)[^{]*\{[^}]*overflow-x:\s*hidden|<(html|body)[^>]*overflow-x:\s*hidden/gi, "overflow-x: hidden on root — masks a real overflow bug? prefer clip + fix cause"),
   R("B", "eng", "w-screen", /\bw-screen\b|width:\s*100vw/gi, "100vw can cause horizontal scroll with scrollbars"),
@@ -66,7 +72,7 @@ const rules = [
   R("A", "a11y", "img-no-alt", /<img(?![^>]*\balt=)[^>]*>/gi, "<img> without alt"),
   // Raw browser / OS controls (see catalog §21b)
   R("B", "native", "browser-dialog", /\b(window\.)?(alert|confirm|prompt)\(\s*["'`]/g, "alert()/confirm()/prompt() — browser modal with the site URL; use a themed <dialog>"),
-  R("B", "native", "title-tooltip", /<(button|a|span|div|svg|i)\b[^>]*\stitle=["'][^"']+["']/gi, "title= tooltip — OS tooltip; use a visible label or a custom tooltip"),
+  R("B", "native", "title-tooltip", /<(button|a|span|div|svg|i)\b[^>]*\stitle=["'][^"']+["']/gi, "title= tooltips — OS tooltip; use a visible label or a custom tooltip", 3),
 ];
 
 // Project-wide checks: raw controls present, but nothing in the project styles them.
@@ -99,6 +105,8 @@ function walk(p, out) {
 
 const files = [];
 walk(target, files);
+const skippedTests = includeTests ? 0 : files.filter((f) => TEST_PATH.test(relative(target, f))).length;
+if (!includeTests) for (let i = files.length - 1; i >= 0; i--) if (TEST_PATH.test(relative(target, files[i]))) files.splice(i, 1);
 if (!files.length) { console.error(`No scannable files under ${target}`); process.exit(2); }
 
 const results = rules.map((r) => ({ ...r, hits: [] }));
@@ -121,11 +129,13 @@ for (const c of projectChecks) {
   }
 }
 
+const suppressed = [];
+for (const r of results) if (!strict && r.hits.length && r.hits.length < r.min) { suppressed.push(`${r.id} (${r.hits.length})`); r.hits = []; }
 const found = results.filter((r) => r.hits.length);
 if (asJson) {
   console.log(JSON.stringify({ filesScanned: files.length, findings: found.map(({ re, ...r }) => r) }, null, 2));
 } else {
-  console.log(`slop-scan: ${files.length} files scanned\n`);
+  console.log(`slop-scan: ${files.length} files scanned` + (skippedTests ? `, ${skippedTests} test/fixture/story files skipped (--include-tests to scan them)` : "") + "\n");
   if (!found.length) console.log("No signals found. Still review visually — this scanner sees source, not design.");
   for (const tier of ["A", "B"]) {
     const group = found.filter((r) => r.tier === tier);
@@ -141,5 +151,6 @@ if (asJson) {
   const a = found.filter((r) => r.tier === "A").reduce((n, r) => n + r.hits.length, 0);
   const b = found.filter((r) => r.tier === "B").reduce((n, r) => n + r.hits.length, 0);
   console.log(`Summary: ${a} Tier A signal(s), ${b} Tier B signal(s). Signals are prompts for review, not verdicts.`);
+  if (suppressed.length) console.log(`Low-volume signals hidden: ${suppressed.join(", ")} (--strict to show).`);
 }
 process.exit(found.some((r) => r.tier === "A") ? 1 : 0);

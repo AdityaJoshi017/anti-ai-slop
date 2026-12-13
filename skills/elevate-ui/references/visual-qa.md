@@ -9,6 +9,12 @@ Reading code is not seeing design. Every elevation pass ends with a render-criti
 - Motion: record or step through the hero entrance, each scroll Moment and page transitions; scroll fast and slow; interrupt animations halfway.
 - Name files `<page>-<width>-<state>-r<round>.png` so rounds can be compared.
 
+### Signed-in pages
+1. Use the project's own dev/test login: seed or fixture users, `.env.example` or README test credentials, a dev auth bypass, a console-logged magic link or OTP in dev, or an e2e auth setup such as Playwright `storageState`. Use these only on local or clearly marked test/staging environments.
+2. If none exists, ask the user to sign in once in the browser the agent controls, or to provide a test account. Never use real user passwords, never create accounts on production, never commit credentials.
+3. Load realistic data (seed scripts or the user's demo workspace): 0, 1 and many items, long text, big numbers. An empty dashboard proves nothing.
+4. If you still can't get in, mark those pages UNVERIFIED. Don't score them.
+
 ## 2. Critique rubric (score 0–2 each, with one line of evidence)
 | # | Check | 2 = pass |
 |---|---|---|

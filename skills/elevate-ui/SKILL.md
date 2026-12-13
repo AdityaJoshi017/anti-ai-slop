@@ -17,6 +17,11 @@ Removing slop makes a site honest. This skill makes it **memorable**: a clear po
 - **Verify visually.** If you can't render and screenshot, say so and mark results UNVERIFIED.
 - **Slop first.** If the `anti-ai-slop` skill is installed and the site has AI-default patterns, run its DE-SLOP pass first (or apply its catalog). Never add new clichés while elevating — the escape defaults (cream + terracotta, italic serif word, Geist everywhere, black + gold, glass, bento) are slop too.
 
+## Before anything — check the request
+- **Unfilled placeholders** (`<who>`, `<tone>`, `<vibe>`, `[brand]`, "Audience:" left empty): stop and ask in one short message, offering a suggested answer inferred from the project for each. The Direction depends on them. If nobody can answer (non-interactive run), infer and list `ASSUMED: …` at the top of the report.
+- **Size the job.** For a small scope (one page, a few components, a short stylesheet): write the 5-line Direction, do Steps 3, 6 and 9 only, screenshot at 390 and 1440, and give a short report. Load reference files only when a step needs them.
+- **Signed-in pages**: get in before screenshotting (see `references/visual-qa.md` → Signed-in pages). Never use real passwords or production accounts.
+
 ## Step 1 — Read the product and pick the surface mode
 
 Read the project (README, any `DESIGN.md`/`PRODUCT.md`, theme/tokens, components, routes, real content and assets). Render key pages at 390, 768, 1024, 1440, 1920.
