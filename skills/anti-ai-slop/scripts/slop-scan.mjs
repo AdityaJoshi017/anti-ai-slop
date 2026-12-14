@@ -12,6 +12,7 @@ const args = process.argv.slice(2);
 const target = args.find((a) => !a.startsWith("--")) ?? ".";
 const asJson = args.includes("--json");
 const includeTests = args.includes("--include-tests");
+const full = args.includes("--full"); // always list every hit, even on big repos
 const strict = args.includes("--strict"); // show low-volume signals that are normally suppressed
 const TEST_PATH = /(^|[\\/])(__tests__|__mocks__|tests?|e2e|spec|specs|fixtures|cypress|playwright|stories|storybook)([\\/]|$)|\.(test|spec|stories|story|e2e|cy)\.[a-z]+$/i;
 const maxPerRule = Number((args.find((a) => a.startsWith("--max=")) ?? "--max=15").split("=")[1]);
@@ -143,7 +144,24 @@ if (asJson) {
 } else {
   console.log(`slop-scan: ${files.length} files scanned` + (skippedTests ? `, ${skippedTests} test/fixture/story files skipped (--include-tests to scan them)` : "") + "\n");
   if (!found.length) console.log("No signals found. Still review visually — this scanner sees source, not design.");
-  for (const tier of ["A", "B"]) {
+  const total = found.reduce((n, r) => n + r.hits.length, 0);
+  const summary = !full && total > 150;
+  if (summary) {
+    console.log(`Big result (${total} signals) — summary mode. Fix by rule, starting with Tier A; --full lists every line.\n`);
+    for (const tier of ["A", "B"]) {
+      const group = found.filter((r) => r.tier === tier).sort((x, y) => y.hits.length - x.hits.length);
+      if (!group.length) continue;
+      console.log(tier === "A" ? "== TIER A — must fix ==" : "== TIER B — remove or justify ==");
+      for (const r of group) {
+        const byFile = {};
+        for (const h of r.hits) byFile[h.file] = (byFile[h.file] || 0) + 1;
+        const top = Object.entries(byFile).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([f, n]) => `${f} (${n})`).join(", ");
+        console.log(`  ${String(r.hits.length).padStart(5)}  ${r.id} — ${r.note}\n         top: ${top}`);
+      }
+      console.log("");
+    }
+  }
+  if (!summary) for (const tier of ["A", "B"]) {
     const group = found.filter((r) => r.tier === tier);
     if (!group.length) continue;
     console.log(tier === "A" ? "== TIER A — must fix ==" : "== TIER B — remove or justify ==");

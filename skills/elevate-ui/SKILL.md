@@ -14,25 +14,34 @@ Removing slop makes a site honest. This skill makes it **memorable**: a clear po
 - **Never fake facts.** No invented stats, testimonials, logos, ratings, scarcity. Missing proof becomes `[NEEDS REAL DATA: …]`.
 - **Accessibility and performance are part of "stunning".** WCAG 2.2 AA, keyboard, focus, reduced motion, LCP ≤ 2.5s / INP ≤ 200ms / CLS ≤ 0.1 targets. A gorgeous site that janks or excludes people is not premium.
 - **No raw OS/browser controls.** Every select, file input, checkbox, switch, scrollbar, dialog and button is themed (`references/controls.md`).
-- **Verify visually.** If you can't render and screenshot, say so and mark results UNVERIFIED.
+- **Verify visually, and by clicking.** If you can't render and screenshot, say so and mark results UNVERIFIED. Screenshots don't prove menus, modals and toggles still work; click them.
+- **Keep it undoable.** Record a baseline before the first edit (see "Before anything"). Never `git checkout`/`git stash`/reset files that hold the user's own uncommitted changes.
+- **Never touch real data.** Don't run the app, migrations or seeds against a remote or production database; check what the app connects to first. Don't change the user's settings defaults or reset passwords.
+- **Register, don't guess.** Anything that needs product knowledge (removing a chart, merging pages, changing what a column means) goes in the report as a decision for the user, not into the code.
 - **Slop first.** If the `anti-ai-slop` skill is installed and the site has AI-default patterns, run its DE-SLOP pass first (or apply its catalog). Never add new clichés while elevating — the escape defaults (cream + terracotta, italic serif word, Geist everywhere, black + gold, glass, bento, neo-brutalism) are slop too.
 
 ## Before anything — check the request
-- **Ran anti-ai-slop just before?** Don't redo its work: reuse its Direction/contract, slop fixes, controls and scan results. Skip re-reading `controls.md`, the slop catalog and its direction file; start at Step 3 and only add what it doesn't cover (visual richness, Moments, motion system, UX depth).
+- **Ran anti-ai-slop just before?** Don't redo its work: reuse its Direction/contract, slop fixes, controls and scan results. Skip re-reading `controls.md`, the slop catalog and its direction file; still do Step 1's Existing identity and Structure audit (anti-ai-slop doesn't), then start at Step 3 and only add what it doesn't cover (visual richness, Moments, motion system, UX depth).
 - **Unfilled placeholders** (`<who>`, `<tone>`, `<vibe>`, `[brand]`, "Audience:" left empty): stop and ask in one short message, offering a suggested answer inferred from the project for each. The Direction depends on them. If nobody can answer (non-interactive run), infer and list `ASSUMED: …` at the top of the report.
-- **Size the job.** For a small scope (one page, a few components, a short stylesheet): write the 5-line Direction, do Steps 3, 6 and 9 only, screenshot at 390 and 1440, and give a short report. Load reference files only when a step needs them.
+- **Pick the scope and say it.** **Elevate**: keep page structure and layout, raise the craft (type, colour, spacing, states, motion). **Redesign**: new page compositions (structure, grouping, navigation layout, chart and KPI presentation) with the same routes, data, forms, handlers and wording. If the user says "redesign", "new look", "it still looks the same", or complains about layout, it's Redesign. If unclear, ask in the same message as any other questions. Never quietly do an Elevate when a Redesign was asked for.
+- **Size the job.** Small (one page, a few components, a short stylesheet): read the existing identity and record the baseline (one line each), write the 5-line Direction, do Steps 3, 6 and 9 only, screenshot at 390 and 1440, short report. **Large** (about 10+ pages, a shared layout, an admin panel or app): do the structure audit in Step 1 and work shell → frame → page types → components. Load reference files only when a step needs them.
+- **Baseline.** Before any edit: save `git status --porcelain` (and the list of files that already had uncommitted changes) to a scratch file outside the repo; back up the exact content of any such file before your first edit to it; keep a running list of every file you edit or create. This feeds the Undo section of the report.
 - **Signed-in pages**: get in before screenshotting (see `references/visual-qa.md` → Signed-in pages). Never use real passwords or production accounts.
 
 ## Step 1 — Read the product and pick the surface mode
 
-Read the project (README, any `DESIGN.md`/`PRODUCT.md`, theme/tokens, components, routes, real content and assets). Render key pages at 390, 768, 1024, 1440, 1920.
+Read the project (README, any `DESIGN.md`/`PRODUCT.md`, theme/tokens, components, routes, real content and assets). Render key pages at the widths for the job size (Step 9); for Operate surfaces always include the users' real screen width (often 1920).
+
+**Existing identity (required for any existing product).** Before inventing anything, pull what the product already is from the code: CSS variables and theme config, inline styles in the base layout/navbar/sidebar, logo and icon files, `manifest` `theme_color`/`background_color`, `<meta name="theme-color">`, loaded fonts. Write down the 3–6 colours actually in use and where each appears (nav, primary button, links, page background, headers), plus fonts and marks. **Default: the new palette is built from these.** A new palette is the exception: only when the user asks for a new brand, or the existing colours are themselves AI defaults (e.g. Tailwind slate + `#3B82F6`) with no brand meaning, and you must say which.
+
+**Structure audit (large jobs; do it from the code before any styling).** List: the page types (list/table, detail, form, dashboard, settings…) with one example route each; the shell (sidebar, top bar, the file that renders them); the page frame (every max-width/container rule in use, the page-header pattern(s)); charts and KPI blocks per page. Flag inconsistencies (e.g. "11 different page widths", "sidebar is default slate + blue"). These are fixed first, because restyling components on top of an inconsistent frame still looks like a template. Optionally run the fresh-eyes review (`references/visual-qa.md` §3) on these "before" screenshots to seed the finding list.
 
 Then classify each surface — this decides how loud you are allowed to be:
 
 | Surface mode | Examples | Visual volume | Motion volume |
 |---|---|---|---|
 | **Persuade** | Landing, campaign, product launch, agency | High: bold type, rich imagery, one signature moment per page | Expressive hero + 2–4 scroll moments |
-| **Operate** | Dashboard, admin, SaaS app, tools, inbox | Low-medium: precision, density, calm color, crisp states | Functional only; fast; no entrances on repeated actions |
+| **Operate** | Dashboard, admin, SaaS app, tools, inbox | Low-medium: precision, density, crisp states; calm but **not colourless** (brand colour on primary actions, current page, positive/negative) | Functional only; fast; no entrances on repeated actions |
 | **Read** | Docs, blog, news, knowledge base | Low: typography is the design | Almost none |
 | **Showcase** | Portfolio, gallery, architecture, fashion, menu photos | The work leads, chrome recedes | Media-led reveals, slow and smooth |
 | **Transact** | Store, checkout, booking, forms | Medium: product imagery, trust, clarity | Feedback motion; no delay on buy paths |
@@ -53,7 +62,13 @@ For redesigns/new builds also do the **anti-sameness step**: list 3–4 directio
 
 Persist the result: create or update **`DESIGN.md`** at the project root using `references/design-md-template.md` (tokens in YAML front matter + rationale). Every later decision must agree with it. If the user gave references (sites, screenshots, Dribbble shots, a brand's DESIGN.md), extract their principles into DESIGN.md — never copy layouts or identities.
 
-**Stop and show the Direction + 3-line visual summary to the user for approval** when the change is large (redesign/new build) and the user is available. For polish work, proceed.
+**Stop for approval** when the change is large (Redesign, new build, or a new palette) and the user is available. Show concrete things, not a mood:
+- current palette next to the proposed one, as hex values with roles (nav/shell, primary action, links, page background, positive, negative);
+- one line on what visibly changes on the main screen (and, for Redesign, what changes in layout);
+- the direct question: **"Keep your brand colours or change them?"**;
+- with a suggested answer for each, inferred from the project: which pages are in scope and which must stay untouched; which layouts to keep; any reference site or screenshot; what "better" means to them (more colour, density, clarity, mobile).
+
+If no one can answer, keep the existing brand and mark it `ASSUMED`. For Elevate-scope polish, proceed.
 
 ## Step 3 — Build the visual system
 
@@ -62,6 +77,7 @@ Follow `references/direction.md` (type, color, texture, imagery, iconography, la
 - **Color by contrast, not by vibe.** Generate scales with `node <skill-dir>/scripts/palette.mjs <brand-hex>` (OKLCH ramps + WCAG contrast table + CSS variables). Neutrals tinted toward the world's material. One accent with a job.
 - **Texture and depth** so nothing looks like flat plastic: grain, paper, subtle tonal gradients within one hue, real shadows with offset, layered surfaces (`references/visual-richness.md`).
 - **Imagery is the biggest lever.** Real photography/product shots, consistent crops and color grade, art-directed treatments (duotone, masks, frames from the World). Missing assets → ask or flag, don't fill with generic stock/AI art.
+- **Keep DESIGN.md in sync.** Any token change updates DESIGN.md in the same step; the contract never describes colours the code no longer uses.
 - **Theme the browser surfaces**: selection, caret, scrollbars, focus ring, autofill, `color-scheme`, link underline offset.
 
 ## Step 4 — Compose layouts with intent
@@ -72,6 +88,10 @@ From `references/direction.md` → Layout:
 - Persuade pages: roughly one idea per screen at 1440×900; the hero stands alone above the fold with the primary action visible.
 - Operate surfaces: real app proportions (sidebar ~240–280px, content capped ~1440–1600px), density appropriate to the task.
 - Mobile is recomposed, not squashed.
+
+**Large jobs: work in this order** — shell (sidebar, top bar, both themes) → page frame (one width rule per page type, e.g. tables full width, detail and form pages one shared capped width with the same left edge; one page-header pattern) → page types → components. Change the shared layout/include, not every page; give pages a documented opt-out (a body class or template block) so the user can say "leave these pages alone" without a revert.
+
+**Redesign scope:** before rolling anything out, compose 1–2 representative page types from what the user does on them (e.g. a list page and a detail page: where filters live, how KPIs read, where charts go, what leads the header). Show them for approval, then apply the same structure to the other pages of that type. Redesign may change page structure, grouping, chart choice, KPI presentation and navigation layout; routes, data, forms, handlers and wording stay.
 
 ## Step 5 — Add the visual moments
 
@@ -107,19 +127,25 @@ Use the project's component library first; theme it. When adding components, fol
 |---|---|---|
 | Small (one page, a few components, a dashboard tweak) | 390 + 1440 | 1, plus a re-check of what you fixed |
 | Medium (a few pages, one app area) | 390, 768, 1440 | 2 |
-| Large (full site, redesign, new build) | 390, 768, 1024, 1440, 1920 | 2+ |
+| Large (full site, redesign, new build, admin panel) | 390, 768, 1024, 1440, 1920 | 2+ |
+
+Operate surfaces always add the users' real screen width (often 1920); that's where frame and width problems show.
 
 
 Follow `references/visual-qa.md`:
 1. Screenshot every changed page/section at the widths in the table (browser pane, Playwright MCP, or the project's e2e tool).
-2. Critique each screenshot against the Direction with the rubric (hierarchy, type, color, rhythm, imagery, moments, polish, AI-default check). Be harsh: "would this get featured on a curated gallery?"
-3. Record motion: scroll through, open/close things, interrupt animations halfway; check 60fps and CLS.
-4. Fix, re-shoot, re-score. Stop only when every rubric line passes or remaining issues are listed.
+2. Score with the rubric for the surface: the Site rubric for Persuade/Read/Showcase/Transact, the **Operate rubric** for apps and admin panels. One line of evidence per score. Be harsh.
+3. Large jobs: a **contact sheet** of all pages side by side at the widest width. Content edge, header pattern, card style and number style must match on every page.
+4. **Click-test** shared components on several pages, including the heaviest ones (`references/visual-qa.md` → Interaction checks). Record motion: open/close, interrupt halfway; check jank and CLS.
+5. **Fresh-eyes review** by a separate subagent given only screenshots and DESIGN.md: "what still looks AI-generated or generic?" Fix what it finds.
+6. Fix, re-shoot, re-score. Stop only when every rubric line passes or remaining issues are listed.
+
+**These are not optional.** The report must contain the rubric table with evidence and the fresh-eyes answer verbatim. If any of them didn't run, the verdict is UNVERIFIED, whatever the screenshots look like. Don't grade your own "AI-default" line as a pass without checking the shell and frame against it.
 
 Then run build/lint/tests and the regression inventory (every link, form, handler still works).
 
 ## Step 10 — Report
-Direction (5 lines) · what changed (system → components → pages → motion) · the Moments and why · before/after screenshots or descriptions · rubric scores with evidence · verification (a11y, perf, regression) · open items (`[NEEDS REAL DATA]`, assets needed) · verdict: **SHIP / ITERATE (list) / UNVERIFIED**.
+**One report**, not several; keep it proportional to the visible change. Scope (Elevate/Redesign) · Direction (5 lines) · existing identity kept or changed (hex before → after) · what changed (shell → frame → system → pages → motion) · the Moments and why · before/after screenshots · rubric table with evidence · fresh-eyes answer verbatim · verification (a11y, perf, click tests, regression) · **decisions for the user** (registered, not guessed) · open items (`[NEEDS REAL DATA]`, assets) · **Undo** (files safe to reset to HEAD; files with mixed changes and their backup paths; created files to delete) · verdict: **SHIP / ITERATE (list) / UNVERIFIED**.
 
 ## Reference files
 | File | Use |
@@ -132,7 +158,8 @@ Direction (5 lines) · what changed (system → components → pages → motion)
 | `references/ux-craft.md` | Task flows, IA, forms, states, feedback, worst-case data |
 | `references/components.md` | Where to get components, how to vet them |
 | `references/controls.md` | Themed replacements for OS controls |
-| `references/visual-qa.md` | Screenshot loop, critique rubric, motion QA |
+| `references/visual-qa.md` | Screenshot loop, Site and Operate rubrics, click tests, fresh eyes, signed-in pages |
+| `references/app-track.md` | Apps and admin panels: app slop, layout norms, charts and figures |
 | `references/resources.md` | Curated tools, fonts, icons, shaders, 3D, inspiration — with licenses |
 | `scripts/palette.mjs` | OKLCH palette ramps + WCAG contrast table + CSS variables |
 | `scripts/deal.mjs` | Anti-sameness dealer for direction tie-breaks |

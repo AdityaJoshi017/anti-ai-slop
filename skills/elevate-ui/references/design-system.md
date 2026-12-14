@@ -96,3 +96,9 @@ For dark mode, redefine the same semantic roles under `[data-theme="dark"]` / `p
 
 ## 6. Component checklist
 For every shared component define: anatomy, sizes, variants, and the states that apply — default, hover, focus-visible, active/pressed, disabled, loading, error, success/selected, empty. Keep heights consistent across buttons/inputs/selects in the same row. Icon size and stroke consistent; icon + label optically centered.
+
+## 7. Overriding an existing framework (Bootstrap, Tailwind, a theme)
+- Same specificity means **last rule wins**: put media-query overrides after the base rules they override, in the same layer/file order.
+- No blanket resets on framework containers (`margin: 0 !important` on `.navbar *` cancels `ml-auto`). Target the exact element.
+- Don't fight `!important` with more `!important`; find the rule that wins in devtools and change it at the source or in the right layer (Tailwind v4: `@layer base/components`).
+- Theme through one shared stylesheet/include loaded once in the base layout, with a documented per-page opt-out (body class or template block).

@@ -24,8 +24,16 @@ Tier A rules (no fake data, nothing broken, accessibility), raw OS controls (§2
 | Default OS dropdown for workspace/account switching | Menu button with current workspace, list with checkmark, search for many items |
 | Mystery-meat icon buttons | Label or tooltip plus `aria-label`; keyboard shortcuts shown in menus |
 
+## Charts and figures
+- **Figures are ink.** Don't colour numbers by column (green money, blue %, purple averages). Colour only where it means something: overdue, failed, negative, over limit.
+- One decimal rule per column (₹0 or ₹0.00, never both in one table); tabular numbers, right-aligned; units in the header, not every cell.
+- Charts only where they answer a question someone on this page actually asks. One palette from the brand: a single accent for single-series charts, tints of one hue for multi-series, colour reserved for meaning. Labelled axes, no 3D, no gradients.
+- About two charts per page at most; tables lead on working pages, charts go below the table or behind a toggle. Removing a chart is a product decision: register it, don't delete it.
+- A KPI row beats a row of KPI cards: one ruled line of label + figure, comparison named ("vs last month") or none.
+
 ## App layout norms
-- Sidebar ~220–280px (collapsible), content max width ~1440–1600px, or full width for tables.
+- Sidebar ~220–280px (collapsible), built from the product's own colours, not default slate + blue. Content max width ~1440–1600px, or full width for tables.
+- **One page frame:** one width rule per page type (e.g. tables full width; detail and form pages one shared capped width with the same left edge) and one page-header pattern on every page. Mixed `max-w-*` per page is the most common big-app tell.
 - Page structure: title + one-line description (optional) → toolbar (filters, search, primary action on the right) → content.
 - Tables: sticky header, right-aligned numbers with `tabular-nums`, row hover, truncation with full text on hover or focus, sortable headers, a responsive strategy (horizontal scroll with an edge shadow, or stacked rows on phones).
 - Forms: labels above fields, logical groups, primary action bottom-left or bottom-right consistently, inline validation, saved state shown.

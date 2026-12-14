@@ -58,7 +58,7 @@ Fabricated testimonials and purple gradients are **not** the same severity. Keep
 3. **Size the job.** If it's small — one stylesheet under ~300 lines, one page or a handful of components — use the **Quick path** below. Otherwise run the full workflow. Either way, load reference files only when a step needs them; don't read all of them up front.
 
 ### Quick path (small jobs)
-1. Mode (usually DE-SLOP or POLISH) + preservation contract (Step 1) + a 3-line direction: audience, primary action, the AI-default look you're avoiding.
+1. Mode (usually DE-SLOP or POLISH) + preservation contract and baseline (Step 1) + a 3-line direction: audience, primary action, the AI-default look you're avoiding.
 2. Run `slop-scan.mjs`; read only the catalog sections it points to, plus §21b (raw controls) and §22 (Before → After).
 3. Fix Tier A, then Tier B, then the craft items you can see.
 4. Screenshot the changed pages at **390 and 1440** (add 768 if layout changes between). Sign in first if needed (Step 2).
@@ -86,6 +86,8 @@ If the user asked for implementation, do not stop at an audit unless blocked. If
 Unless the user explicitly authorizes it, do **not**: change framework or stack, rewrite the app, touch DB schema or API contracts, alter auth/authorization/payments, change routes/URLs/meta/SEO structure, remove analytics, change prices or factual business info, remove legal disclosures, replace real content with placeholder, replace established brand assets (logo, guideline colors), add heavy dependencies without need.
 
 Distinguish an **intentional brand decision** from an **accidental default** before replacing either. If unsure, keep it or ask.
+
+**Baseline (every mode, before the first edit):** save `git status --porcelain` and the list of files that already have uncommitted changes to a scratch file outside the repo; back up the exact content of any such file before you first edit it; keep a running list of every file you edit or create. Never `git checkout`/`git stash`/reset files holding the user's own changes. The report ends with an **Undo** section (files safe to reset to HEAD, mixed files with backup paths, created files to delete). Never run the app, migrations or seeds against a remote or production database.
 
 Before you start a redesign, inventory every link, route, form field, event handler, heading and analytics hook on the pages you'll touch. After, verify none went missing (`scripts/slop-scan.mjs` does not do this — do it by diffing the inventory).
 
@@ -115,7 +117,7 @@ Run the scanner for a fast first pass on source signals:
 ```bash
 node <skill-dir>/scripts/slop-scan.mjs <project-src-dir>
 ```
-Test, fixture and story files are skipped by default (`--include-tests` to scan them). Mild signals that appear only a few times are hidden (`--strict` shows everything). Treat hits as leads: confirm each one visually or in context before fixing, and ignore hits that are clearly real code or real data.
+Big repo? It switches to a summary (counts per rule + top files) when there are many hits; `--full` lists every line. Test, fixture and story files are skipped by default (`--include-tests` to scan them). Mild signals that appear only a few times are hidden (`--strict` shows everything). Treat hits as leads: confirm each one visually or in context before fixing, and ignore hits that are clearly real code or real data.
 
 Then inspect visually against **`references/slop-catalog.md`** (raw browser/OS controls — open every dropdown, pick a file, check a box, trigger autofill; colors, gradients/lighting, typography, labels, containers, layout, hero, radius/shadow, glass/decor, badges, buttons, icons, imagery, copy, fake credibility, motion, navigation, footer, forms, dashboards, engineering).
 
@@ -173,7 +175,7 @@ Run what the project has: build, typecheck, lint, unit/e2e tests. Check console 
 - **Visual**: re-screenshot at all widths; compare with baseline. Look for clipping, overlap, horizontal scroll, distorted media, awkward wraps, orphan words, inconsistent spacing, missing states, *newly introduced clichés*.
 - **Accessibility (WCAG 2.2 AA)**: contrast, keyboard path, visible focus, labels, alt text, landmarks, dialog focus, targets ≥ 24×24 CSS px (aim 44×44 on touch), reduced motion honored, no color-only status.
 - **Performance**: no regressions; aim LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 (field targets — don't claim them from one local run). Fonts subset + `font-display: swap`, images sized and lazy below the fold, no heavy library for a trivial effect.
-- **Functional regression**: every inventoried link/form/handler/route/analytics hook still works.
+- **Functional regression**: every inventoried link/form/handler/route/analytics hook still works. Click shared components (menus, mobile toggle, modals, tabs) on several pages; check no framework script (jQuery, Bootstrap…) loads twice and that data-attributes match the loaded version (`data-toggle` vs `data-bs-toggle`). Hard-reload or version CSS URLs before judging.
 
 **Critical failures block approval regardless of how good it looks.**
 

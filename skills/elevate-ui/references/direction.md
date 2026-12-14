@@ -48,7 +48,9 @@ One site can mix modes: a jewellery shop's homepage is Showcase/Persuade, its ch
 4. Secondary text on colored surfaces is tinted from that surface's hue, not grey.
 5. Borders ≈ ink at 6–12% opacity, or a dedicated border token.
 6. Gradients: tonal shifts within one hue family, or gradients that come from the World (sky, metal sheen, light on paper). Not hue-to-hue rainbows.
-7. Dark mode is chosen by the use scene (night use, media, pro tools), not by "dark looks premium".
+7. **Existing product: start from its real colours** (SKILL Step 1 → Existing identity). Refine them (contrast, ramps, roles); don't replace them unless asked.
+8. **Calm is not colourless.** In Operate surfaces keep chrome quiet, but primary actions, the current-page state and positive/negative values carry the brand's real colours at full strength. A grey-on-grey admin panel reads as "dull", not "premium".
+9. Dark mode: build it from the same hues (ink on charcoal, a muted version of the accent), not the stock "navy + electric blue". Dark mode is chosen by the use scene (night use, media, pro tools), not by "dark looks premium".
 
 ## 6. Imagery & iconography
 - Real photography beats everything. Consistent grade, crop ratios and lighting across the site; focal points kept on mobile crops.
