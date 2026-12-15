@@ -201,8 +201,49 @@ Never hide a scrollbar on content that scrolls.
 ```
 `dialog.showModal()` gives focus trapping, Esc and inert background for free. Read `dialog.returnValue` after `close`.
 
+### 6b. Promise-based alert/confirm that works inside framework modals
+Bootstrap 5 (and similar) modals trap focus; a `<dialog>` appended to `<body>` while a modal is open can't receive focus. Append it **inside the open modal** when there is one:
+```js
+// ui-dialog.js — load once in the base layout
+function uiDialog({ title = "", message = "", ok = "OK", cancel = null, danger = false }) {
+  return new Promise((resolve) => {
+    const d = document.createElement("dialog");
+    d.className = "dialog";
+    d.setAttribute("aria-labelledby", "ui-dlg-t");
+    d.innerHTML = `<form method="dialog"><h2 id="ui-dlg-t"></h2><p></p><menu class="dialog__actions">
+      ${cancel ? '<button value="cancel" class="btn" autofocus></button>' : ""}
+      <button value="ok" class="btn ${danger ? "btn--danger" : "btn--primary"}" ${cancel ? "" : "autofocus"}></button></menu></form>`;
+    d.querySelector("h2").textContent = title; d.querySelector("p").textContent = message;
+    if (cancel) d.querySelector('[value="cancel"]').textContent = cancel;
+    d.querySelector('[value="ok"]').textContent = ok;
+    const host = document.querySelector(".modal.show .modal-content") || document.body; // inside the open modal's focus trap
+    host.appendChild(d);
+    d.addEventListener("close", () => { resolve(d.returnValue === "ok"); d.remove(); }, { once: true });
+    d.showModal();
+  });
+}
+window.uiAlert = (message, title = "") => uiDialog({ title, message });
+window.uiConfirm = (message, opts = {}) => uiDialog({ title: opts.title ?? "", message, ok: opts.ok ?? "Confirm", cancel: opts.cancel ?? "Cancel", danger: !!opts.danger });
+```
+**Conversion rules**
+- `alert(msg)` → `uiAlert(msg)` is safe as-is when **nothing after it depends on blocking** (the usual case: a message, then the function ends or the code doesn't care). If later code must wait (a redirect, a reload, a focus move), make the function `async` and use `await uiAlert(msg)` before that code.
+- `if (!confirm(msg)) return;` → make the enclosing function `async` and write `if (!(await uiConfirm(msg))) return;`. Check its callers: an `onclick="doThing()"` caller is fine; a caller that uses the return value now gets a Promise.
+- `onsubmit="return confirm('…')"` → remove the attribute and intercept once:
+  ```js
+  document.addEventListener("submit", async (e) => {
+    const f = e.target.closest("form[data-confirm]");
+    if (!f || f.dataset.confirmed) return;
+    e.preventDefault();
+    if (await uiConfirm(f.dataset.confirm, { danger: f.hasAttribute("data-danger") })) { f.dataset.confirmed = "1"; f.requestSubmit(e.submitter); }
+  });
+  ```
+  with `<form data-confirm="Place this order?">`. `requestSubmit(e.submitter)` keeps the clicked button's `name/value`.
+- `<a href="/delete/1" onclick="return confirm('…')">` → same pattern with `a[data-confirm]` and `location.href = a.href` after confirming.
+- `prompt()` → a small `<dialog>` with a labelled input; never chain several prompts.
+- Leave third-party library internals alone; wrap them only if their dialogs are visible to users.
+
 ## 7. Tooltips instead of `title=`
-Prefer a visible label. If a tooltip is needed, use the Popover API with anchor positioning (enhancement) or the project's tooltip component; show on hover **and** focus, dismiss on Esc, never hide essential info in it.
+Prefer a visible label. If an app has hundreds of `title=` hints, don't hand-convert each: add **one tooltip helper** in the base layout that upgrades `[title]` on interactive elements (move the text to `data-tip` + `aria-label` if there's no visible label, show on hover and focus after ~300ms, dismiss on Esc), and keep framework tooltips (`data-bs-toggle="tooltip"`) as they are, themed. If a tooltip is needed, use the Popover API with anchor positioning (enhancement) or the project's tooltip component; show on hover **and** focus, dismiss on Esc, never hide essential info in it.
 
 ## 8. Global polish (do once)
 ```css

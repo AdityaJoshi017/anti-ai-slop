@@ -13,7 +13,7 @@ Removing slop makes a site honest. This skill makes it **memorable**: a clear po
 - **Don't break anything.** Routes, forms, handlers, auth, payments, analytics, SEO structure, legal and factual content stay intact. A redesign changes presentation, not behavior, unless asked.
 - **Never fake facts.** No invented stats, testimonials, logos, ratings, scarcity. Missing proof becomes `[NEEDS REAL DATA: …]`.
 - **Accessibility and performance are part of "stunning".** WCAG 2.2 AA, keyboard, focus, reduced motion, LCP ≤ 2.5s / INP ≤ 200ms / CLS ≤ 0.1 targets. A gorgeous site that janks or excludes people is not premium.
-- **No raw OS/browser controls.** Every select, file input, checkbox, switch, scrollbar, dialog and button is themed (`references/controls.md`).
+- **No Windows/OS or browser-native UI.** Every select, file input, checkbox, switch, scrollbar, dialog and button is themed; no `alert()/confirm()/prompt()` (use the modal-safe dialog in `references/controls.md` §6b) and no `title=` tooltips (one tooltip helper instead).
 - **Verify visually, and by clicking.** If you can't render and screenshot, say so and mark results UNVERIFIED. Screenshots don't prove menus, modals and toggles still work; click them.
 - **Keep it undoable.** Record a baseline before the first edit (see "Before anything"). Never `git checkout`/`git stash`/reset files that hold the user's own uncommitted changes.
 - **Never touch real data.** Don't run the app, migrations or seeds against a remote or production database; check what the app connects to first. Don't change the user's settings defaults or reset passwords.
@@ -123,6 +123,8 @@ Follow `references/ux-craft.md`: primary task path in as few steps as possible, 
 
 ## Step 8 — Components
 
+**Details pass (this is where "expensive" comes from).** Follow `references/details.md`: pick 2–3 detail moves for the whole site, at least one derived from the product's World (e.g. a row that floods with each item's real colour), write them in DESIGN.md, and apply them to every button, link, nav item, chip, input, clickable card and row, with hover, focus-visible, press, selected, disabled and loading states on one timing family. Operate surfaces keep this quiet (press, focus, selection, one underline), but never skip it.
+
 Use the project's component library first; theme it. When adding components, follow `references/components.md` for vetted sources (shadcn ecosystem, React Aria, Radix, animated component libraries) and license checks. Replace every raw OS control with `references/controls.md` recipes.
 
 ## Step 9 — Visual QA loop (mandatory; size it to the job)
@@ -163,6 +165,7 @@ Then run build/lint/tests and the regression inventory (every link, form, handle
 | `references/motion-system.md` | Personalities, timing math, easing, choreography, recipes, tools |
 | `references/ux-craft.md` | Task flows, IA, forms, states, feedback, worst-case data |
 | `references/components.md` | Where to get components, how to vet them |
+| `references/details.md` | Button, link, hover, press and selection details: rules, timing table, tested CSS recipes, what to avoid |
 | `references/controls.md` | Themed replacements for OS controls; interface details (links, targets, forms, loading, URL state) |
 | `references/visual-qa.md` | Screenshot loop, Site and Operate rubrics, click tests, fresh eyes, signed-in pages |
 | `references/app-track.md` | Apps and admin panels: app slop, layout norms, charts and figures |

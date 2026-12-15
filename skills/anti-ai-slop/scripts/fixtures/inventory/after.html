@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+<h2>Order</h2>
+{% if qty > 0 %}<span class="tag">In stock</span>{% endif %}
+<form action="{% url 'place_order' %}" method="post" class="panel">
+  <label for="qty">Quantity</label>
+  <input id="qty" name="qty" type="number" class="field">
+  <select name="side" class="field"><option>BUY</option><option>SELL</option></select>
+  <button id="buy-button" class="btn btn--primary" onclick="placeOrder('{{ ipo.id }}')">{% trans "Buy" %}</button>
+  <button class="btn" data-bs-toggle="modal" data-bs-target="#reviewModal">Review</button>
+</form>
+<h2>Tools</h2>
+<a href="/export/" class="btn">Download CSV</a>
+<a href="/reports/">Reports</a>
+<h2>More</h2>
+<button id="refresh">Refresh</button>

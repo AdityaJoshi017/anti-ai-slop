@@ -61,7 +61,7 @@ Fabricated testimonials and purple gradients are **not** the same severity. Keep
 1. Mode (usually DE-SLOP or POLISH) + preservation contract and baseline (Step 1) + a 3-line direction: audience, primary action, the AI-default look you're avoiding.
 2. Run `slop-scan.mjs`; read only the catalog sections it points to, plus §21b (raw controls) and §22 (Before → After).
 3. Fix Tier A, then Tier B, then the craft items you can see.
-4. Screenshot the changed pages at **390 and 1440** (add 768 if layout changes between). Sign in first if needed (Step 2).
+4. Screenshot the changed pages at **390 and 1440** (add 768 if layout changes between). Sign in first if needed (Step 2). If you touched markup, run `inventory.mjs` on the changed files.
 5. Build/tests, then a short report: changes, kept-with-reason, verification, verdict. Skip the full report template.
 
 ## Step 0 — Pick the mode and say it
@@ -89,7 +89,14 @@ Distinguish an **intentional brand decision** from an **accidental default** bef
 
 **Baseline (every mode, before the first edit):** save `git status --porcelain` and the list of files that already have uncommitted changes to a scratch file outside the repo; back up the exact content of any such file before you first edit it; keep a running list of every file you edit or create. Never `git checkout`/`git stash`/reset files holding the user's own changes. The report ends with an **Undo** section (files safe to reset to HEAD, mixed files with backup paths, created files to delete). Never run the app, migrations or seeds against a remote or production database.
 
-Before you start a redesign, inventory every link, route, form field, event handler, heading and analytics hook on the pages you'll touch. After, verify none went missing (`scripts/slop-scan.mjs` does not do this — do it by diffing the inventory).
+Before you start a redesign, inventory every link, route, form field, event handler, heading and analytics hook on the pages you'll touch, and diff it afterwards:
+```bash
+node <skill-dir>/scripts/inventory.mjs --git HEAD <templates-or-pages-dir>     # working tree vs last commit
+node <skill-dir>/scripts/inventory.mjs <before-dir> <after-dir>              # or two copies / two files
+```
+It lists every interactive element (id, name, href/action, data-*, on* handlers, label, DOM order, nearest heading; Django/Jinja `{% %}`/`{{ }}` kept as text) and reports anything MISSING, RENAMED, REWIRED, IDENTITY-changed, REORDERED or MOVED. Missing/renamed/rewired always needs a fix or the user's OK.
+
+**Layout-lock (default for REDESIGN of a signed-in app with existing users).** People already know where things are. Allowed: colours, spacing, alignment, borders, type size and weight, states, focus, responsive fixes, themed controls. **Not allowed without explicit approval:** moving, regrouping, renaming, re-iconing, removing or adding controls, nav items or headings. The inventory diff must show **no** reorders or renames (run it without `--allow-reorder`). Layout-lock is off when the user says the layout may change ("redesign the layout", "restructure", or elevate-ui's Redesign/Reinvent scope). Say which applies in Step 0. Details: `references/app-track.md` → Layout-lock.
 
 ## Step 2 — Discovery (before designing anything)
 
@@ -117,7 +124,7 @@ Run the scanner for a fast first pass on source signals:
 ```bash
 node <skill-dir>/scripts/slop-scan.mjs <project-src-dir>
 ```
-Big repo? It switches to a summary (counts per rule + top files) when there are many hits; `--full` lists every line. Test, fixture and story files are skipped by default (`--include-tests` to scan them). Mild signals that appear only a few times are hidden (`--strict` shows everything). Treat hits as leads: confirm each one visually or in context before fixing, and ignore hits that are clearly real code or real data.
+Big repo? It switches to a summary (counts per rule + top files) when there are many hits; `--summary` forces it, `--full` lists every line. On Bootstrap/DataTables apps, `!important` and `title=` tooltips become density-based notes instead of hundreds of lines. Palettes defined only in CSS custom properties are resolved and checked for reflex families too; `node <skill-dir>/scripts/slop-scan.mjs palette <tokens.css>` prints each token's contrast against paper/panel, flags reflex-family tokens and a "low chroma everywhere" (dull) palette. Test, fixture and story files are skipped by default (`--include-tests` to scan them). Mild signals that appear only a few times are hidden (`--strict` shows everything). Treat hits as leads: confirm each one visually or in context before fixing, and ignore hits that are clearly real code or real data.
 
 Then inspect visually against **`references/slop-catalog.md`** (raw browser/OS controls — open every dropdown, pick a file, check a box, trigger autofill; colors, gradients/lighting, typography, labels, containers, layout, hero, radius/shadow, glass/decor, badges, buttons, icons, imagery, copy, fake credibility, motion, navigation, footer, forms, dashboards, engineering).
 
@@ -135,6 +142,12 @@ Follow **`references/design-direction.md`**. In short:
 4. Adapt to the category (table in the reference). Pages within one site share a language but not necessarily the same density.
 
 Write the direction down in 5–8 lines before writing code.
+
+### Direction check (required, before building more than one screen)
+1. Run `slop-scan.mjs palette <tokens.css>` on the chosen tokens. Every text token passes AA on paper and panel; no unexplained ⚠.
+2. Render a **swatch strip** (paper, panel, ink, muted, border, accent, states) and **one real screen** with real content.
+3. Compare both to the anti-convergence list and its **cousins** (`design-direction.md` → Reflexes and their cousins). "Ledger beige" is warm cream; "ink navy + brass" is black-and-gold; "charcoal + electric blue" is dark-SaaS neon. Write **one sentence** on why this palette is not a cousin of a rejected reflex. If you can't, change it now; it's cheap now and expensive after 50 pages.
+4. **Ask the user to approve** (the screenshot + 3 lines: palette with hex, type, what changes) before rolling out to more than one page. Non-interactive: record `ASSUMED: direction approved by default` and keep it to one page until confirmed.
 
 ## Step 5 — Design system (tokens first, components second)
 
@@ -160,6 +173,10 @@ Order:
 
 Prefer the smallest effective change in POLISH; be bold in REDESIGN. Never generate a separate demo site when the job is to improve the existing one.
 
+**No OS/browser-native UI in anything you touch:** no raw `<select>` lists, grey file buttons, OS checkboxes, `alert()/confirm()/prompt()`, or `title=` tooltips. Use the recipes in `references/controls.md` (including dialogs that work inside framework modals, §6b).
+
+**Big rollouts (about 15+ pages, or work split across helper agents):** follow `references/rollout.md`: page groups, one owner for the theme files, a shared brief, and the screenshot + JS-error + inventory check on hand-off.
+
 ### Marketing-page defaults (good starting heuristics, not universal laws)
 
 For landing/marketing pages only — override with reason for blogs, docs, stores, portfolios, dashboards:
@@ -181,14 +198,20 @@ Run what the project has: build, typecheck, lint, unit/e2e tests. Check console 
 
 ## Step 8 — Fresh-eyes critique
 
-Review the result as a skeptical senior designer who has never seen it (use a fresh subagent if available):
+**A separate reviewer is required** whenever the harness can start a subagent (Task/Agent tool or equivalent). Give it only the after-screenshots (and before-screenshots if you have them) and DESIGN.md or the 5–8 line direction, never your reasoning, with this prompt verbatim:
+
+> You are a senior product designer seeing this interface for the first time. From the screenshots only: 1) What is this product and who is it for? 2) What still looks AI-generated, templated or generic? Name the exact element and screen. 3) Which palette, type or layout choices look like a trend rather than this product? 4) What looks unfinished or inconsistent between screens (widths, headers, buttons, numbers)? 5) Anything that looks like a browser/OS default (dropdowns, dialogs, tooltips, checkboxes, scrollbars)? Be blunt; list issues, no praise.
+
+Fix what it finds, and quote its answer verbatim in the report. **No reviewer, no SHIP:** if no reviewer ran (tool unavailable or skipped), the best possible verdict is UNVERIFIED, with the reason.
+
+Then check yourself:
 - Did I swap one cliché for another (purple→blue, Inter→Geist/Space Grotesk, dark-neon→cream-terracotta, everything→black-and-gold, cards→bento, anything→neo-brutalism)? Name the style you ended up with in two words; if it is a trend with a name, it needs a product reason or it goes.
 - Logo-swap test again: could a competitor wear this?
 - Re-run `slop-scan.mjs`. Anything left must have a written Tier-B justification.
 - Is the motion *felt* but not *noticed*? Does anything animate that shouldn't?
 
 Verdict — exactly one:
-- **SHIP** — gates passed.
+- **SHIP** — gates passed and the separate reviewer ran.
 - **FIX** — list targeted issues, then fix them and re-verify.
 - **REBUILD SECTION** — name the section and why.
 - **RECAPTURE** — visual evidence insufficient.
@@ -215,7 +238,10 @@ Use `references/report-template.md`: mode, understanding, audit table, chosen di
 | `references/copy.md` | Rewriting copy, handling credibility and missing data |
 | `references/craft-checklist.md` | Final pass — micro-details, states, responsive, a11y, perf, diagnostic tests |
 | `references/report-template.md` | Writing the final report |
-| `scripts/slop-scan.mjs` | Fast source scan for slop signals (Node ≥ 18, no deps) |
+| `scripts/slop-scan.mjs` | Fast source scan for slop signals (Node ≥ 18, no deps); `palette <css>` subcommand for token contrast, reflex families and dull palettes |
+| `scripts/inventory.mjs` | Before/after diff of every interactive control (missing, renamed, rewired, reordered, moved); files, dirs or `--git <ref>` |
+| `scripts/test-fixtures.mjs` | Self-test for the scanner and inventory against `scripts/fixtures/` |
+| `references/rollout.md` | Splitting a big redesign across helpers: page groups, theme ownership, brief template, hand-off checks |
 
 ## Final directive
 

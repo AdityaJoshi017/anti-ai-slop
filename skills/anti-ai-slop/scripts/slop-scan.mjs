@@ -1,14 +1,19 @@
 #!/usr/bin/env node
 // slop-scan — fast source scan for "AI slop" design signals.
-// Usage: node slop-scan.mjs <dir-or-file> [--json] [--max=20]
+// Usage: node slop-scan.mjs <dir-or-file> [--json] [--max=20] [--summary] [--full] [--strict] [--include-tests]
+//        node slop-scan.mjs palette <css-file>   — token contrast + reflex-family + dull-palette check
 // No dependencies. Node >= 18.
 // Hits are SIGNALS to review, not automatic errors. Tier A hits need fixing;
 // Tier B hits need removal or a written justification.
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, extname, relative } from "node:path";
+import { join, extname, relative, dirname, resolve } from "node:path";
+import { existsSync } from "node:fs";
+import { parseColor, toHsl, contrast, family, collectTokens, resolveToken, toHex } from "./color-utils.mjs";
 
 const args = process.argv.slice(2);
+if (args[0] === "palette") { await (await import("./palette-check.mjs")).run(args.slice(1)); process.exit(0); }
+const forceSummary = args.includes("--summary"); // one line per rule with counts + top 3 files
 const target = args.find((a) => !a.startsWith("--")) ?? ".";
 const asJson = args.includes("--json");
 const includeTests = args.includes("--include-tests");
@@ -41,7 +46,7 @@ const rules = [
   // Shape
   R("B", "shape", "rounded-2xl-plus", /\brounded-(2xl|3xl)\b/gi, "rounded-2xl/3xl used widely — consistent with tone, or reflex?", 6),
   R("B", "shape", "heavy-shadow", /\bshadow-(xl|2xl)\b/gi, "Heavy shadows used widely on content", 4),
-  R("B", "shape", "side-stripe", /\bborder-l-4\b|border-left:\s*[3-6]px solid/gi, "Colored side-stripe on content card"),
+  { ...R("B", "shape", "side-stripe", /\bborder-l-4\b|border-left:\s*[3-6]px solid(?!\s+transparent)/gi, "Colored side-stripe on content card"), filter: notCssTriangle },
   // Typography
   R("B", "type", "default-font", /font-family:[^;]*\b(Inter|Poppins|Roboto|Montserrat|Open Sans|Lato|Plus Jakarta Sans)\b|family=(Inter|Poppins|Roboto|Montserrat|Plus\+Jakarta)|next\/font\/google['"][^\n]*\b(Inter|Poppins|Roboto|Montserrat)\b|\b(Inter|Poppins|Roboto|Montserrat)\(\{/g, "Default font — deliberate choice?"),
   R("B", "type", "escape-font", /\b(Space[ +]Grotesk|Geist|Satoshi|Bricolage[ +]Grotesque|Instrument[ +]Serif|Playfair[ +]Display|Fraunces|Cormorant)\b/g, "'Escape' font that is now its own fingerprint — deliberate?"),
@@ -65,15 +70,15 @@ const rules = [
   R("A", "copy", "suspicious-metrics", /(\b\d{1,3},?000\+|\b99\.9+%|\b\d+x faster\b|\btrusted by (thousands|millions)\b|\b\d\.\d\/5 (stars|rating)\b)/gi, "Round credibility metric — verify it is real or remove"),
   R("A", "copy", "lorem", /lorem ipsum|John Doe|Jane Doe|Sarah (J|K)\.|Acme (Inc|Corp)/gi, "Placeholder / fake person or company"),
   // Engineering
-  R("B", "eng", "important", /!important/g, "!important used widely — style conflicts?", 5),
+  { ...R("B", "eng", "important", /!important/g, "!important — style conflicts? (counted per file)", 5), perFile: true, all: true },
   R("B", "eng", "z-9999", /z-index:\s*9{3,}|\bz-\[9{3,}\]/gi, "z-index 9999 — use a scale"),
   R("B", "eng", "overflow-hidden-root", /(html|body)[^{]*\{[^}]*overflow-x:\s*hidden|<(html|body)[^>]*overflow-x:\s*hidden/gi, "overflow-x: hidden on root — masks a real overflow bug? prefer clip + fix cause"),
   R("B", "eng", "w-screen", /\bw-screen\b|width:\s*100vw/gi, "100vw can cause horizontal scroll with scrollbars"),
   R("A", "a11y", "outline-none", /\boutline-none\b(?![^"'`\n]*focus-visible)|outline:\s*(none|0)\s*;?(?![^}]*:focus-visible)/gi, "Focus outline removed — ensure a visible :focus-visible replacement"),
   R("A", "a11y", "img-no-alt", /<img(?![^>]*\balt=)[^>]*>/gi, "<img> without alt"),
   // Raw browser / OS controls (see catalog §21b)
-  R("B", "native", "browser-dialog", /\b(window\.)?(alert|confirm|prompt)\(\s*["'`]/g, "alert()/confirm()/prompt() — browser modal with the site URL; use a themed <dialog>"),
-  R("B", "native", "title-tooltip", /<(button|a|span|div|svg|i)\b[^>]*\stitle=["'][^"']+["']/gi, "title= tooltips — OS tooltip; use a visible label or a custom tooltip", 3),
+  { ...R("B", "native", "browser-dialog", /(^|[^.\w$])((?:window\.)?(?:alert|confirm|prompt))\s*\(/g, "alert()/confirm()/prompt() — browser modal with the site URL; use a themed <dialog> (controls.md §6)"), code: true, filter: realCall },
+  { ...R("B", "native", "title-tooltip", /<(button|a|span|div|svg|i|td|th|label|img)\b(?![^>]*data-(?:bs-)?toggle=["']tooltip)[^>]*\stitle=["'][^"']+["']/gi, "title= tooltips — OS tooltip; consider one custom tooltip helper", 3), aggregate: true, all: true },
 ];
 
 // Project-wide checks: raw controls present, but nothing in the project styles them.
@@ -93,6 +98,41 @@ const projectChecks = [
   { id: "no-selection-style", uses: /<(p|h1|h2|article)\b/i, styled: /::selection|selection:/i,
     note: "No ::selection style — default blue text highlight (minor craft)" },
 ];
+
+// ---- filters -------------------------------------------------------------
+// CSS triangles (tooltip arrows) use thick borders with transparent sides — not a stripe.
+function notCssTriangle(lines, i) {
+  let a = i, b = i;
+  while (a > 0 && !lines[a].includes("{")) a--;
+  while (b < lines.length - 1 && !lines[b].includes("}")) b++;
+  const block = lines.slice(a, b + 1).join("\n");
+  return !/border-(top|bottom|left|right)\s*:[^;]*\btransparent\b|\bwidth\s*:\s*0\b|\bheight\s*:\s*0\b/i.test(block);
+}
+// alert/confirm only when it is a real call: not in a comment, not inside a string (except on*="…" handlers).
+function realCall(_lines, _i, codeLine, idx) {
+  const prefix = codeLine.slice(0, idx + 1);
+  if (/\bon\w+\s*=\s*["'][^"']*$/i.test(prefix)) return true;
+  const odd = (q) => (prefix.split(q).length - 1) % 2 === 1;
+  return !(odd('"') || odd("'") || odd("`"));
+}
+// Strip comments line by line, carrying block-comment state across lines.
+function codeView(lines) {
+  let state = null; // "*/", "-->", "#}"
+  const ends = { "/*": "*/", "<!--": "-->", "{#": "#}" };
+  return lines.map((line) => {
+    let out = "", k = 0;
+    while (k < line.length) {
+      if (state) { const e = line.indexOf(state, k); if (e < 0) { k = line.length; break; } k = e + state.length; state = null; continue; }
+      const starts = Object.keys(ends).map((o) => [o, line.indexOf(o, k)]).filter(([, p]) => p >= 0).sort((x, y) => x[1] - y[1]);
+      const sl = line.slice(k).search(/(^|[^:"'])\/\//);
+      const slAbs = sl < 0 ? -1 : k + sl + (line[k + sl] === "/" ? 0 : 1);
+      if (slAbs >= 0 && (!starts.length || slAbs < starts[0][1])) { out += line.slice(k, slAbs); k = line.length; break; }
+      if (!starts.length) { out += line.slice(k); break; }
+      const [o, p] = starts[0]; out += line.slice(k, p); state = ends[o]; k = p + o.length;
+    }
+    return out;
+  });
+}
 
 function walk(p, out) {
   let st; try { st = statSync(p); } catch { return; }
@@ -115,12 +155,20 @@ if (!files.length) { console.error(`No scannable files under ${target}`); proces
 const results = rules.map((r) => ({ ...r, hits: [] }));
 for (const f of files) {
   const lines = readFileSync(f, "utf8").split(/\r?\n/);
+  const code = codeView(lines);
   lines.forEach((line, i) => {
     if (line.length > 2000) return; // skip minified/blob lines
     for (const r of results) {
+      const text = r.code ? code[i] : line;
       r.re.lastIndex = 0;
-      const m = r.re.exec(line);
-      if (m) r.hits.push({ file: relative(process.cwd(), f), line: i + 1, match: m[0].slice(0, 80) });
+      let m;
+      while ((m = r.re.exec(text))) {
+        if (!r.filter || r.filter(lines, i, text, m.index)) {
+          r.hits.push({ file: relative(process.cwd(), f), line: i + 1, match: (r.code ? m[0].replace(/^[^\w]+/, "") : m[0]).trim().slice(0, 80), lines: lines.length });
+          if (!r.all) break;
+        }
+        if (!r.re.global) break;
+      }
     }
   });
 }
@@ -136,45 +184,95 @@ for (const c of projectChecks) {
 const globalFocus = /(^|[},;\s])(\*|html|body|:root|:where\([^)]*\)|:is\([^)]*\))?\s*:focus-visible\s*[,{]/m.test(corpus) || /\*:focus-visible:|\[\&_\*\]:focus-visible/.test(corpus);
 for (const r of results) if (r.id === "outline-none" && r.hits.length && globalFocus) { r.tier = "B"; r.note = "Outline removed, but a global :focus-visible ring exists — just confirm these elements still show it"; }
 
+// ---- framework apps: Bootstrap / DataTables make !important and title= common — lower severity
+const framework = /bootstrap[\w.-]*\.(css|js)\b|cdn[^"']*bootstrap|\bdataTables?\b|datatables[\w.-]*\.(css|js)/i.test(corpus);
+for (const r of results) {
+  if (r.perFile && r.hits.length) {
+    const by = {};
+    for (const h of r.hits) (by[h.file] ??= { n: 0, lines: h.lines, line: h.line }).n++;
+    r.hits = Object.entries(by)
+      .filter(([, v]) => !framework || (v.n >= 10 && v.n / Math.max(v.lines, 1) >= 1 / 15))
+      .sort((a, b) => b[1].n - a[1].n)
+      .map(([file, v]) => ({ file, line: v.line, match: `${v.n} in this file`, count: v.n }));
+    r.min = framework ? 1 : r.min;
+    if (framework) { r.tier = "N"; r.note = "!important dense in these files (Bootstrap/DataTables app: expected elsewhere) — reduce at source when you touch them"; }
+  }
+  if (r.aggregate && r.hits.length) {
+    const by = {};
+    for (const h of r.hits) by[h.file] = (by[h.file] || 0) + 1;
+    const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([f, n]) => `${f} (${n})`).join(", ");
+    const n = r.hits.length;
+    r.hits = [{ file: "(project-wide)", line: 0, match: `${n} in ${Object.keys(by).length} file(s); top: ${top}`, count: n }];
+    r.count = n;
+    if (framework) r.tier = "N";
+  }
+}
+
+// ---- palettes defined in tokens: resolve custom properties and classify each colour
+const styleFiles = files.filter((f) => /\.(css|scss|sass|less|html|vue|svelte|astro)$/i.test(f)).map((f) => [relative(process.cwd(), f), readFileSync(f, "utf8")]);
+const tokens = collectTokens(styleFiles);
+const tokenHits = [];
+let hasDark = false, gold = [];
+const decls = styleFiles.flatMap(([file, text]) => { const own = collectTokens([[file, text]]); return [...own].map(([name, t]) => [name, t, own]); });
+for (const [name, t, own] of decls) {
+  const rgb = parseColor(resolveToken(own, name, 0, tokens));
+  if (!rgb) continue;
+  const fam = family(rgb);
+  if (toHsl(rgb).l <= 8) hasDark = true;
+  if (fam === "gold") gold.push([name, t]);
+  if (fam && fam !== "gold") tokenHits.push({ file: t.file, line: t.line, match: `${name}: ${toHex(rgb)} → ${fam}` });
+}
+if (hasDark) for (const [name, t] of gold) tokenHits.push({ file: t.file, line: t.line, match: `${name} → gold on a near-black base (black-and-gold "luxury" reflex)` });
+if (tokenHits.length) results.push({ tier: "B", cat: "color", id: "token-palette-reflex", note: "Palette tokens fall in a reflex family (incl. cousins like 'ledger beige'); run `slop-scan.mjs palette <css>`", re: null, min: 1, hits: tokenHits });
+
+// ---- a deliberate system font is fine when DESIGN.md says why
+const designMd = [resolve(target), dirname(resolve(target)), process.cwd()].map((d) => join(statSync(d).isDirectory() ? d : dirname(d), "DESIGN.md")).find((p) => existsSync(p));
+const typeLine = designMd ? (readFileSync(designMd, "utf8").match(/^\W*type\W*:\s*(.+)$/im) || [])[1] : null;
+const systemFontOk = typeLine && /segoe|system-ui|-apple-system|san francisco|sf pro|helvetica|arial|system/i.test(typeLine) && typeLine.replace(/[^a-z]/gi, "").length > 30;
+if (systemFontOk) for (const r of results) if (r.id === "system-font-only") { r.hits = []; r.accepted = true; }
+
 const suppressed = [];
-for (const r of results) if (!strict && r.hits.length && r.hits.length < r.min) { suppressed.push(`${r.id} (${r.hits.length})`); r.hits = []; }
+for (const r of results) if (!strict && r.hits.length && (r.count ?? r.hits.reduce((n, h) => n + (h.count ?? 1), 0)) < r.min) { suppressed.push(`${r.id} (${r.hits.length})`); r.hits = []; }
 const found = results.filter((r) => r.hits.length);
 if (asJson) {
-  console.log(JSON.stringify({ filesScanned: files.length, findings: found.map(({ re, ...r }) => r) }, null, 2));
+  console.log(JSON.stringify({ filesScanned: files.length, framework, findings: found.map(({ re, filter, ...r }) => r) }, null, 2));
 } else {
   console.log(`slop-scan: ${files.length} files scanned` + (skippedTests ? `, ${skippedTests} test/fixture/story files skipped (--include-tests to scan them)` : "") + "\n");
+  if (framework) console.log("Framework app detected (Bootstrap/DataTables): !important and title= tooltips are reported as notes, by file density.\n");
+  if (systemFontOk) console.log(`System font accepted — DESIGN.md gives a reason: "${typeLine.slice(0, 90)}"\n`);
   if (!found.length) console.log("No signals found. Still review visually — this scanner sees source, not design.");
-  const total = found.reduce((n, r) => n + r.hits.length, 0);
-  const summary = !full && total > 150;
+  const total = found.reduce((n, r) => n + r.hits.reduce((k, h) => k + (h.count ?? 1), 0), 0);
+  const summary = forceSummary || (!full && total > 150);
+  const TIERS = { A: "== TIER A — must fix ==", B: "== TIER B — remove or justify ==", N: "== NOTES — expected in framework apps; reduce at source when you touch these files ==" };
   if (summary) {
-    console.log(`Big result (${total} signals) — summary mode. Fix by rule, starting with Tier A; --full lists every line.\n`);
-    for (const tier of ["A", "B"]) {
-      const group = found.filter((r) => r.tier === tier).sort((x, y) => y.hits.length - x.hits.length);
+    console.log(`${total} signals — summary mode${forceSummary ? "" : " (big result)"}. Fix by rule, starting with Tier A; --full lists every line.\n`);
+    for (const tier of ["A", "B", "N"]) {
+      const cnt = (r) => r.hits.reduce((k, h) => k + (h.count ?? 1), 0);
+      const group = found.filter((r) => r.tier === tier).sort((x, y) => cnt(y) - cnt(x));
       if (!group.length) continue;
-      console.log(tier === "A" ? "== TIER A — must fix ==" : "== TIER B — remove or justify ==");
+      console.log(TIERS[tier]);
       for (const r of group) {
         const byFile = {};
-        for (const h of r.hits) byFile[h.file] = (byFile[h.file] || 0) + 1;
-        const top = Object.entries(byFile).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([f, n]) => `${f} (${n})`).join(", ");
-        console.log(`  ${String(r.hits.length).padStart(5)}  ${r.id} — ${r.note}\n         top: ${top}`);
+        for (const h of r.hits) byFile[h.file] = (byFile[h.file] || 0) + (h.count ?? 1);
+        const top = r.aggregate ? r.hits[0].match.replace(/^.*top: /, "") : Object.entries(byFile).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([f, n]) => `${f} (${n})`).join(", ");
+        console.log(`  ${String(cnt(r)).padStart(5)}  ${r.id} — ${r.note}\n         top: ${top}`);
       }
       console.log("");
     }
   }
-  if (!summary) for (const tier of ["A", "B"]) {
+  if (!summary) for (const tier of ["A", "B", "N"]) {
     const group = found.filter((r) => r.tier === tier);
     if (!group.length) continue;
-    console.log(tier === "A" ? "== TIER A — must fix ==" : "== TIER B — remove or justify ==");
+    console.log(TIERS[tier]);
     for (const r of group) {
-      console.log(`\n[${r.cat}] ${r.id} — ${r.note} (${r.hits.length})`);
+      console.log(`\n[${r.cat}] ${r.id} — ${r.note} (${r.hits.reduce((k, h) => k + (h.count ?? 1), 0)})`);
       for (const h of r.hits.slice(0, maxPerRule)) console.log(h.line ? `  ${h.file}:${h.line}  ${h.match}` : `  ${h.file}`);
       if (r.hits.length > maxPerRule) console.log(`  … ${r.hits.length - maxPerRule} more`);
     }
     console.log("");
   }
-  const a = found.filter((r) => r.tier === "A").reduce((n, r) => n + r.hits.length, 0);
-  const b = found.filter((r) => r.tier === "B").reduce((n, r) => n + r.hits.length, 0);
-  console.log(`Summary: ${a} Tier A signal(s), ${b} Tier B signal(s). Signals are prompts for review, not verdicts.`);
+  const sum = (t) => found.filter((r) => r.tier === t).reduce((n, r) => n + r.hits.reduce((k, h) => k + (h.count ?? 1), 0), 0);
+  console.log(`Summary: ${sum("A")} Tier A signal(s), ${sum("B")} Tier B signal(s)` + (sum("N") ? `, ${sum("N")} framework note(s)` : "") + ". Signals are prompts for review, not verdicts.");
   if (suppressed.length) console.log(`Low-volume signals hidden: ${suppressed.join(", ")} (--strict to show).`);
 }
 process.exit(found.some((r) => r.tier === "A") ? 1 : 0);

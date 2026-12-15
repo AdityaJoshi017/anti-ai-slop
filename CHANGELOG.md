@@ -1,0 +1,47 @@
+# Changelog
+
+## 1.7.0
+**anti-ai-slop**
+- Scanner understands framework apps: on Bootstrap/DataTables projects, `!important` is counted per file and reported only where it is dense, and `title=` tooltips become one "consider a custom tooltip helper" line. Both are notes, not Tier B.
+- `title=` on elements using `data-toggle`/`data-bs-toggle="tooltip"` is no longer flagged.
+- `side-stripe` ignores CSS triangles (tooltip arrows with transparent borders).
+- `alert()`/`confirm()`/`prompt()` are counted only as real calls: not in comments (`//`, `/* */`, `<!-- -->`, `{# #}`) or plain strings; `on*="…"` handlers still count.
+- `--summary` flag: one line per rule with counts and the top 3 files.
+- Palettes defined in CSS custom properties are resolved and checked for reflex families (cream/beige incl. "ledger beige", terracotta, gold on black, indigo).
+- New `palette` subcommand: token contrast vs paper/panel (AA), reflex families, "low chroma everywhere" (dull) warning.
+- System fonts are accepted when DESIGN.md has a `Type:` line with a reason.
+- New `scripts/inventory.mjs`: before/after diff of every interactive control (files, directories or `--git <ref>`), reports missing, renamed, rewired, identity-changed, reordered and moved controls; Django/Jinja-aware.
+- New `scripts/test-fixtures.mjs` and `scripts/fixtures/` covering every scanner change.
+- SKILL: required **Direction check** before building more than one screen (palette check, swatch strip + one real screen, reflex-cousin sentence, user approval).
+- SKILL: **Layout-lock** mode, default for REDESIGN of signed-in apps with existing users, enforced with the inventory diff.
+- SKILL: a separate reviewer with a fixed prompt is required; without it the verdict can't be SHIP.
+- New `references/rollout.md`: splitting big redesigns across helpers, with a brief template and hand-off checks.
+- `controls.md`: promise-based `uiAlert`/`uiConfirm` that works inside Bootstrap 5 modals, conversion rules for `alert`, `if (!confirm()) return`, `onsubmit="return confirm()"` and links; one tooltip helper for apps with hundreds of `title=` hints.
+- `design-direction.md`: reflexes and their cousins table.
+
+**elevate-ui**
+- New `references/details.md`: rules, timing table and browser-tested CSS recipes for buttons, links, nav items, rows, chips and press feedback, plus what to avoid. New "Details pass" in Step 8.
+- Stronger no-native rule: no `alert/confirm/prompt`, no `title=` tooltips.
+
+## 1.6.0
+- elevate-ui **Reinvent** scope: an unrecognisable redesign with 2–3 direction options and a "same website?" test.
+- Vercel Web Interface Guidelines details added to `controls.md`; copied component-library effects listed as slop.
+
+## 1.5.0
+- elevate-ui: Elevate vs Redesign scope, existing-brand discovery with swatch approval, structure audit for large apps, Operate rubric, chart and figure rules, required QA evidence, click tests, baseline and Undo, production-database safety.
+- Scanner summary mode for big repos.
+
+## 1.4.0
+- Default Lucide/Heroicons icons as a slop signal; look at real products in the category before choosing a direction; drift check.
+
+## 1.3.0
+- Neo-brutalism as an escape cliché, screenshot widths sized to the job, no duplicate work between the skills, focus-ring-aware scanner, Tailwind v4 notes.
+
+## 1.2.0
+- Quick path for small jobs, app/dashboard track, sign-in before screenshots, stop-and-ask on placeholders, quieter scanner.
+
+## 1.1.0
+- New elevate-ui skill; anti-ai-slop gains DE-SLOP mode and themed replacements for raw OS controls.
+
+## 1.0.0
+- First release of anti-ai-slop.

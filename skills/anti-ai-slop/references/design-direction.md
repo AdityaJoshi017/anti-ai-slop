@@ -37,6 +37,18 @@ For redesigns and new builds:
    - one hero interaction or scroll moment,
    - a material texture tied to the product (paper, metal, fabric).
 
+### Reflexes and their cousins
+A reflex comes back under a new name. Treat cousins as the reflex unless the product clearly earns them:
+| Rejected reflex | Cousins that are the same thing |
+|---|---|
+| Warm cream + serif + terracotta | "ledger beige", "parchment", "oat", "linen", "sand" paper with rust/clay accent |
+| Black and gold "luxury" | ink-navy + brass, charcoal + champagne, espresso + amber |
+| Dark SaaS + neon / indigo glow | charcoal + electric blue (`#4FA5FF` on slate), near-black + cyan/lime glow |
+| Default admin (slate sidebar + Tailwind blue) | navy sidebar + `#3B82F6`/`#2563EB` active bar, grey-on-grey with one blue |
+| Neo-brutalism | "riso" / "zine" kits used without a print or zine reason: thick black borders, hard offset shadows, one loud colour |
+| Grey minimal | every neutral under ~8% saturation + one accent: reads as dull (`slop-scan.mjs palette` flags it) |
+`slop-scan.mjs` resolves CSS custom properties and flags the cream/beige, terracotta, gold-on-black and indigo families even when they only live in tokens.
+
 **Drift check, before you build:** name the chosen look in two words. If those words are a trend (neo-brutalism, glassmorphism, bento, Y2K, "cream editorial") rather than something from the product or its category, go back to step 0.
 
 Skip heavy exploration for small polish tasks.

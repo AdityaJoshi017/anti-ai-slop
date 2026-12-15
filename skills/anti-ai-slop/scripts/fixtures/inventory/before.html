@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{# a django comment with <button>Fake</button> #}
+<h2>Order</h2>
+{% if qty > 0 %}<span class="badge">In stock</span>{% endif %}
+<form action="{% url 'place_order' %}" method="post">
+  <label for="qty">Quantity</label>
+  <input id="qty" name="qty" type="number">
+  <select name="side"><option>BUY</option><option>SELL</option></select>
+  <button id="buy-btn" class="btn btn-success" onclick="placeOrder('{{ ipo.id }}')">{% trans "Buy" %}</button>
+  <button class="btn" data-bs-toggle="modal" data-bs-target="#confirmModal">Review</button>
+</form>
+<h2>Tools</h2>
+<a href="/reports/">Reports</a>
+<a href="/export/" class="btn">Export CSV</a>
+<a href="/help/">Help</a>
+<button id="refresh">Refresh</button>

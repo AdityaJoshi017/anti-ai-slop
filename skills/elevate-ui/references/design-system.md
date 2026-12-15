@@ -79,6 +79,7 @@ For dark mode, redefine the same semantic roles under `[data-theme="dark"]` / `p
 - `text-wrap: balance` for headings, `text-wrap: pretty` for paragraphs; check breaks at every width.
 - `font-variant-numeric: tabular-nums` for tables, prices, counters.
 - Hanging punctuation / optical margin on big quotes when possible.
+- **A system font can be a choice** when the audience is known (e.g. a Windows staff app → `"Segoe UI Variable", "Segoe UI", system-ui`). Write the reason in DESIGN.md as a `Type:` line; without one it reads as unchosen.
 - Load fonts efficiently: `woff2`, subset, `font-display: swap`, preload the display face used above the fold, metric-matched fallback (`size-adjust`) to avoid CLS.
 
 ## 4. Space & layout rules

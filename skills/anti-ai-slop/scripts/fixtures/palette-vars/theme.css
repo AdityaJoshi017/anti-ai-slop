@@ -1,0 +1,9 @@
+:root {
+  --paper: #F4EFE4;
+  --panel: #EDE6D8;
+  --ink: #2B2620;
+  --muted: #8A8174;
+  --accent: #B5562F;
+  --link: var(--accent);
+}
+body { background: var(--paper); color: var(--ink); }

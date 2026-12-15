@@ -8,6 +8,12 @@ Heroes, landing-page section order, testimonials, logo walls, pricing tables, "o
 ## What still applies
 Tier A rules (no fake data, nothing broken, accessibility), raw OS controls (§21b — apps have the most selects, file inputs and checkboxes), tokens, typography, color discipline, states, the preservation contract.
 
+## Layout-lock (mature apps with existing users)
+Default for REDESIGN of a signed-in app unless the user says the layout may change. Users have muscle memory: an ops person who clicks "Export" in the top-right 40 times a day loses time when it moves.
+- **Allowed:** colour, spacing, alignment, borders, radius, type size/weight, numerals, states (hover, focus, disabled, loading, error), themed controls, responsive fixes, contrast fixes, sticky headers, density options.
+- **Needs explicit approval:** moving, regrouping, renaming, re-iconing, removing or adding controls, nav items, tabs or headings; changing what a page shows first.
+- **Check:** `node scripts/inventory.mjs --git HEAD <templates>` (or before/after dirs) after each page group. It must report no MISSING, RENAMED, REWIRED, IDENTITY, REORDERED or MOVED. Anything you believe should move goes into the report as a proposal with a before/after sketch, not into the code.
+
 ## App-specific slop
 | Slop | Fix |
 |---|---|
