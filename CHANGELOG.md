@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7.1
+- elevate-ui `ux-craft.md`: for tools, the task (search, compare, calculate) is the hero.
+
 ## 1.7.0
 **anti-ai-slop**
 - Scanner understands framework apps: on Bootstrap/DataTables projects, `!important` is counted per file and reported only where it is dense, and `title=` tooltips become one "consider a custom tooltip helper" line. Both are notes, not Tier B.

@@ -7,6 +7,8 @@ Visual polish on a confusing flow is still a bad product. Do this pass on every 
 - One primary action per view, visually dominant; secondary actions quieter; destructive actions separated and confirmed (or undoable — undo beats confirm).
 - Put the answer to "what is this / what can I do here / what happens next" on the first screen.
 
+- **For tools, the task is the hero.** If people come to search, compare, calculate or look something up, put that input at the top of the home page, working and focused on desktop, with the main action under it. A picture or slogan in its place makes people scroll to start.
+
 ## 2. Information architecture & navigation
 - Labels in the user's words, not internal jargon. Group by user goals.
 - Show where the user is (active nav, breadcrumbs for depth > 2, page titles that match nav labels).
