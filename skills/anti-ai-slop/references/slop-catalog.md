@@ -24,6 +24,7 @@ Fix through content, typography, imagery, composition and color relationships â€
 | Tailwind default accent as the "brand" with no reason | `indigo-500/600`, `blue-500/600`, `violet-500`, `#3B82F6 #2563EB` |
 | Neon-on-dark | `#000`, `#030712`, `#09090B` (`zinc-950`), `slate-900` + glowing cyan/purple, halos, spotlights |
 | The "tasteful" counter-reflex | `#FAF9F6` / beige cream + `#1A1A1A` + muted terracotta / sage |
+| Pasted component-library effects | Spotlight/glow-follow cards, beam or animated gradient borders, shimmer text, meteor/particle backgrounds, 3D tilt cards, marquee logo walls (Aceternity/Magic UI-style) used as decoration with no link to the product |
 | The "bold" counter-reflex: neo-brutalism | `border: 3px solid #000`, `box-shadow: 4px 4px 0 #000`, one loud yellow/lime/pink, mono headings, tilted stickers |
 | Artificial luxury | `#000 / #171717` + gold `#D4AF37`, gold gradients |
 | Pastel rainbow | `#FDF2F8 #F3E8FF #DBEAFE #D1FAE5 #FEF3C7`; random pastel badge/icon colors with no meaning |

@@ -1,6 +1,6 @@
 ---
 name: elevate-ui
-description: Makes a website or web app visually stunning and genuinely well-designed — art direction, typography, color, texture, imagery, layout, signature visual moments, UX flows and high-end motion — then verifies it in a real browser. Use when the user wants a site to look premium, beautiful, award-level, "like a $500+ studio build", more visual, more alive, smoother, with better animation, better UI/UX or a stronger brand feel; or when building a new site/app UI that must look crafted. Pairs with anti-ai-slop (run that first to remove slop; this skill adds the craft and the wow). Any stack, any industry.
+description: Makes a website or web app visually stunning and genuinely well-designed — art direction, typography, color, texture, imagery, layout, signature visual moments, UX flows and high-end motion — then verifies it in a real browser. Use when the user wants a site to look premium, beautiful, award-level, "like a $500+ studio build", more visual, more alive, smoother, with better animation, better UI/UX or a stronger brand feel; or when building a new site/app UI that must look crafted; also for complete redesigns where the site should look like a different product (new identity, unrecognisable from the old one). Pairs with anti-ai-slop (run that first to remove slop; this skill adds the craft and the wow). Any stack, any industry.
 ---
 
 # Elevate UI — from clean to unforgettable
@@ -21,9 +21,9 @@ Removing slop makes a site honest. This skill makes it **memorable**: a clear po
 - **Slop first.** If the `anti-ai-slop` skill is installed and the site has AI-default patterns, run its DE-SLOP pass first (or apply its catalog). Never add new clichés while elevating — the escape defaults (cream + terracotta, italic serif word, Geist everywhere, black + gold, glass, bento, neo-brutalism) are slop too.
 
 ## Before anything — check the request
-- **Ran anti-ai-slop just before?** Don't redo its work: reuse its Direction/contract, slop fixes, controls and scan results. Skip re-reading `controls.md`, the slop catalog and its direction file; still do Step 1's Existing identity and Structure audit (anti-ai-slop doesn't), then start at Step 3 and only add what it doesn't cover (visual richness, Moments, motion system, UX depth).
+- **Ran anti-ai-slop just before?** Don't redo its work: reuse its Direction/contract, slop fixes, controls and scan results. Skip re-reading `controls.md`, the slop catalog and its direction file; still do Step 1's Existing identity and Structure audit (anti-ai-slop doesn't), then start at Step 3 (Redesign/Reinvent: Step 2, because the new direction is this skill's job) and only add what it doesn't cover (visual richness, Moments, motion system, UX depth).
 - **Unfilled placeholders** (`<who>`, `<tone>`, `<vibe>`, `[brand]`, "Audience:" left empty): stop and ask in one short message, offering a suggested answer inferred from the project for each. The Direction depends on them. If nobody can answer (non-interactive run), infer and list `ASSUMED: …` at the top of the report.
-- **Pick the scope and say it.** **Elevate**: keep page structure and layout, raise the craft (type, colour, spacing, states, motion). **Redesign**: new page compositions (structure, grouping, navigation layout, chart and KPI presentation) with the same routes, data, forms, handlers and wording. If the user says "redesign", "new look", "it still looks the same", or complains about layout, it's Redesign. If unclear, ask in the same message as any other questions. Never quietly do an Elevate when a Redesign was asked for.
+- **Pick the scope and say it.** **Elevate**: keep page structure and layout, raise the craft (type, colour, spacing, states, motion). **Redesign**: new page compositions (structure, grouping, navigation layout, chart and KPI presentation) with the same routes, data, forms, handlers and wording. **Reinvent**: a different-looking product. A returning visitor should not recognise the site except by its logo and content: new palette, type, layout, navigation pattern, imagery treatment, iconography and motion, every page recomposed; routes, data, forms, handlers, functionality and facts stay. If the user says "redesign", "new look" or "it still looks the same", it's Redesign; if they say "completely", "from scratch", "unrecognisable", "nobody should know it's the same site" or "new identity", it's Reinvent. If unclear, ask in the same message as any other questions. Never quietly do a smaller scope than was asked for.
 - **Size the job.** Small (one page, a few components, a short stylesheet): read the existing identity and record the baseline (one line each), write the 5-line Direction, do Steps 3, 6 and 9 only, screenshot at 390 and 1440, short report. **Large** (about 10+ pages, a shared layout, an admin panel or app): do the structure audit in Step 1 and work shell → frame → page types → components. Load reference files only when a step needs them.
 - **Baseline.** Before any edit: save `git status --porcelain` (and the list of files that already had uncommitted changes) to a scratch file outside the repo; back up the exact content of any such file before your first edit to it; keep a running list of every file you edit or create. This feeds the Undo section of the report.
 - **Signed-in pages**: get in before screenshotting (see `references/visual-qa.md` → Signed-in pages). Never use real passwords or production accounts.
@@ -32,7 +32,7 @@ Removing slop makes a site honest. This skill makes it **memorable**: a clear po
 
 Read the project (README, any `DESIGN.md`/`PRODUCT.md`, theme/tokens, components, routes, real content and assets). Render key pages at the widths for the job size (Step 9); for Operate surfaces always include the users' real screen width (often 1920).
 
-**Existing identity (required for any existing product).** Before inventing anything, pull what the product already is from the code: CSS variables and theme config, inline styles in the base layout/navbar/sidebar, logo and icon files, `manifest` `theme_color`/`background_color`, `<meta name="theme-color">`, loaded fonts. Write down the 3–6 colours actually in use and where each appears (nav, primary button, links, page background, headers), plus fonts and marks. **Default: the new palette is built from these.** A new palette is the exception: only when the user asks for a new brand, or the existing colours are themselves AI defaults (e.g. Tailwind slate + `#3B82F6`) with no brand meaning, and you must say which.
+**Existing identity (required for any existing product).** Before inventing anything, pull what the product already is from the code: CSS variables and theme config, inline styles in the base layout/navbar/sidebar, logo and icon files, `manifest` `theme_color`/`background_color`, `<meta name="theme-color">`, loaded fonts. Write down the 3–6 colours actually in use and where each appears (nav, primary button, links, page background, headers), plus fonts and marks. **Default (Elevate/Redesign): the new palette is built from these.** In **Reinvent** the inventory works the other way: it's the list of things to move away from (keep only the logo, and its colour only if the user wants). Otherwise a new palette is the exception: only when the user asks for a new brand, or the existing colours are themselves AI defaults (e.g. Tailwind slate + `#3B82F6`) with no brand meaning, and you must say which.
 
 **Structure audit (large jobs; do it from the code before any styling).** List: the page types (list/table, detail, form, dashboard, settings…) with one example route each; the shell (sidebar, top bar, the file that renders them); the page frame (every max-width/container rule in use, the page-header pattern(s)); charts and KPI blocks per page. Flag inconsistencies (e.g. "11 different page widths", "sidebar is default slate + blue"). These are fixed first, because restyling components on top of an inconsistent frame still looks like a template. Optionally run the fresh-eyes review (`references/visual-qa.md` §3) on these "before" screenshots to seed the finding list.
 
@@ -70,6 +70,8 @@ Persist the result: create or update **`DESIGN.md`** at the project root using `
 
 If no one can answer, keep the existing brand and mark it `ASSUMED`. For Elevate-scope polish, proceed.
 
+**Reinvent: let the user choose between real options.** Build 2–3 clearly different directions as one quick page each (the home page or the most-used page, real content, in a scratch route or a separate branch/worktree), each from a different World, palette, type pairing and layout archetype, and none resembling the current site. Show screenshots side by side with the current one and let the user pick (or mix). Also ask: keep the logo? May copy be rewritten for the new voice (facts, prices and legal text never change)? Only then build the full system.
+
 ## Step 3 — Build the visual system
 
 Follow `references/direction.md` (type, color, texture, imagery, iconography, layout) and `references/design-system.md` (tokens). Highlights:
@@ -92,6 +94,8 @@ From `references/direction.md` → Layout:
 **Large jobs: work in this order** — shell (sidebar, top bar, both themes) → page frame (one width rule per page type, e.g. tables full width, detail and form pages one shared capped width with the same left edge; one page-header pattern) → page types → components. Change the shared layout/include, not every page; give pages a documented opt-out (a body class or template block) so the user can say "leave these pages alone" without a revert.
 
 **Redesign scope:** before rolling anything out, compose 1–2 representative page types from what the user does on them (e.g. a list page and a detail page: where filters live, how KPIs read, where charts go, what leads the header). Show them for approval, then apply the same structure to the other pages of that type. Redesign may change page structure, grouping, chart choice, KPI presentation and navigation layout; routes, data, forms, handlers and wording stay.
+
+**Reinvent scope:** same as Redesign, plus a new navigation pattern, a new top-of-page composition on every page, new section order and shapes, new card/table/list styles, new imagery treatment, new icon family and new motion personality; copy rewritten only if the user agreed. No page keeps its old skeleton. Work from a clean slate: write the new layouts from the chosen direction, then wire the existing data, forms and handlers into them, instead of restyling old markup in place.
 
 ## Step 5 — Add the visual moments
 
@@ -140,12 +144,14 @@ Follow `references/visual-qa.md`:
 5. **Fresh-eyes review** by a separate subagent given only screenshots and DESIGN.md: "what still looks AI-generated or generic?" Fix what it finds.
 6. Fix, re-shoot, re-score. Stop only when every rubric line passes or remaining issues are listed.
 
+**Reinvent: recognisability test.** Put before/after screenshots of each main page side by side and score 8 things: palette, type families, navigation pattern, top-of-page composition, section order and shapes, component style (cards, tables, buttons), imagery treatment, motion. At least 7 of 8 must be clearly different. Then give the fresh-eyes subagent only the before and after screenshots, logo cropped out, and ask: "Is this the same website?" If it says yes or "probably", it isn't done: ITERATE on whatever it recognised.
+
 **These are not optional.** The report must contain the rubric table with evidence and the fresh-eyes answer verbatim. If any of them didn't run, the verdict is UNVERIFIED, whatever the screenshots look like. Don't grade your own "AI-default" line as a pass without checking the shell and frame against it.
 
 Then run build/lint/tests and the regression inventory (every link, form, handler still works).
 
 ## Step 10 — Report
-**One report**, not several; keep it proportional to the visible change. Scope (Elevate/Redesign) · Direction (5 lines) · existing identity kept or changed (hex before → after) · what changed (shell → frame → system → pages → motion) · the Moments and why · before/after screenshots · rubric table with evidence · fresh-eyes answer verbatim · verification (a11y, perf, click tests, regression) · **decisions for the user** (registered, not guessed) · open items (`[NEEDS REAL DATA]`, assets) · **Undo** (files safe to reset to HEAD; files with mixed changes and their backup paths; created files to delete) · verdict: **SHIP / ITERATE (list) / UNVERIFIED**.
+**One report**, not several; keep it proportional to the visible change. Scope (Elevate/Redesign/Reinvent; for Reinvent the 8-point recognisability score and the fresh-eyes "same website?" answer) · Direction (5 lines) · existing identity kept or changed (hex before → after) · what changed (shell → frame → system → pages → motion) · the Moments and why · before/after screenshots · rubric table with evidence · fresh-eyes answer verbatim · verification (a11y, perf, click tests, regression) · **decisions for the user** (registered, not guessed) · open items (`[NEEDS REAL DATA]`, assets) · **Undo** (files safe to reset to HEAD; files with mixed changes and their backup paths; created files to delete) · verdict: **SHIP / ITERATE (list) / UNVERIFIED**.
 
 ## Reference files
 | File | Use |
@@ -157,7 +163,7 @@ Then run build/lint/tests and the regression inventory (every link, form, handle
 | `references/motion-system.md` | Personalities, timing math, easing, choreography, recipes, tools |
 | `references/ux-craft.md` | Task flows, IA, forms, states, feedback, worst-case data |
 | `references/components.md` | Where to get components, how to vet them |
-| `references/controls.md` | Themed replacements for OS controls |
+| `references/controls.md` | Themed replacements for OS controls; interface details (links, targets, forms, loading, URL state) |
 | `references/visual-qa.md` | Screenshot loop, Site and Operate rubrics, click tests, fresh eyes, signed-in pages |
 | `references/app-track.md` | Apps and admin panels: app slop, layout norms, charts and figures |
 | `references/resources.md` | Curated tools, fonts, icons, shaders, 3D, inspiration — with licenses |

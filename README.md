@@ -112,7 +112,7 @@ skills/
 ```
 
 ## Credits
-These skills were informed by public design writing and by other open skills, which are worth reading in their own right: Impeccable (pbakaus), Taste Skill (Leonxlnx), unslop (heydamir), Emil Kowalski's skills, the LottieFiles motion-design skill, Hallmark (Nutlope), Google's design.md spec, and VoltAgent's awesome-design-md. No text was copied from them; ideas are credited here.
+These skills were informed by public design writing and by other open skills, which are worth reading in their own right: Impeccable (pbakaus), Taste Skill (Leonxlnx), unslop (heydamir), Emil Kowalski's skills, the LottieFiles motion-design skill, Hallmark (Nutlope), Google's design.md spec, VoltAgent's awesome-design-md, and Vercel's Web Interface Guidelines. No text was copied from them; ideas are credited here.
 
 ## License
 MIT

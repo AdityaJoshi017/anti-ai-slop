@@ -216,3 +216,17 @@ input, button, select, textarea { font: inherit; }
 
 ## 9. QA for controls
 Open every dropdown, choose a file (valid, too large, wrong type), drag a file in, check/uncheck/indeterminate, tab through everything, trigger autofill, test with a screen reader label check, test touch (native pickers still work), test forced-colors / high-contrast mode (`@media (forced-colors: active)` — make sure borders and focus remain visible).
+
+## 10. Interface details people feel (from Vercel's Web Interface Guidelines)
+Only the ones this skill doesn't cover elsewhere:
+- **Links are links.** Navigation uses `<a>`/`<Link>` so Cmd/Ctrl-click and middle-click work; never a `<div>` or `<button>` that navigates.
+- **Hit targets** ≥ 24px (44px on touch) even when the icon is smaller; label and checkbox/radio share one target, no dead zones.
+- **Mobile inputs** ≥ 16px font (stops iOS zoom on focus). Never disable browser zoom.
+- **Forms:** don't block paste or typing (validate and explain instead); keep submit enabled until submission starts; errors next to fields and focus the first error on submit; correct `type`, `inputmode`, `autocomplete`; placeholders show an example ending in "…"; warn before leaving with unsaved changes.
+- **Loading:** buttons keep their label and add a spinner; spinners/skeletons appear after ~150–300ms and stay ≥ ~300ms so fast responses don't flicker; skeletons match the final layout.
+- **Destructive actions** need a confirm step or an Undo window.
+- **State in the URL:** filters, tabs, pagination and open panels survive refresh, share and Back; Back restores scroll position.
+- **Sticky headers** never cover the focused element or a linked heading (`scroll-margin-top`).
+- **Modals and drawers:** `overscroll-behavior: contain`; touch controls use `touch-action: manipulation`.
+- **Typography details:** curly quotes, the "…" character, a non-breaking space between numbers and units (`10&nbsp;MB`), locale-aware dates, numbers and currency.
+- **Async updates are announced** (polite `aria-live` for toasts and inline validation).

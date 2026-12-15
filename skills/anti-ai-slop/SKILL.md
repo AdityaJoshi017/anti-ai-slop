@@ -74,7 +74,7 @@ State the mode in your first message:
 | **DE-SLOP** | *Remove the slop only.* Fix every Tier A issue, remove or replace Tier B fingerprints (catalog, including raw OS controls §21b) using the Before → After table, keep the existing layout, structure, brand and direction. No new art direction, no new expressive motion. Skip Step 4 except for the minimum decision needed when a default must be replaced (e.g. which font replaces an unchosen Inter). This is the default when the user says "remove AI slop", "de-slop", "make it look less AI-generated". |
 | **POLISH** | Keep the visual direction and structure; fix craft, consistency, states, motion. |
 | **DISTILL** | Remove noise: redundant containers, effects, duplicated content. Keep substance. |
-| **REDESIGN / ELEVATE** | New visual system and compositions; keep content, functionality, routes and wiring. This is the default for "make it premium". |
+| **REDESIGN / ELEVATE** | New visual system and compositions; keep content, functionality, routes and wiring. This is the default for "make it premium". If the user wants it unrecognisable ("completely new", "nobody should know it's the same site"), that is elevate-ui's **Reinvent** scope: run DE-SLOP here, then elevate-ui. That request authorises replacing brand colours and fonts; keep the logo unless told otherwise. |
 | **NEW BUILD** | Design from scratch under every rule here. Do not inherit generic defaults just because there is no existing design. |
 
 If the user asked for implementation, do not stop at an audit unless blocked. If they asked for an audit, touch no files.
@@ -210,7 +210,7 @@ Use `references/report-template.md`: mode, understanding, audit table, chosen di
 | `references/design-direction.md` | Choosing tone, palette, type, layout and composition for this business |
 | `references/design-system.md` | Writing tokens: color, type scale, spacing, radius, elevation, z-index |
 | `references/app-track.md` | Signed-in apps and dashboards — what applies, what to skip, app-specific slop |
-| `references/controls.md` | Replacing raw browser/OS controls (select, file input, checkbox, switch, scrollbars, dialogs) with themed, accessible ones |
+| `references/controls.md` | Replacing raw browser/OS controls (select, file input, checkbox, switch, scrollbars, dialogs) with themed, accessible ones; interface details (links, targets, forms, loading, URL state) |
 | `references/motion.md` | Building the animation layer — the premium motion playbook |
 | `references/copy.md` | Rewriting copy, handling credibility and missing data |
 | `references/craft-checklist.md` | Final pass — micro-details, states, responsive, a11y, perf, diagnostic tests |
