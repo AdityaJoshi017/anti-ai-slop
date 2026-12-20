@@ -71,6 +71,8 @@ Labels that carry real context are fine. Default to sentence case, normal tracki
 - Identical card heights regardless of content; identical `p-6`/`p-8`.
 - `rounded-2xl` on everything.
 - `border-l-4` colored side stripe on ordinary content (a pattern for alerts).
+- **Coloured top bar on cards** (`border-top: 4px solid <accent>`, `border-t-4`, a bar pseudo-element): the side stripe rotated 90°. Three equal cards, each with an accent bar, a `01` badge, a small label, a title and a paragraph is one of the most common AI sections.
+- **Short accent dash before a heading** (a 24–48px coloured bar left of or above the H2): decoration pretending to be structure.
 - Cards with hover lift that aren't clickable (false affordance).
 
 Group with proximity, alignment and typography first; use rows, lists, tables, dividers, editorial blocks. Cards are for **independent objects** (products, articles, projects, selectable options). Don't replace soft boxes with sharp boxes.
@@ -174,6 +176,8 @@ Detection is half the job. These are default corrections; adapt each to the chos
 | Eyebrow pill above every H2 | Delete it; if context is needed, a sentence-case label in the body face, one step smaller |
 | `USER_METRICS_01` mono labels | Plain-language label; mono only for real code, IDs or data |
 | Three identical icon cards | One lead feature large + a compact list of the rest; or a comparison table |
+| Three equal cards with coloured top bars, `01/02/03` badges and a label above each title | Drop the boxes: a plain list or a 3-column text block on the page with a hairline between items, titles that say the point, no numbers unless the order matters; if one principle matters most, make it the large one |
+| Accent dash before the section heading | Delete it; let size, weight and space make the heading a heading |
 | Icon in tinted rounded square | Icon inline with the label at text size — or no icon |
 | Emoji as icons | One consistent icon set, or typography alone |
 | Default 24px / 2px-stroke Lucide on everything | Stroke matched to type weight, size matched to text, custom icons for the signature spots |

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7.2
+- New slop signals (catalog + scanner): coloured top bar on cards, short accent dash before headings, decorative 01/02/03 badges. Before→After fix for the "three principle cards" section.
+
 ## 1.7.1
 - elevate-ui `ux-craft.md`: for tools, the task (search, compare, calculate) is the hero.
 

@@ -31,7 +31,7 @@ They work with Claude Code (CLI, VS Code, JetBrains, desktop), the Claude apps, 
 /anti-ai-slop redesign the homepage — be bold
 ```
 
-**Slop scanner:** `node skills/anti-ai-slop/scripts/slop-scan.mjs ./src [--json] [--summary]`. It has 39 line rules plus project-wide checks (for example, "raw `<select>` found and nothing styles it", or a cream/beige palette hidden in CSS custom properties). On Bootstrap/DataTables apps it reports `!important` and `title=` tooltips as density notes instead of hundreds of lines. It exits with code 1 on Tier A signals.
+**Slop scanner:** `node skills/anti-ai-slop/scripts/slop-scan.mjs ./src [--json] [--summary]`. It has 42 line rules plus project-wide checks (for example, "raw `<select>` found and nothing styles it", or a cream/beige palette hidden in CSS custom properties). On Bootstrap/DataTables apps it reports `!important` and `title=` tooltips as density notes instead of hundreds of lines. It exits with code 1 on Tier A signals.
 
 **Palette check:** `node skills/anti-ai-slop/scripts/slop-scan.mjs palette tokens.css` prints each colour token's contrast against paper and panel (AA pass/fail), flags reflex families (cream/beige, terracotta, gold on black, indigo) and a dull "low chroma everywhere" palette.
 

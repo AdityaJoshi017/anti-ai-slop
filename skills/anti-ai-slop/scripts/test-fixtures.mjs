@@ -44,6 +44,11 @@ check("palette: muted text fails AA", /--muted\s+#9A9A99\s+2\.60 FAIL/.test(p2))
 // 5. system font
 check("system font accepted with a DESIGN.md Type reason", !rule(scan("system-font-design"), "system-font-only"));
 check("system font still flagged without a reason", !!rule(scan("system-font-nodesign"), "system-font-only"));
+// 5b. principle cards (top bar, heading dash, 01/02/03)
+r = scan("principle-cards");
+check("top-bar: accent top border caught, neutral border ignored", count(rule(r, "top-bar")) === 1 && /section\.css/.test(rule(r, "top-bar").hits[0].file) && rule(r, "top-bar").hits[0].line === 2, JSON.stringify(rule(r, "top-bar")?.hits));
+check("heading-dash: CSS and Tailwind dash caught", count(rule(r, "heading-dash")) === 2);
+check("numbered-badges: 01/02/03 caught as one line (3)", count(rule(r, "numbered-badges")) === 3 && rule(r, "numbered-badges").hits.length === 1);
 // 6. inventory
 const inv = JSON.parse(run("inventory.mjs", fx("inventory/before.html"), fx("inventory/after.html"), "--json"));
 const kinds = inv.pages[0].issues.map((i) => i.kind).sort().join(",");

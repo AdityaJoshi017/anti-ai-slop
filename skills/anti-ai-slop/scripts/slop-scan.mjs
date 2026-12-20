@@ -47,6 +47,8 @@ const rules = [
   R("B", "shape", "rounded-2xl-plus", /\brounded-(2xl|3xl)\b/gi, "rounded-2xl/3xl used widely — consistent with tone, or reflex?", 6),
   R("B", "shape", "heavy-shadow", /\bshadow-(xl|2xl)\b/gi, "Heavy shadows used widely on content", 4),
   { ...R("B", "shape", "side-stripe", /\bborder-l-4\b|border-left:\s*[3-6]px solid(?!\s+transparent)/gi, "Colored side-stripe on content card"), filter: notCssTriangle },
+  { ...R("B", "shape", "top-bar", /\bborder-t-(2|4|8)\b(?=[^"'`\n]*\bborder-(?!gray|neutral|zinc|slate|stone)[a-z]+-\d{3}\b)|border-top:\s*[2-8]px solid(?!\s+transparent)(?!\s+(var\(--(border|line|rule|divider)|#?(e5|ee|dd|cc|ddd|eee)))/gi, "Coloured top bar on cards — the side stripe rotated (catalog §6)"), filter: notCssTriangle },
+  R("B", "decor", "heading-dash", /\b(w-(6|8|10|12|16))\s+h-(0\.5|1|\[[2-4]px\])\b|\bh-(0\.5|1|\[[2-4]px\])\s+w-(6|8|10|12|16)\b|width:\s*(1[6-9]|[2-5]\d)px;\s*height:\s*[2-4]px/gi, "Short accent dash/bar used as heading decoration"),
   // Typography
   R("B", "type", "default-font", /font-family:[^;]*\b(Inter|Poppins|Roboto|Montserrat|Open Sans|Lato|Plus Jakarta Sans)\b|family=(Inter|Poppins|Roboto|Montserrat|Plus\+Jakarta)|next\/font\/google['"][^\n]*\b(Inter|Poppins|Roboto|Montserrat)\b|\b(Inter|Poppins|Roboto|Montserrat)\(\{/g, "Default font — deliberate choice?"),
   R("B", "type", "escape-font", /\b(Space[ +]Grotesk|Geist|Satoshi|Bricolage[ +]Grotesque|Instrument[ +]Serif|Playfair[ +]Display|Fraunces|Cormorant)\b/g, "'Escape' font that is now its own fingerprint — deliberate?"),
@@ -55,6 +57,7 @@ const rules = [
   // only in visible markup text (between > and <), so code constants like LEGAL_PAGES are ignored
   R("B", "type", "fake-mono-label", />[^<>{}=;()]*?\b[A-Z]{2,}_[A-Z]{2,}(_[A-Z0-9]+)*\b[^<>{}=;()]*</g, "Fake technical label like USER_METRICS_01 shown to users"),
   R("B", "type", "system-font-only", /font-family:\s*(system-ui|-apple-system|BlinkMacSystemFont|"?Segoe UI"?|Arial|Helvetica|sans-serif)\s*[,;]/gi, "Default system font as the main face — unchosen typography"),
+  { ...R("B", "type", "numbered-badges", />\s*(\[\s*)?0[1-9](\s*\])?\s*</g, "Decorative 01/02/03 numbering on cards/sections — real sequence?", 3), aggregate: true, all: true },
   R("B", "type", "tiny-text", /\btext-\[(9|10|11)px\]|font-size:\s*(9|10|11)px/gi, "Very small text — readability"),
   // Motion
   R("A", "motion", "transition-all", /\btransition-all\b|transition:\s*all\b/gi, "transition: all — list properties instead"),
