@@ -101,6 +101,22 @@ Scale from the trigger (`transform-origin` at the arrow), 0.96 → 1 with opacit
 ```
 Apply it to every button, chip and clickable card. On touch screens this is the only feedback people get.
 
+### Icon swap (copy → check, play → pause)
+Cross-fade the two icons in place: the outgoing one goes to `opacity:0; scale(.8); filter:blur(2px)`, the incoming one comes from the same, ~200ms ease-out. Never a hard swap.
+
+### Finishing touches (small, apply everywhere)
+- **Nested corners:** outer radius = inner radius + padding. A 12px button in a card with 8px padding gets a 20px card.
+- **Shadow as border:** on light surfaces use a hairline shadow instead of a solid border, so it works on any background: `box-shadow: 0 0 0 1px rgb(0 0 0/.06), 0 1px 2px -1px rgb(0 0 0/.06), 0 2px 4px rgb(0 0 0/.04)`, slightly darker on hover; dark mode `0 0 0 1px rgb(255 255 255/.08)`.
+- **Image edge:** `outline: 1px solid rgb(0 0 0/.1); outline-offset: -1px` (white at 10% in dark), so photos don't bleed into the page.
+- **Icon-side padding:** a button with an icon gets ~4px less padding on the icon side; fix uneven glyphs (play triangles) in the SVG.
+- **Icon states:** outline icons at rest, filled for the active/current item.
+- **Entrances by part:** on first load, stagger title → text → buttons (~100ms apart, translateY 8px + opacity, optional blur 4px), not one block. Routine actions (tab switches, filters) stay instant.
+- **Exits are smaller than entrances:** shorter, a few px of movement, mostly opacity.
+- **Horizontal scrollers:** show 16–32px of the next item, and fade the edge with `mask-image: linear-gradient(to right, #000 85%, transparent)`.
+- **Modal backdrop:** solid tint (`rgb(0 0 0/.4)`), not full-screen `backdrop-filter: blur` (slow, and reads as glass slop).
+- **Brand colour:** links, actions and selected states; headings stay neutral.
+- **Text:** `-webkit-font-smoothing: antialiased` on the root for light text on dark; headings `line-height` ~1.1 with slightly tighter tracking at display sizes.
+
 ## 3. Avoid (these read as AI or template)
 Glow that follows the cursor, magnetic buttons on everything, shimmer/shine sweeps on buttons, gradient borders that rotate, 3D tilt cards, scale-up-and-shadow on every card, letter-by-letter text animation, custom cursors on content sites, hover effects that hide information until hover.
 
@@ -112,3 +128,4 @@ Glow that follows the cursor, magnetic buttons on everything, shimmer/shine swee
 - [ ] No layout shift on hover; no OS-native controls, dialogs or `title=` tooltips (`controls.md`)
 - [ ] Reduced motion: movement off, colour changes kept
 - [ ] Contrast checked in every hover/selected colour combination
+- [ ] Nested radii follow outer = inner + padding; images have the 10% edge; icon swaps cross-fade
