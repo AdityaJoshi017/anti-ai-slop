@@ -1,8 +1,8 @@
 # Changelog
 
-
 ## 1.7.3
 - elevate-ui `details.md`: icon-swap cross-fade and a "finishing touches" list (nested radius formula, shadow-as-border, image edge, icon-side padding, outline/filled icon states, staggered first-load entrances, smaller exits, scroller peek and edge fade, solid modal backdrop, brand colour on actions only).
+
 ## 1.7.2
 - New slop signals (catalog + scanner): coloured top bar on cards, short accent dash before headings, decorative 01/02/03 badges. Before→After fix for the "three principle cards" section.
 
