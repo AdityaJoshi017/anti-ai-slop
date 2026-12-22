@@ -23,8 +23,10 @@ typography:
   display: { family: "<Display face>", weights: [500, 700], source: "Fontshare | Fontsource | self-hosted" }
   text: { family: "<Text face>", weights: [400, 500, 600] }
   scale: { ratio: 1.25, base: "1rem" }
+  feel: "calm, exact, warm"   # the three words the faces were chosen for
 rounded: { sm: "4px", md: "8px", lg: "14px" }
 spacing: { base: "4px", section-tight: "clamp(3rem, 6vw, 5rem)", section-loose: "clamp(5rem, 12vw, 10rem)" }
+depth: borders-only          # borders-only | subtle-shadows | layered-shadows | surface-shifts (one only)
 elevation: { 1: "0 1px 2px rgb(0 0 0 / .06), 0 2px 8px rgb(0 0 0 / .06)", 2: "0 8px 24px rgb(0 0 0 / .12)" }
 motion:
   personality: premium        # playful | premium | precise | energetic | calm
@@ -62,4 +64,11 @@ Buttons, inputs, select, upload, cards (only for real objects), nav, footer, tab
 
 ## Do's and Don'ts
 Project-specific rules, including AI-defaults deliberately kept (with reasons).
+
+## Decisions
+| Decision | Why | Date |
+|---|---|---|
+| Buttons 40px, 12/16 padding, radius 6 | matches input height; used in 9 places | 2026-12-22 |
 ```
+
+**Keep it alive.** Read DESIGN.md before any UI work; follow it over your own taste. When a new pattern is used 2+ times (or has measurements worth keeping), offer to add it to Components and log it in Decisions. One-offs stay out. Later sessions that disagree with a logged decision raise it with the user instead of silently changing it.

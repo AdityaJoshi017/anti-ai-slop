@@ -57,5 +57,13 @@ const same = JSON.parse(run("inventory.mjs", fx("inventory/before.html"), fx("in
 check("inventory: identical page is clean", same.hard === 0 && same.soft === 0);
 check("inventory: template comments and {% %} are not parsed as markup", !/Fake/.test(run("inventory.mjs", "--dump", fx("inventory/before.html"))));
 
+// 7. engineering flags from 1.8
+r = scan("eng-flags");
+check("h-screen / 100vh caught, 100dvh ignored", count(rule(r, "h-screen")) === 2, JSON.stringify(rule(r, "h-screen")?.hits));
+check("arbitrary z-index aggregated (3), z-9999 left to its own rule", count(rule(r, "arbitrary-z")) === 3 && count(rule(r, "z-9999")) === 1, JSON.stringify(rule(r, "arbitrary-z")));
+check("blocked paste caught as Tier A", rule(r, "blocked-paste")?.tier === "A" && count(rule(r, "blocked-paste")) === 2);
+check("faked italic: Google font without ital + italic used", !!rule(r, "faked-italic"));
+check("faked italic: not flagged when the ital axis is loaded", !rule(scan("italic-ok"), "faked-italic"));
+
 console.log(fails ? `\n${fails} failure(s)` : "\nAll fixture checks passed.");
 process.exit(fails ? 1 : 0);

@@ -48,6 +48,25 @@ Enter → ease-out (decelerate in). Exit → ease-in (accelerate away, short). M
 - **Hold-to-confirm** (destructive): progress fills linearly over ~1.5–2s; releases snap back in ~200ms.
 - **Numbers**: count up only real numbers, once, ≤ 1s, `tabular-nums`.
 
+## 5b. Rulebook (what goes where)
+- **Pick values by use, not by nearest number.** First name the motion (tooltip, dropdown open, modal close, icon swap…), then use the value for that use. 20ms off is fine; a modal timing on a tooltip is wrong.
+- **Appear/disappear:** opacity plus one spatial cue (translate *or* scale *or* blur); never all three at full strength. Come from the source: anchored surfaces from the trigger, sheets and toasts from their edge, list items from where they're inserted, dialogs from the centre (scale 0.96–0.98 → 1). Unmount only after the exit ends.
+- **Asymmetry:** exits are shorter and quieter (less distance, less blur); overshoot only on the way in; never delay an exit or a hover-out. Things that are one reversible motion stay symmetric: tab indicator, accordion, icon swap, text swap, page slide.
+- **Hover:** inside `@media (hover: hover)`. Dense UI (rows, menu items, sidebar links) changes background/colour only; lift, scale and shadow are for standalone cards and buttons. Hover never moves layout.
+- **Press:** `scale(.97)` for text buttons, `.95` for icon buttons, never lower; same on Enter/Space; none on disabled or loading; large surfaces darken instead of scaling. Skip it on toolbar actions used constantly.
+- **Selection controls:** fill first, then the mark (check draws, dot pops, thumb travels). Overshoot only when checking; unchecking is faster and flat. No animation on first render.
+- **Loading:** wait ~300ms before showing a spinner, then keep it ≥500ms so it doesn't flash. Lock the button/host size while loading. Progress never goes backwards. Skeletons sit in the content's own slot and cross-fade out.
+- **Lists:** new items enter where they're inserted; removed items fade first, then the gap closes (~200ms). Stagger ~40ms, total under ~300ms. No entrance on first render, filtering, pagination or virtualized lists.
+- **Toasts:** exit with a fixed `translateY(-12px)` + fade, not a percentage of their height. Stacks push older ones back (smaller, higher, dimmer).
+- **Nested overlays:** only the top one animates.
+- **Closed panels:** a panel faded to opacity 0 can still take focus; add `inert` (or move focus out). Never hold a dismissal open to finish a fade.
+- **Blur:** animated blur ≤ 8px, short, one-shot, small surfaces only. Never blur a plain fade or a colour/theme change.
+- **Shadows:** to animate elevation, fade a pseudo-element's opacity instead of tweening `box-shadow`. The `transition-property` names exactly what changes (`scale` vs `transform`, `background-color, box-shadow`).
+
+**Never animate:** focus rings (instant), the caret or typed text, keyboard highlight in menus/listboxes/grids, user scroll, window resize, first paint of server-rendered content, theme switch (instant or one whole-page cross-fade; suppress transitions during it), disabled toggling, per-keystroke validation, table cell edits, anything that repeats on its own more than a few times a minute (polling counters, ticking clocks).
+
+**Check:** play every motion at real speed, then at 10% speed (devtools Animations panel), reverse it mid-flight, then the reduced-motion path.
+
 ## 6. Scroll & page motion
 - **Reveals**: content visible without JS; enhance with a class added by IntersectionObserver (once, then unobserve). 2–4 meaningful reveals per page, not every block.
 - **Scroll-driven CSS** (`animation-timeline: view()/scroll()`) inside `@supports` and `prefers-reduced-motion: no-preference` — great for media reveals, progress bars, subtle parallax of one layer.

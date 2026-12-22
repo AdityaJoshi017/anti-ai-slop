@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.0
+**Type:** tracking scaled by size (−0.005em at 24px → −0.025em at 96px, never past −0.04em), one scale on one ratio, hierarchy from weight and colour, real italics only (`font-synthesis: none`), fonts chosen from three feeling words, plus a short list of free faces with character.
+**Motion rulebook** (elevate-ui `motion-system.md` §5b): values picked by use, appear/disappear and asymmetry rules, dense-UI hover, press limits, fill-then-mark for selection controls, spinner 300ms delay / 500ms minimum, list and toast rules, `inert` on closed panels, blur ≤ 8px, a "never animate" list, and a 10%-speed check.
+**Component patterns** (`details.md`): save button that doesn't jump, copy button, numbers that change width, icon stroke by text weight, larger hit areas, row actions, long text in tight spaces.
+**Consistency:** a 7-line checkpoint before each component, one depth strategy per product, and a Decisions log in DESIGN.md that later sessions follow.
+**Scanner:** new `h-screen`/`100vh`, `arbitrary-z`, `blocked-paste` (Tier A) and `faked-italic` checks, with fixtures (23 checks).
+
 ## 1.7.3
 - elevate-ui `details.md`: icon-swap cross-fade and a "finishing touches" list (nested radius formula, shadow-as-border, image edge, icon-side padding, outline/filled icon states, staggered first-load entrances, smaller exits, scroller peek and edge fade, solid modal backdrop, brand colour on actions only).
 

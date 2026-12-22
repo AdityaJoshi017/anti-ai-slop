@@ -76,6 +76,9 @@ const rules = [
   { ...R("B", "eng", "important", /!important/g, "!important — style conflicts? (counted per file)", 5), perFile: true, all: true },
   R("B", "eng", "z-9999", /z-index:\s*9{3,}|\bz-\[9{3,}\]/gi, "z-index 9999 — use a scale"),
   R("B", "eng", "overflow-hidden-root", /(html|body)[^{]*\{[^}]*overflow-x:\s*hidden|<(html|body)[^>]*overflow-x:\s*hidden/gi, "overflow-x: hidden on root — masks a real overflow bug? prefer clip + fix cause"),
+  R("B", "eng", "h-screen", /\bh-screen\b|(?<![-\w])height:\s*100vh/gi, "100vh / h-screen — mobile browser bars cut it off; use 100dvh / h-dvh (svh for fixed heroes)"),
+  { ...R("B", "eng", "arbitrary-z", /\bz-\[\d+\]|z-index:\s*(?!9{3,})\d{3,}\b/gi, "Arbitrary z-index values — define a small z scale (base, dropdown, sticky, overlay, modal, toast)", 3), aggregate: true, all: true },
+  R("A", "a11y", "blocked-paste", /onpaste\s*=\s*["']\s*return false|onPaste=\{[^}]*preventDefault|addEventListener\(\s*["']paste["'][^)]*preventDefault/gi, "Paste blocked in an input — breaks password managers and accessibility; remove"),
   R("B", "eng", "w-screen", /\bw-screen\b|width:\s*100vw/gi, "100vw can cause horizontal scroll with scrollbars"),
   R("A", "a11y", "outline-none", /\boutline-none\b(?![^"'`\n]*focus-visible)|outline:\s*(none|0)\s*;?(?![^}]*:focus-visible)/gi, "Focus outline removed — ensure a visible :focus-visible replacement"),
   R("A", "a11y", "img-no-alt", /<img(?![^>]*\balt=)[^>]*>/gi, "<img> without alt"),
@@ -98,6 +101,8 @@ const projectChecks = [
     note: "Interactive elements but no :focus-visible style anywhere — default or missing focus ring", tier: "A" },
   { id: "default-icon-set", uses: /from\s+["'](lucide-react|lucide-vue-next|lucide-svelte|@heroicons\/react[^"']*)["']|data-lucide=/i, styled: /strokeWidth|stroke-width|absoluteStrokeWidth|LucideProvider|--icon-(stroke|size)/i,
     note: "Lucide/Heroicons used with default stroke everywhere — the stock AI-app icon look; set stroke to match the type (catalog §13)" },
+  { id: "faked-italic", uses: /fonts\.googleapis\.com\/css2?\?family=(?![^"'\s]*ital)[^"'\s]+/i, also: /font-style:\s*italic|\bitalic\b|<em\b|<i>/i, styled: /font-synthesis/i,
+    note: "Italic used but the web font loads no italic and font-synthesis isn't off — the browser fakes a slanted roman; load the real italic or set font-synthesis: none (design-system §3)" },
   { id: "no-selection-style", uses: /<(p|h1|h2|article)\b/i, styled: /::selection|selection:/i,
     note: "No ::selection style — default blue text highlight (minor craft)" },
 ];
@@ -178,7 +183,7 @@ for (const f of files) {
 
 const corpus = files.map((f) => { try { return readFileSync(f, "utf8"); } catch { return ""; } }).join("\n");
 for (const c of projectChecks) {
-  if (c.uses.test(corpus) && !c.styled.test(corpus) && !(c.styledCS && c.styledCS.test(corpus))) {
+  if (c.uses.test(corpus) && (!c.also || c.also.test(corpus)) && !c.styled.test(corpus) && !(c.styledCS && c.styledCS.test(corpus))) {
     results.push({ tier: c.tier ?? "B", cat: "native", id: c.id, note: c.note, re: null, hits: [{ file: "(project-wide)", line: 0, match: "no styling found" }] });
   }
 }

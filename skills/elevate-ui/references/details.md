@@ -104,6 +104,35 @@ Apply it to every button, chip and clickable card. On touch screens this is the 
 ### Icon swap (copy → check, play → pause)
 Cross-fade the two icons in place: the outgoing one goes to `opacity:0; scale(.8); filter:blur(2px)`, the incoming one comes from the same, ~200ms ease-out. Never a hard swap.
 
+### Save button that doesn't jump
+Stack both labels in one grid cell so the button keeps the width of the longer one; toggle `visibility`. Disable on the first click (no double submit). On failure, restore the button and keep what the user typed.
+```css
+.save { display: inline-grid; } .save > span { grid-area: 1 / 1; }
+.save [data-busy] { visibility: hidden; } .save[aria-busy="true"] [data-idle] { visibility: hidden; } .save[aria-busy="true"] [data-busy] { visibility: visible; }
+```
+
+### Copy button
+Show the check only after `navigator.clipboard.writeText` resolves; announce "Copied" in a `role="status"` region; clicking again restarts the revert timer (~1.5s); clear the timer on unmount.
+
+### Numbers that change width
+`tabular-nums` doesn't stop 9:59 → 10:00 from growing. Reserve the widest value: put an `aria-hidden` invisible sample ("00:00", the longest price) in the same `inline-grid` cell as the real value, aligned end.
+
+### Icon stroke by the text beside it
+On a 24px grid: regular 400 text → 1.5px; medium/semibold → 2px; bold or a standalone emphasized icon → 2.5px. Inline icons 1–1.25em, one `currentColor` SVG recoloured per state, disabled at opacity .4. Icon-only controls need an accessible name; decorative ones `aria-hidden`.
+
+### Bigger hit area without a bigger button
+```css
+.icon-btn { position: relative; }
+.icon-btn::after { content: ""; position: absolute; inset: -10px; }   /* 24px icon → 44px target */
+```
+44×44 on touch, 40×40 minimum in dense desktop UI; targets must not overlap neighbours. Decorative overlays (fades, glows) get `pointer-events: none`.
+
+### Row actions
+Visible by default. Hide them only under `(hover: hover) and (pointer: fine)` while the row isn't hovered or `:focus-within`, and keep their space reserved so nothing shifts.
+
+### Long text in tight spaces
+Flex child `min-width: 0; flex: 1`, ellipsis on the text, `flex-shrink: 0` on the action. If the end of a filename tells items apart, wrap instead. Long URLs: `overflow-wrap: anywhere`. Show the full value without needing hover.
+
 ### Finishing touches (small, apply everywhere)
 - **Nested corners:** outer radius = inner radius + padding. A 12px button in a card with 8px padding gets a 20px card.
 - **Shadow as border:** on light surfaces use a hairline shadow instead of a solid border, so it works on any background: `box-shadow: 0 0 0 1px rgb(0 0 0/.06), 0 1px 2px -1px rgb(0 0 0/.06), 0 2px 4px rgb(0 0 0/.04)`, slightly darker on hover; dark mode `0 0 0 1px rgb(255 255 255/.08)`.

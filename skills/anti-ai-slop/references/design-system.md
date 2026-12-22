@@ -76,7 +76,11 @@ For dark mode, redefine the same semantic roles under `[data-theme="dark"]` / `p
 ## 3. Typography rules
 - Semantic roles: display, h1–h4, lead, body, small, label, caption, code, numeric.
 - Body 16–18px for reading (15–16 fine in dense app UIs); line-height 1.5–1.7 body, 1.0–1.2 display.
-- Display: tighten tracking a little (−0.01 to −0.04em depending on face). Body: 0. Small caps/uppercase labels if used: +0.04–0.08em.
+- **Tracking scales with size:** about −0.005em at 24px, −0.015em at 48px, −0.025em at 96px; never past −0.04em (letters touch). Body stays at 0 (as drawn). Small caps/uppercase labels go the other way, ~+0.08em, on a word or two only.
+- **One scale on one ratio:** ~1.2 for apps/dense UI, 1.25 for most product UI, 1.333 for expressive sites. 5–7 sizes total; nothing in between. Two sizes that are close look like a mistake.
+- **Hierarchy from weight and colour before size:** one 14px size can hold three tiers (value 600/ink, label 500/ink-muted, meta 400/faint).
+- **Real styles only:** `font-synthesis: none`, and load the real italic/bold you use, or don't use them. A browser-faked italic (slanted roman) or faked bold looks cheap.
+- **Choose fonts from three feeling words** for the brief (e.g. "calm, exact, warm"), never "clean, modern". Swap test: set the headline in Inter; if nothing changes, the font isn't doing anything. A law firm and a kids' app should never be able to swap fonts. Free faces with character to consider (Google Fonts / Fontshare): Gloock, Young Serif, Familjen Grotesk, Big Shoulders, Funnel Display, Kalnia, Literata, Tanker, Melodrama.
 - Headings usually one weight; hierarchy from size and space, not from 5 weights.
 - `text-wrap: balance` for headings, `text-wrap: pretty` for paragraphs; check breaks at every width.
 - `font-variant-numeric: tabular-nums` for tables, prices, counters.
@@ -92,10 +96,23 @@ For dark mode, redefine the same semantic roles under `[data-theme="dark"]` / `p
 - Container queries for components that live in different widths.
 
 ## 5. Shape & depth rules
-- Radius chosen by tone (0–4px sharp/editorial, 6–10px neutral, 16px+ soft/playful). Inner radius = outer radius − padding.
+- Radius chosen by tone (0–4px sharp/editorial, 6–10px neutral, 16px+ soft/playful). Inner radius = outer radius − padding − border width; skip the rule when padding is uneven or above ~24px.
 - Pills only for genuinely pill-like things (tags, toggles), not every button by reflex.
 - Elevation only for things that float over content: menus, popovers, dialogs, sticky bars, toasts.
 - Separate content with space and hairlines (1px `--color-border`) before shadows.
+- **One depth strategy per product, written in DESIGN.md:** borders-only, subtle shadows, layered shadows, or surface-colour shifts. Never mix them on one surface (a bordered card next to a shadowed card next to a tinted card reads as three templates). Dark mode: lift surfaces by lightness (+4–8% per level) and lean on rgba borders (white .06–.12).
 
 ## 6. Component checklist
+**Checkpoint before writing any component** (a few lines in your head or the PR, not in the UI):
+```
+Intent:     who uses it / what they must do / how it should feel
+Focal:      the one element that wins, and how (size, weight, contrast, space)
+Palette:    which tokens, and why
+Depth:      the product's one depth strategy
+Surfaces:   which elevation level
+Type:       roles + size/weight/colour levers
+Spacing:    base unit + density
+```
+If a line has no *why*, it's a default: decide it or match the existing pattern. On big codebases, find a nearby component that already works and match its tokens instead of inventing.
+
 For every shared component define: anatomy, sizes, variants, and the states that apply — default, hover, focus-visible, active/pressed, disabled, loading, error, success/selected, empty. Keep heights consistent across buttons/inputs/selects in the same row. Icon size and stroke consistent; icon + label optically centered.

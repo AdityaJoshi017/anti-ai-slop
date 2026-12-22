@@ -131,6 +131,7 @@ Oversized KPI cards with fake deltas; decorative charts; random metric colors; m
 
 ## 21. Engineering slop
 Hardcoded colors/fonts in components; arbitrary values (`mt-[37px]`) everywhere; duplicate components; competing icon libraries; heavy animation libs for trivial fades; `!important` wars; fragile absolute positioning; fixed heights on text containers; z-index 9999; `overflow-x: hidden` masking a real overflow bug; `100vw` causing scrollbar overflow; dead CSS/assets; inconsistent breakpoints; competing design systems.
+`100vh`/`h-screen` heights (cut off by mobile browser bars; use `dvh`); a pile of arbitrary z-index values instead of a small scale; paste blocked in inputs (Tier A); italic used on a web font that loads no italic, so the browser fakes it (load the real one or `font-synthesis: none`).
 
 ## 21b. Raw browser & OS controls ("Windows/Chrome default look")
 
