@@ -104,6 +104,13 @@ Apply it to every button, chip and clickable card. On touch screens this is the 
 ### Icon swap (copy → check, play → pause)
 Cross-fade the two icons in place: the outgoing one goes to `opacity:0; scale(.8); filter:blur(2px)`, the incoming one comes from the same, ~200ms ease-out. Never a hard swap.
 
+### Small SVG icon animations (write them; don't import a set for one effect)
+- **Check that draws:** give the path `pathLength="1"`, then `stroke-dasharray: 1; stroke-dashoffset: 1` → `0` over 300–400ms ease-out, after the circle/fill appears (fill first, then the mark).
+- **Menu ↔ close:** three `<line>`s (or `<rect>`s) with `transform-box: fill-box; transform-origin: center`; the top and bottom rotate ±45° and move to the middle, the middle fades, 250ms `cubic-bezier(.2,0,0,1)`, driven by `[aria-expanded="true"]`.
+- **Chevron:** rotate 180° (or 90° for disclosure) on `[aria-expanded]`, 200ms ease-out.
+- **Arrow nudge / close rotate:** see "Arrow and icon nudges" above.
+Reduced motion: keep the end state, drop the movement. For a whole animated icon set, use a library (resources.md → icons) instead of drawing one.
+
 ### Save button that doesn't jump
 Stack both labels in one grid cell so the button keeps the width of the longer one; toggle `visibility`. Disable on the first click (no double submit). On failure, restore the button and keep what the user typed.
 ```css

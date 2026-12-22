@@ -147,7 +147,7 @@ Write the direction down in 5–8 lines before writing code.
 1. Run `slop-scan.mjs palette <tokens.css>` on the chosen tokens. Every text token passes AA on paper and panel; no unexplained ⚠.
 2. Render a **swatch strip** (paper, panel, ink, muted, border, accent, states) and **one real screen** with real content.
 3. Compare both to the anti-convergence list and its **cousins** (`design-direction.md` → Reflexes and their cousins). "Ledger beige" is warm cream; "ink navy + brass" is black-and-gold; "charcoal + electric blue" is dark-SaaS neon. Write **one sentence** on why this palette is not a cousin of a rejected reflex. If you can't, change it now; it's cheap now and expensive after 50 pages.
-4. **Ask the user to approve** (the screenshot + 3 lines: palette with hex, type, what changes) before rolling out to more than one page. Non-interactive: record `ASSUMED: direction approved by default` and keep it to one page until confirmed.
+4. **Ask the user to approve** (the screenshot + 3 lines: palette with hex, type, what changes). For REDESIGN, show 2–3 directions instead of one: if `elevate-ui` is installed use its `scripts/specimen.mjs` (current site + directions side by side with real content); otherwise build one scratch page with a column per direction showing the real headline, paragraph, prices and buttons in each direction's fonts and colours before rolling out to more than one page. Non-interactive: record `ASSUMED: direction approved by default` and keep it to one page until confirmed.
 
 ## Step 5 — Design system (tokens first, components second)
 

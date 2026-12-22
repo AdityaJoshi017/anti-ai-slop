@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.0
+- **Direction specimens:** new elevate-ui `scripts/specimen.mjs` renders the current site and 2–3 directions side by side with the project's real headline, copy, prices and buttons, real web fonts, live hover/press/focus and a per-panel contrast check, so the user picks a direction by sight. Used in elevate-ui Step 2 (Redesign, Reinvent, new palettes) and in anti-ai-slop's REDESIGN approval step.
+- **Generative art and parallax** are opt-in, like liquid glass, with rules for doing them well when asked (`visual-richness.md` E2).
+- **Small SVG icon animations** (check draw, menu ↔ close, chevron) in `details.md`.
+- **Component before/after captures** in `visual-qa.md`.
+
 ## 1.8.0
 **Type:** tracking scaled by size (−0.005em at 24px → −0.025em at 96px, never past −0.04em), one scale on one ratio, hierarchy from weight and colour, real italics only (`font-synthesis: none`), fonts chosen from three feeling words, plus a short list of free faces with character.
 **Motion rulebook** (elevate-ui `motion-system.md` §5b): values picked by use, appear/disappear and asymmetry rules, dense-UI hover, press limits, fill-then-mark for selection controls, spinner 300ms delay / 500ms minimum, list and toast rules, `inert` on closed panels, blur ≤ 8px, a "never animate" list, and a 10%-speed check.

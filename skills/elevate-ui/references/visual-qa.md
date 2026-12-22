@@ -8,6 +8,7 @@ Reading code is not seeing design. Every elevation pass ends with a render-criti
 - States: default, hover/focus on key controls, menus/dropdowns open, a file selected, form errors, empty, loading, error, dark mode (if any), reduced motion on.
 - Motion: record or step through the hero entrance, each scroll Moment and page transitions; scroll fast and slow; interrupt animations halfway.
 - Name files `<page>-<width>-<state>-r<round>.png` so rounds can be compared.
+- **Component before/after:** for each shared component you changed (button, card, row, nav, input), capture the element alone in the same state before and after, at the same width (crop or zoom the screenshot to the element's box, or use the automation tool's element screenshot). Put the pairs side by side in the report; a full-page screenshot hides small detail work.
 - **Bust the cache** before judging a change: versioned CSS URLs or a hard reload. Stale CSS makes fixes look broken and broken things look fixed.
 
 ### Signed-in pages

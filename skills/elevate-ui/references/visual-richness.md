@@ -96,6 +96,13 @@ CSS-first: a two-column section where the media column is `position: sticky; top
 ### E. Shader / gradient field (software/tech kinds only)
 Paper Shaders (`@paper-design/shaders-react`), ShaderGradient, or a Unicorn Studio embed. Rules: low resolution scale, pause when off-screen (`IntersectionObserver`) and when `document.hidden`, static image fallback for reduced motion/low-power, never behind body text, must not delay LCP (load after first paint).
 
+### E2. Generative art, parallax and decorative backgrounds (only when asked)
+Like liquid glass, these are **opt-in**: use them only when the user explicitly asks ("parallax hero", "generative background", "animated pattern") or the brand truly is about it (a generative-art studio, a music label). Otherwise they are decoration the slop pass removes.
+When asked, make them belong to the product:
+- **Parallax images:** 2–3 layers of the product's own photography or cut-outs, moving at different speeds (background 0.2–0.4×, foreground 1×). CSS first: `animation-timeline: view()` with `translate` inside `@supports` and `prefers-reduced-motion: no-preference`; GSAP ScrollTrigger `scrub` only if you need pinning. Max ~60–80px of travel per layer; never move body text; static composition for reduced motion and on mobile if it stutters.
+- **Generative patterns** (CSS Doodle, an SVG/Canvas script, or plain CSS gradients): derive the shapes and colours from the World (pitch lines for football, contour lines for outdoors, halftone for print). Seed it so it renders the same every visit, keep it behind a quiet area (not behind text), pause it off-screen, and provide a static image fallback. One per page.
+- Always check: it must not delay LCP, must hold 60fps on a mid-range phone with 4× CPU throttling, and the page must make sense with it turned off.
+
 ### F. Tactile micro-moments (cheap, high delight)
 - Cursor-following light on a card (desktop, pointer:fine only): set `--mx/--my` on `pointermove`, `background: radial-gradient(300px at var(--mx) var(--my), color-mix(in oklch, var(--color-accent) 12%, transparent), transparent)`.
 - Magnetic primary button (desktop only, ≤ 6px travel, springs back).

@@ -60,6 +60,8 @@ Signature: one detail only this product would have.
 
 For redesigns/new builds also do the **anti-sameness step**: list 3–4 directions from most expected to least, name the one any AI would produce, and don't pick it unless it truly fits best. Optional: `node <skill-dir>/scripts/deal.mjs` deals a random combination of layout archetype, type strategy, palette strategy and moment type, avoiding combinations used before in this project (history in `.elevate-history.json`). Use it to break ties, not to override fit.
 
+**Show directions, don't describe them** (Redesign, Reinvent, new builds, or any new palette/type). Write 2–3 directions (different World, type pairing, palette and depth strategy; the expected one may be one of them only if it truly fits) into a JSON file and run `node <skill-dir>/scripts/specimen.mjs directions.json` (`--example` prints the format). It renders one page with the **current site** and each direction side by side, using the project's **real** headline, paragraph, prices/figures and button labels, real web fonts, live hover/press/focus, and a contrast check per panel. Fix any contrast warning it prints, open the page, screenshot it at ~1440px (and one panel at 390px), and ask the user to pick one or mix ("A's type with C's colours"). Never invent content for the specimen; if a real price or figure is missing, leave that row out. Non-interactive: pick the best fit, record `ASSUMED`, and keep the specimen screenshot in the report.
+
 Persist the result: create or update **`DESIGN.md`** at the project root using `references/design-md-template.md` (tokens in YAML front matter + rationale). Every later decision must agree with it. If the user gave references (sites, screenshots, Dribbble shots, a brand's DESIGN.md), extract their principles into DESIGN.md — never copy layouts or identities.
 
 **Stop for approval** when the change is large (Redesign, new build, or a new palette) and the user is available. Show concrete things, not a mood:
@@ -70,7 +72,7 @@ Persist the result: create or update **`DESIGN.md`** at the project root using `
 
 If no one can answer, keep the existing brand and mark it `ASSUMED`. For Elevate-scope polish, proceed.
 
-**Reinvent: let the user choose between real options.** Build 2–3 clearly different directions as one quick page each (the home page or the most-used page, real content, in a scratch route or a separate branch/worktree), each from a different World, palette, type pairing and layout archetype, and none resembling the current site. Show screenshots side by side with the current one and let the user pick (or mix). Also ask: keep the logo? May copy be rewritten for the new voice (facts, prices and legal text never change)? Only then build the full system.
+**Reinvent: let the user choose between real options.** Start with the specimen page above. If the user still can't decide, or layout is the open question, build 2–3 clearly different directions as one quick page each (the home page or the most-used page, real content, in a scratch route or a separate branch/worktree), each from a different World, palette, type pairing and layout archetype, and none resembling the current site. Show screenshots side by side with the current one and let the user pick (or mix). Also ask: keep the logo? May copy be rewritten for the new voice (facts, prices and legal text never change)? Only then build the full system.
 
 ## Step 3 — Build the visual system
 
@@ -172,6 +174,7 @@ Then run build/lint/tests and the regression inventory (every link, form, handle
 | `references/resources.md` | Curated tools, fonts, icons, shaders, 3D, inspiration — with licenses |
 | `scripts/palette.mjs` | OKLCH palette ramps + WCAG contrast table + CSS variables |
 | `scripts/deal.mjs` | Anti-sameness dealer for direction tie-breaks |
+| `scripts/specimen.mjs` | Renders the current site + 2–3 directions side by side with real content, fonts, states and contrast, for the user to pick |
 
 ## Final directive
 Decide a point of view, write it down, build a system from it, spend your boldness on one or two moments, make every interaction feel physical, keep every task easy — and don't stop until the screenshots prove it.
