@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.10.1
+- elevate-ui `visual-qa.md`: check every page in both themes, and do one throttled reload to catch loading flashes (old default colours, unstyled content, font swap jumps).
+
 ## 1.10.0
 - **Odometer digit roll** (`details.md`): each digit spins on its own reel with motion blur and lands left to right, units stay still; browser-tested CSS + JS, reduced-motion and screen-reader safe. For one-time reveals only.
 - **Result screen** recipe (`ux-craft.md` §5c): instant result, one hero number, dimmed units, earned badges only, one explaining chart, quiet next actions. Plus a "completion slop" entry in the catalog.

@@ -5,7 +5,9 @@ Reading code is not seeing design. Every elevation pass ends with a render-criti
 ## 1. Capture
 - Tools, in order of preference: the browser pane / a browser automation tool available to the agent (e.g. Playwright MCP, Chrome DevTools MCP), the project's e2e runner (Playwright/Cypress) with a screenshot script, or a headless browser script.
 - Widths: by job size (SKILL.md Step 9): small 390 + 1440; medium 390, 768, 1440; large **390, 768, 1024, 1440, 1920**. Always add any width where layout wobbles. Full-page and above-the-fold.
-- States: default, hover/focus on key controls, menus/dropdowns open, a file selected, form errors, empty, loading, error, dark mode (if any), reduced motion on.
+- States: default, hover/focus on key controls, menus/dropdowns open, a file selected, form errors, empty, loading, error, reduced motion on.
+- **Both themes:** if the site has light and dark, check every page in both, not one sample. Colours that pass in one often fail in the other.
+- **Slow first load:** reload once with the network throttled (devtools "Slow 4G"/"3G", cache disabled) and watch the first 1–3 seconds. Look for leftover default colours or placeholder boxes (an old purple block before the real one appears), unstyled content, a font swap that jumps the layout, and content popping in without reserved space. Fix them; screenshots of the finished page never show these.
 - Motion: record or step through the hero entrance, each scroll Moment and page transitions; scroll fast and slow; interrupt animations halfway.
 - Name files `<page>-<width>-<state>-r<round>.png` so rounds can be compared.
 - **Component before/after:** for each shared component you changed (button, card, row, nav, input), capture the element alone in the same state before and after, at the same width (crop or zoom the screenshot to the element's box, or use the automation tool's element screenshot). Put the pairs side by side in the report; a full-page screenshot hides small detail work.
