@@ -52,6 +52,8 @@ One site can mix modes: a jewellery shop's homepage is Showcase/Persuade, its ch
 8. **Calm is not colourless.** In Operate surfaces keep chrome quiet, but primary actions, the current-page state and positive/negative values carry the brand's real colours at full strength. A grey-on-grey admin panel reads as "dull", not "premium".
 9. Dark mode: build it from the same hues (ink on charcoal, a muted version of the accent), not the stock "navy + electric blue". Dark mode is chosen by the use scene (night use, media, pro tools), not by "dark looks premium".
 
+**Content-driven colour.** When the content has strong colours of its own (films, album art, products, club kits, book covers), let the screen take its colour from the item in focus or on the page instead of one fixed brand colour. Store a curated colour per item (picked from the image by hand or extracted once at build time, not live), and darken or lighten it until text passes 4.5:1. Change it with a slow cross-fade (300–500ms) on the background only, and fade old text out before new text fades in so two titles never overlap. Keep a neutral fallback colour for items without one, and keep buttons, focus and links in fixed tokens so the interface stays recognisable.
+
 ## 6. Imagery & iconography
 - Real photography beats everything. Consistent grade, crop ratios and lighting across the site; focal points kept on mobile crops.
 - Product shots: macro detail, context-in-use, scale reference.

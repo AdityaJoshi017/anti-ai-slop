@@ -89,6 +89,7 @@ Enter → ease-out (decelerate in). Exit → ease-in (accelerate away, short). M
 | 3D | Three.js / React Three Fiber (MIT) |
 
 ## 8. Reduced motion & performance (non-negotiable)
+- **Smooth on slow devices, not just yours:** preload the next (and previous) item's image in any carousel, gallery or "next" flow so it's ready before the user moves; reserve each image's space and fade it in only once it has loaded (`img.decode()` or `onload`), never a half-drawn picture; promote only the elements that actually slide (`will-change: transform` while moving). Check frames per second with 4× CPU throttling (devtools Performance or a small rAF counter), not just on a fast laptop.
 - Every animation has a `prefers-reduced-motion: reduce` path: replace movement with short opacity fades, render final states, disable parallax/pin/smooth-scroll/cursor effects, stop loops. In JS check `matchMedia('(prefers-reduced-motion: reduce)')` (GSAP `gsap.matchMedia()`, Motion `useReducedMotion()`).
 - Animate `transform`, `opacity`, `clip-path`, `filter` (sparingly), `mask`. Not `width/height/top/left/margin` unless functionally necessary (use `grid-template-rows: 0fr → 1fr` or `interpolate-size: allow-keywords` for height).
 - Never `transition: all`. `will-change` only while animating. Pause off-screen and hidden-tab animations. No layout shift from motion.

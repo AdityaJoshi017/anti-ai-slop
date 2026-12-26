@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.0
+- elevate-ui `direction.md`: content-driven colour (the screen takes its colour from the film, album, product or kit in focus, with contrast, cross-fade and fallback rules).
+- elevate-ui `motion-system.md`: smooth on slow devices (preload the next item, fade images in once loaded, promote only what slides, check fps with CPU throttling).
+
 ## 1.10.1
 - elevate-ui `visual-qa.md`: check every page in both themes, and do one throttled reload to catch loading flashes (old default colours, unstyled content, font swap jumps).
 
