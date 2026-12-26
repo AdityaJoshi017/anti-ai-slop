@@ -109,7 +109,7 @@ Pick 1–2 **Moments** from `references/visual-richness.md`, matched to surface 
 - shader/gradient field (Paper Shaders, ShaderGradient, Unicorn Studio) — tech/software only, and lightweight;
 - tactile detail (paper fold, ink stamp, metal sheen) drawn from the World.
 
-Everything else stays calm so the moments land. **Liquid glass only if the user explicitly asks for it** — then see `references/resources.md` → liquid glass.
+Everything else stays calm so the moments land. **Liquid glass only if the user explicitly asks for it** — then see `references/resources.md` → liquid glass. **Product object extras** (an interactive keyboard on a typing site, a spinning vinyl on a music site): suggest one, build it only if the user says yes, and give visitors a toggle (`references/visual-richness.md` → D0).
 
 ## Step 6 — Motion system
 

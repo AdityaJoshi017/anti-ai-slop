@@ -121,6 +121,42 @@ Stack both labels in one grid cell so the button keeps the width of the longer o
 ### Copy button
 Show the check only after `navigator.clipboard.writeText` resolves; announce "Copied" in a `role="status"` region; clicking again restarts the revert timer (~1.5s); clear the timer on unmount.
 
+### Odometer digit roll (one-time reveals only)
+For the number a moment is about: a test result, a final price, a milestone. Never for counters that update often or for every stat on a page. Each digit is its own reel that spins up through 0–9 with motion blur and lands on its value; digits land left to right and the second number lands a beat after the first (~1–1.2s total). Units stay still and dimmed. Tested CSS + JS:
+```css
+.roll { display: inline-flex; font-variant-numeric: tabular-nums; }
+.roll__reel { display: inline-block; height: 1em; overflow: clip; line-height: 1; }
+.roll__strip { display: flex; flex-direction: column; transition: transform var(--dur, 900ms) cubic-bezier(.12,.8,.2,1) var(--delay, 0ms); }
+.roll__strip > span { height: 1em; }
+.roll.is-rolling .roll__strip { animation: roll-blur var(--dur, 900ms) linear var(--delay, 0ms) both; }
+@keyframes roll-blur { 0% { filter: blur(0) } 15% { filter: blur(3px) } 65% { filter: blur(1.5px) } 100% { filter: blur(0) } }
+@media (prefers-reduced-motion: reduce) { .roll__strip { transition: none; } .roll.is-rolling .roll__strip { animation: none; } }
+```
+```js
+function rollTo(el, value, start = 0) {            // rollTo(wpmEl, "42"); rollTo(accEl, "93", 160);
+  const digits = String(value).split("");
+  el.setAttribute("role", "img"); el.setAttribute("aria-label", value);   // screen readers get the plain number
+  el.innerHTML = digits.map(() => `<span class="roll__reel" aria-hidden="true"><span class="roll__strip">${
+    Array.from({ length: 30 }, (_, i) => `<span>${i % 10}</span>`).join("")}</span></span>`).join("");
+  el.classList.remove("is-rolling");
+  const strips = el.querySelectorAll(".roll__strip");
+  strips.forEach((s) => { s.style.transition = "none"; s.style.transform = "translateY(0)"; });
+  void el.offsetWidth;                               // commit the start position
+  el.classList.add("is-rolling");
+  strips.forEach((s, i) => {
+    const turns = digits.length - i > 1 ? 2 : 1;     // left digits travel further but land first
+    s.style.transition = "";
+    s.style.setProperty("--delay", `${start + i * 90}ms`);
+    s.style.setProperty("--dur", `${780 + i * 120}ms`);
+    s.style.transform = `translateY(-${turns * 10 + Number(digits[i])}em)`;
+  });
+}
+```
+Non-digits (`,` `.` `-`) go in as plain spans between reels. Fade the supporting stats in after it lands.
+
+### Dimmed units
+Everywhere a number has a unit or symbol (%, s, ms, wpm, kg, ₹, /mo), the number is full ink and the unit is smaller (~0.5–0.6em) or muted, with no extra gap. The eye reads the value first. Applies to prices, stats, dashboards and live readouts.
+
 ### Numbers that change width
 `tabular-nums` doesn't stop 9:59 → 10:00 from growing. Reserve the widest value: put an `aria-hidden` invisible sample ("00:00", the longest price) in the same `inline-grid` cell as the real value, aligned end.
 

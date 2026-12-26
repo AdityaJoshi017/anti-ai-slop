@@ -43,6 +43,24 @@ Visual polish on a confusing flow is still a bad product. Do this pass on every 
 - Prefetch likely next routes; lazy-load below the fold; reserve space for images/embeds.
 - Never block the UI with a full-screen spinner when only one area is loading.
 
+## 5b. Focus mode (while the main task is happening)
+When someone is doing the task the screen exists for (typing a test, writing, filling a long form, playing, watching), get everything else out of the way:
+- Fade nav, settings and secondary controls to ~10–15% opacity (300ms) once the task starts; bring them back on pointer move, on Esc, or when the task ends. Keep them reachable by keyboard.
+- Live progress is one tiny readout (e.g. `13s · 53 wpm · 75% acc`), not a panel.
+- If the task loses focus, say so plainly where the task is ("Click or press any key to continue"), and dim the content behind it.
+
+## 5c. Result screen (the moment a task finishes)
+Tests, quizzes, checkouts, uploads, imports, scans: the finish is a Moment. Make it read in half a second:
+- **Show it instantly** when the task ends; no loading screen in between.
+- **One hero number** in the accent colour, big; at most one more at the same size in ink. Units and symbols (%, s, ms, wpm, ₹) dimmed beside the number.
+- Optional: reveal the hero number(s) once with the digit roll (`details.md` → Odometer digit roll).
+- **Earned badges only** ("new personal best", "fastest this week") from real data, shown only when true.
+- **Second tier** smaller, separated by a hairline: 2–4 supporting stats.
+- **One plain chart** that explains *how* the result happened (speed over time, steps completed), with a hover tooltip. No gradient fill, no glow.
+- A row of raw details in mono for people who want them.
+- **Next actions** as quiet links with icons and keyboard shortcuts (next, retry, download, share), the main one first.
+- No confetti or "🎉 Great job!" unless it's a real milestone; never three equal stat cards.
+
 ## 6. Worst-case data ("break the UI")
 Test every list/card/table with: very long names and words (German, URLs), 1 vs 0 vs 10,000 items, missing images, missing optional fields, RTL and non-Latin scripts (Gujarati, Hindi, Arabic), huge numbers, negative numbers, all-caps input, emoji in user content, slow 3G, 200% zoom. Fix truncation (with full text on hover/focus), wrapping, overflow and alignment.
 

@@ -88,6 +88,14 @@ Add `.is-in` on load for the hero (after fonts are ready: `document.fonts.ready.
 ### C. Pinned scroll story (process, walkthrough, before/after)
 CSS-first: a two-column section where the media column is `position: sticky; top: 10vh;` and text steps scroll past; an IntersectionObserver swaps the active media with a crossfade. For scrubbed timelines use GSAP ScrollTrigger (`pin: true, scrub: 0.5`). Always provide a non-pinned stacked layout on mobile and under reduced motion.
 
+### D0. Product object extras (ask first, always switchable)
+The thing only this product could have, made interactive: a keyboard that lights up as people type on a typing site, a vinyl that spins on a music site, a ball on a football site, a stamp on a print shop. Memorable when it fits, annoying for some people. Rules:
+- **Ask the user first.** Suggest one object from the product's World in one line ("I could add an interactive keyboard that reacts as people type. Want it?"). Build it only on a yes; never as a surprise.
+- **A visible toggle for visitors**, near the object or in settings, with the choice remembered (`localStorage`). **Sound is off by default** with its own toggle.
+- **Off automatically** under `prefers-reduced-motion`, and on low-power devices if it drops frames (check 4× CPU throttling). It never blocks or slows the main task and never covers content.
+- **One per site.** It reacts to what the user does (keys, scroll, the result), not on a loop.
+- Lazy-load it after the main content; a static image of the object is the fallback.
+
 ### D. Interactive object
 - **3D product**: React Three Fiber + drei (`<Stage>`, `<OrbitControls enableZoom={false}>`), GLB compressed with Draco/Meshopt, lazy-loaded below the fold or after LCP, static poster image fallback, `frameloop="demand"`.
 - **Rive** for state-machine interactions (toggles, characters, onboarding) — tiny files, MIT runtimes.

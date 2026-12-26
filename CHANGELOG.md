@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.10.0
+- **Odometer digit roll** (`details.md`): each digit spins on its own reel with motion blur and lands left to right, units stay still; browser-tested CSS + JS, reduced-motion and screen-reader safe. For one-time reveals only.
+- **Result screen** recipe (`ux-craft.md` §5c): instant result, one hero number, dimmed units, earned badges only, one explaining chart, quiet next actions. Plus a "completion slop" entry in the catalog.
+- **Focus mode** (`ux-craft.md` §5b): chrome fades while the main task runs; one tiny live readout; plain "press any key to continue".
+- **Dimmed units** rule for every number with a unit.
+- **Product object extras** (`visual-richness.md` D0): ask the user first, visitor toggle with remembered choice, sound off by default, auto-off for reduced motion, one per site.
+
 ## 1.9.0
 - **Direction specimens:** new elevate-ui `scripts/specimen.mjs` renders the current site and 2–3 directions side by side with the project's real headline, copy, prices and buttons, real web fonts, live hover/press/focus and a per-panel contrast check, so the user picks a direction by sight. Used in elevate-ui Step 2 (Redesign, Reinvent, new palettes) and in anti-ai-slop's REDESIGN approval step.
 - **Generative art and parallax** are opt-in, like liquid glass, with rules for doing them well when asked (`visual-richness.md` E2).

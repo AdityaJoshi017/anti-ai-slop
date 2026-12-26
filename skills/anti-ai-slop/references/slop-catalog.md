@@ -128,6 +128,7 @@ Placeholder-only labels; no visible focus; inconsistent input heights; missing v
 
 ## 20. Dashboards & data
 Oversized KPI cards with fake deltas; decorative charts; random metric colors; misleading trend arrows; wrong chart types; marketing headings in operational UI; too much whitespace; weak table hierarchy; misaligned numbers (use `tabular-nums`, right-align numerics); invented data for balance (Tier A).
+**Completion slop:** a finished test, order or upload shown as three equal stat cards, confetti and "🎉 Great job!". Fix: one hero number, units dimmed, earned badges only, one chart that explains the result, quiet next actions (elevate-ui `ux-craft.md` §5c).
 
 ## 21. Engineering slop
 Hardcoded colors/fonts in components; arbitrary values (`mt-[37px]`) everywhere; duplicate components; competing icon libraries; heavy animation libs for trivial fades; `!important` wars; fragile absolute positioning; fixed heights on text containers; z-index 9999; `overflow-x: hidden` masking a real overflow bug; `100vw` causing scrollbar overflow; dead CSS/assets; inconsistent breakpoints; competing design systems.
