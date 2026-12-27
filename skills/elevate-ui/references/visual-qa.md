@@ -5,6 +5,7 @@ Reading code is not seeing design. Every elevation pass ends with a render-criti
 ## 1. Capture
 - Tools, in order of preference: the browser pane / a browser automation tool available to the agent (e.g. Playwright MCP, Chrome DevTools MCP), the project's e2e runner (Playwright/Cypress) with a screenshot script, or a headless browser script.
 - Widths: by job size (SKILL.md Step 9): small 390 + 1440; medium 390, 768, 1440; large **390, 768, 1024, 1440, 1920**. Always add any width where layout wobbles. Full-page and above-the-fold.
+- **Laptop heights (every job):** also screenshot the first screen at **1280×720 and 1536×864** (scaled Windows laptops) at 100% zoom. The hero's headline and primary action are visible without scrolling, nothing is cropped or crammed, and proportions look as intended. Rubric fails if it only looks right when zoomed out.
 - States: default, hover/focus on key controls, menus/dropdowns open, a file selected, form errors, empty, loading, error, reduced motion on.
 - **Both themes:** if the site has light and dark, check every page in both, not one sample. Colours that pass in one often fail in the other.
 - **Slow first load:** reload once with the network throttled (devtools "Slow 4G"/"3G", cache disabled) and watch the first 1–3 seconds. Look for leftover default colours or placeholder boxes (an old purple block before the real one appears), unstyled content, a font swap that jumps the layout, and content popping in without reserved space. Fix them; screenshots of the finished page never show these.

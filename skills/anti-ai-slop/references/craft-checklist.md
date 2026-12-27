@@ -41,7 +41,7 @@ These are heuristics, not user research.
 - **Dark mode** (if present): semantic tokens, elevated surfaces lighter, images not glaring, contrast checked.
 
 ## 3. Responsive
-Inspect 320, 375, 390, 768, 1024, 1280, 1440, 1920 and in-between. Recompose (reorder, change grid, change type scale), don't just stack. Touch targets ≥ 44px. No hover-only information. Tables, modals, sticky bars and dropdowns checked on small screens. Large screens: content doesn't stretch to unreadable widths. Zoom 200% works. Landscape phone works.
+Inspect 320, 375, 390, 768, 1024, 1280, 1440, 1920 and in-between. Recompose (reorder, change grid, change type scale), don't just stack. Touch targets ≥ 44px. No hover-only information. Tables, modals, sticky bars and dropdowns checked on small screens. Large screens: content doesn't stretch to unreadable widths. Zoom 200% works. Landscape phone works. **Laptop fit at 100% zoom:** check 1280×720 and 1536×864 (Windows laptops at 125–150% scaling); the hero and primary action fit in the first screen, and nothing looks oversized. If it only looks right at 80% zoom, step down display type, padding and media heights (use height-aware `clamp()`/`svh` or `max-height` queries).
 
 ## 4. Accessibility (WCAG 2.2 AA)
 Semantic HTML and landmarks; one h1, logical heading order; keyboard path through everything; visible `:focus-visible` (≥ 3:1, not removed); accessible names for icon buttons; alt text that means something (empty `alt=""` for decorative); contrast as per design-system; reduced motion; dialogs with focus management; error identification; no color-only status; target size ≥ 24×24 CSS px; text resize and reflow to 320px; `lang` attribute; no autoplaying audio; autoplay video muted with pause control.

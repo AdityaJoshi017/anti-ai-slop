@@ -92,6 +92,7 @@ From `references/direction.md` → Layout:
 - Persuade pages: roughly one idea per screen at 1440×900; the hero stands alone above the fold with the primary action visible.
 - Operate surfaces: real app proportions (sidebar ~240–280px, content capped ~1440–1600px), density appropriate to the task.
 - Mobile is recomposed, not squashed.
+- **Fits at 100% zoom on a normal laptop.** Most Windows laptops use 125–150% display scaling, so the browser sees about **1280×720 to 1536×864**, not 1440×900. Size for that: the hero (headline, one line of text, primary action) fits in the first screen at 1280×720; display type and section padding also respect height (`clamp()` with `svh`, or `@media (max-height: 800px)` to step them down); one screen shows one idea without the user zooming out. If the page only looks right at 80% zoom, it is too big: reduce type steps, padding and media heights, don't shrink body text below 16px.
 
 **Large jobs: work in this order** — shell (sidebar, top bar, both themes) → page frame (one width rule per page type, e.g. tables full width, detail and form pages one shared capped width with the same left edge; one page-header pattern) → page types → components. Change the shared layout/include, not every page; give pages a documented opt-out (a body class or template block) so the user can say "leave these pages alone" without a revert.
 
